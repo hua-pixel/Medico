@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Medico | Your health, Our priority</title>
+ <link rel="stylesheet" href="checkout.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="checkout-screen">
+
+        <section class="checkout-content" aria-label="Checkout">
+
+            <!-- Status Bar -->
+<header class="status-bar" aria-label="Status Bar">
+
+    <time class="status-time" datetime="19:45">19:45</time>
+
+    <div class="status-icons">
+
+        <img
+            src="icons/fluent_cellular-4g-24-filled.svg"
+            alt="4G mobile signal"
+            class="signal-icon"
+        >
+
+        <img
+            src="icons/wifi.svg"
+            alt="Wi-Fi signal"
+            class="wifi-icon"
+        >
+
+        <div class="battery">
+            <div class="battery-inner"></div>
+            <span>89%</span>
+        </div>
+
+    </div>
+    </header>
+
+    <!-- checkout Header -->
+            <div class="checkout-header">
+
+                <button type="button" class="back-btn" aria-label="Go back">
+    <img src="assets/back.svg" alt="" class="back-icon">
+</button>
+
+                <h1>Checkout</h1>
+
+            </div>
+
+            <!-- Scrollable Content -->
+<div class="checkout-scroll">
+
+    <div class="checkout-scroll-inner">
+
+  <div class="order-summary-card">
+
+    <!-- Pharmacy Header -->
+    <div class="summary-pharmacy">
+        <img src="assets/parma.svg" alt="Pharmacy">
+
+        <h3 id="checkoutPharmacy">Lanka Pharmacy</h3>
+    </div>
+
+    <!-- Subtotal -->
+    <div class="summary-row subtotal-row">
+        <span>Subtotal</span>
+        <span id="checkoutSubtotal">2315.00</span>
+    </div>
+
+    <!-- Delivery Fee -->
+    <div class="summary-row delivery-row">
+        <span>Delivery Fee</span>
+        <span id="checkoutDelivery">350.00</span>
+    </div>
+
+    <!-- Total -->
+    <div class="summary-total">
+        <span>Total</span>
+        <span id="checkoutTotal">Rs. 2665.00</span>
+    </div>
+
+    <!-- Order Details -->
+    <div class="order-meta">
+
+        <div class="order-number">
+            <span>Order Number</span>
+            <span id="checkoutOrderNumber">#88956</span>
+        </div>
+
+        <div class="order-date">
+            <span>Date</span>
+            <span id="checkoutOrderDate">12/10/2026</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Name -->
+
+    <div class="checkout-field name-field">
+
+        <label>Name</label>
+
+        <input type="text" placeholder="">
+
+    </div>
+
+
+    <!-- Address -->
+
+    <div class="checkout-field address-field">
+
+        <label>Address</label>
+
+        <textarea placeholder=""></textarea>
+
+    </div>
+
+
+    <!-- Email / Phone -->
+
+    <div class="checkout-field contact-field">
+
+        <label>Email / Phone Number</label>
+
+        <input type="text" placeholder="">
+
+    </div>
+
+
+    <!-- Payment Method -->
+
+    <div class="checkout-section payment-section">
+
+        <h3>Payment Method</h3>
+
+        <!-- COD -->
+
+        <label class="option-card cod-option">
+
+            <span>Cash On Delivery (COD)</span>
+
+            <input type="radio" name="payment" value="cod">
+
+        </label>
+
+
+       <!-- Online Payment -->
+
+<label class="option-card online-option">
+
+    <div class="online-payment-details">
+
+        <span class="online-payment-title" id="onlinePaymentTitle">
+            Online Payment (Visa, Master, Amex)
+        </span>
+
+    </div>
+
+    <input type="radio" name="payment" value="online">
+
+</label>
+    </div>
+
+
+    <!-- Delivery Type -->
+
+    <div class="checkout-section delivery-section">
+
+        <h3>Delivery Type</h3>
+
+        <!-- Regular -->
+
+        <label class="option-card regular-option">
+
+            <span>Regular Delivery (Within 48 Hours)</span>
+
+            <input type="radio" name="delivery" value="regular">
+
+        </label>
+
+
+        <!-- Express -->
+
+        <label class="option-card express-option">
+
+            <span>Express Delivery</span>
+
+            <input type="radio" name="delivery" value="express">
+
+        </label>
+
+    </div>
+
+
+    <!-- Save Billing Details -->
+
+    <label class="save-billing">
+
+        <input type="checkbox">
+
+        <span>Save billing details for future orders.</span>
+
+    </label>
+
+
+    <!-- Action Buttons -->
+
+    <div class="checkout-actions">
+
+        <button class="cancel-order">Cancel Order</button>
+
+        <button class="confirm-order" disabled>Confirm Order</button>
+
+    </div>
+    </div>
+    </div>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav" aria-label="Main Navigation">
+
+                <button class="nav-btn nav-active" aria-label="Home">
+                    <img src="icons/home.svg" alt="">
+                </button>
+
+                <button class="nav-btn" aria-label="Activity">
+                    <img src="icons/chart-box.svg" alt="">
+                </button>
+
+                <button class="nav-btn" aria-label="Cart">
+                    <img src="icons/shopping-cart.svg" alt="">
+                </button>
+
+                <button class="nav-btn" aria-label="Profile">
+                    <img src="icons/profile.svg" alt="">
+                </button>
+
+            </nav>
+            </section>
+            </main>
+        <script src="checkout.js"></script>
+</body>
+</html>
+        

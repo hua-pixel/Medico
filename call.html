@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Medico | Your health, Our priority</title>
+ <link rel="stylesheet" href="call.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="call-screen">
+
+        <section class="call-content" aria-label="Call">
+
+            <!-- Status Bar -->
+
+<header class="status-bar" aria-label="Status Bar">
+
+    <time class="status-time" datetime="19:45">19:45</time>
+
+    <div class="status-icons">
+
+        <img src="icons/fluent_cellular-4g-24-filled.svg"
+             alt="4G mobile signal"
+             class="signal-icon">
+
+        <img src="icons/wifi.svg"
+             alt="Wi-Fi signal"
+             class="wifi-icon">
+
+        <div class="battery">
+            <div class="battery-inner"></div>
+            <span>89%</span>
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- Scrollable Content -->
+
+<div class="call-scroll">
+
+    <div class="call-scroll-inner">
+
+        <!-- Call Header -->
+
+        <div class="call-header">
+
+            <button type="button" class="back-btn" aria-label="Go back">
+                <img src="assets/back.svg" alt="" class="back-icon">
+            </button>
+
+            <h1>Call Ambulance</h1>
+            </div>
+
+            <!-- Ambulance Hero Card -->
+
+<section class="ambulance-hero-card"
+         aria-label="Suwa Seriya Ambulance Service">
+
+    <img src="assets/fillcall.svg"
+         alt=""
+         class="ambulance-hero-icon">
+
+    <h2>Suwa Seriya Ambulance Service</h2>
+
+    <strong class="ambulance-number">1990</strong>
+
+    <p class="ambulance-assistance">
+        Emergency ambulance assistance
+    </p>
+
+    <p class="ambulance-description">
+        Call to speak with an emergency operator.
+    </p>
+
+</section>
+
+
+<!-- =================================
+     YOUR LOCATION SECTION
+================================= -->
+
+<section class="location-section" aria-labelledby="location-title">
+
+    <h2 id="location-title">Your location</h2>
+
+    <!-- Location Information -->
+
+    <div class="location-info">
+
+        <img src="assets/boxicons_location-filled.svg"
+             alt=""
+             class="location-icon">
+
+        <div class="location-details">
+
+            <strong>Not shared yet</strong>
+
+            <p>
+                You can share your location or describe
+                your address to the operator.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Share Location Button -->
+
+    <button type="button" class="share-location-btn">
+
+        <img src="assets/location-plus-solid.svg"
+             alt=""
+             class="share-location-icon">
+
+        <span>Share my location</span>
+
+    </button>
+
+
+    <!-- Optional Location Note -->
+
+    <p class="location-optional-note">
+        Location sharing is optional. You can call now.
+    </p>
+
+</section>
+
+<!-- When You Call Section -->
+
+<section class="when-call-section" aria-labelledby="when-call-title">
+
+    <h2 id="when-call-title">When you call</h2>
+
+    <div class="call-instruction">
+
+        <span class="instruction-number">1</span>
+
+        <div class="instruction-content">
+            <h3>Describe the emergency</h3>
+            <p>Explain what happened and who needs help.</p>
+        </div>
+
+    </div>
+
+    <div class="call-instruction">
+
+        <span class="instruction-number">2</span>
+
+        <div class="instruction-content">
+            <h3>Give your exact location</h3>
+            <p>Include your address and a nearby landmark.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<button type="button" class="call-ambulance-btn">
+    <img src="assets/call-filled.svg" alt="">
+    <span>Call 1990</span>
+</button>
+
+            </div>
+            </div>
+            
+            <!-- Bottom Navigation -->
+
+<nav class="bottom-nav" aria-label="Main Navigation">
+
+    <button class="nav-btn nav-active" aria-label="Home">
+        <img src="icons/home.svg" alt="">
+    </button>
+
+    <button class="nav-btn" aria-label="Activity">
+        <img src="icons/chart-box.svg" alt="">
+    </button>
+
+    <button class="nav-btn" aria-label="Cart">
+        <img src="icons/shopping-cart.svg" alt="">
+    </button>
+
+    <button class="nav-btn" aria-label="Profile">
+        <img src="icons/profile.svg" alt="">
+    </button>
+
+</nav>
+            </section>
+            </main>
+        <script src="call.js"></script>
+</body>
+</html>

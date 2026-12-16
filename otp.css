@@ -1,0 +1,909 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   ROOT VARIABLES
+========================= */
+
+:root {
+    --gradient-start: #00A5CF;
+    --gradient-end: #7AE582;
+
+    --black: #000000;
+    --white: #FFFFFF;
+
+    --font-primary: 'Roboto', sans-serif;
+}
+
+
+/* =========================
+   BASE & VIEWPORT
+========================= */
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: #111111;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 16px;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   MAIN REGISTER SCREEN
+========================= */
+
+.otp-screen {
+    width: min(100%, 402px);
+    height: min(874px, calc(100svh - 32px));
+
+    aspect-ratio: 402 / 874;
+
+    container-type: inline-size;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--white);
+    border-radius: 28px;
+
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   STATUS BAR
+========================= */
+
+.status-bar {
+    position: relative;
+
+    width: 100%;
+
+    padding: 4.5cqw 6cqw 0 8cqw;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 2;
+}
+
+.status-time {
+    font-size: 3.5cqw;
+    font-weight: 800;
+
+    line-height: 1;
+
+    color: var(--black);
+
+    white-space: nowrap;
+}
+
+.status-icons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 2cqw;
+}
+
+.signal-icon,
+.wifi-icon {
+    display: block;
+
+    width: 4.5cqw;
+    height: 4.5cqw;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+}
+
+
+/* =========================
+   BATTERY
+========================= */
+
+.battery {
+    width: 9.5cqw;
+    height: 4.5cqw;
+
+    background-color: rgba(123, 122, 122, 0.45);
+
+    border-radius: 30cqw;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+}
+
+.battery-inner {
+    position: absolute;
+
+    top: 0.3cqw;
+    left: 0.3cqw;
+    bottom: 0.3cqw;
+
+    width: calc(89% - 0.6cqw);
+
+    background-color: rgba(0, 0, 0, 0.55);
+
+    border-radius: 30cqw;
+}
+
+.battery span {
+    position: relative;
+    z-index: 1;
+
+    color: var(--white);
+
+    font-size: 2.75cqw;
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+
+/* =========================
+   OTP HEADING
+========================= */
+
+.otp-heading {
+    position: absolute;
+
+    width: 100%;
+    max-width: 137px;
+    height: 42px;
+
+    left: 50%;
+    top: 106px;
+
+    transform: translateX(-50%);
+
+    font-family: var(--font-primary);
+    font-size: 36px;
+    font-weight: 800;
+
+    color: #000000;
+    text-align: center;
+    line-height: 42px;
+
+    z-index: 2;
+}
+
+.otp-subheading {
+    position: absolute;
+
+    width: calc(100% - 36px);
+    max-width: 368px;
+
+    left: 18px;
+    top: 184px;
+
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 500;
+
+    color: var(--black);
+    text-align: left;
+    line-height: 16px;
+
+    z-index: 2;
+}
+
+/* =========================
+   OTP INPUT BOXES
+========================= */
+
+.otp-input-container {
+    position: absolute;
+
+    width: calc(100% - 52px);
+    max-width: 351px;
+    height: 45px;
+
+    left: 50%;
+    top: 240px;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    z-index: 2;
+}
+
+.otp-box {
+    width: 45px;
+    height: 45px;
+
+    flex: 0 1 45px;
+    min-width: 0;
+
+    background-color: var(--white);
+    border: 1px solid var(--gradient-start);
+    border-radius: 5px;
+
+    outline: none;
+
+    font-family: var(--font-primary);
+    font-size: 18px;
+    font-weight: 500;
+
+    color: var(--black);
+    text-align: center;
+}
+
+
+/* =========================
+   BACKGROUND OVERLAY
+========================= */
+
+.otp-overlay {
+    position: absolute;
+
+    width: 99.5cqw;
+    height: 199cqw;
+
+    left: 0;
+    top: -11.2cqw;
+
+    transform: rotate(0deg);
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+
+/* =========================
+   BACKGROUND BLUR
+========================= */
+
+.otp-blur {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    left: 0;
+
+    background: rgba(255, 255, 255, 0.5);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+.otp-done-button {
+    position: absolute;
+
+    width: calc(100% - 60px);
+    max-width: 343px;
+    height: 45px;
+
+    left: 50%;
+    top: 309px;
+    transform: translateX(-50%);
+
+    background: rgba(166, 166, 166, 0.4);
+    border: none;
+    border-radius: 10px;
+    box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.25),
+    4px 4px 10px rgba(0, 0, 0, 0.25);
+
+    font-family: var(--font-primary);
+    font-size: 16px;
+    font-weight: 700;
+
+    color: var(--white);
+
+    cursor: not-allowed;
+
+    z-index: 2;
+}
+
+.otp-resend {
+    position: absolute;
+
+    width: 231px;
+    height: 16px;
+
+    left: 50%;
+    top: 378px;
+    transform: translateX(-50%);
+
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 500;
+
+    color: #000000;
+    text-align: center;
+    white-space: nowrap;
+
+    z-index: 2;
+}
+
+.resend-link {
+    color: #000000;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: #000000;
+    text-underline-offset: 2px;
+}
+
+.login-prompt {
+    position: absolute;
+
+    width: 228px;
+    height: 19px;
+
+    left: 50%;
+    bottom: 8%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    white-space: nowrap;
+
+    font-family: var(--font-primary);
+    font-size: 16px;
+    font-weight: 500;
+
+    color: #000000;
+
+    z-index: 3;
+}
+
+
+/* Login Link */
+
+.login-prompt a {
+    margin-left: 4px;
+
+    font-family: var(--font-primary);
+    font-size: 16px;
+    font-weight: 800;
+
+    color: #000000;
+
+    text-decoration: none;
+}
+
+/* =========================
+   TABLET RESPONSIVE
+   768px - 1199px
+========================= */
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+
+    body {
+        padding: 0;
+        background: var(--white);
+    }
+
+    .otp-screen {
+        width: 100%;
+        max-width: none;
+
+        height: 100svh;
+
+        aspect-ratio: auto;
+
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+
+    /* Status Bar */
+
+    .status-bar {
+        padding: 22px 30px 0 38px;
+    }
+
+    .status-icons {
+        gap: 10px;
+    }
+
+    .signal-icon,
+    .wifi-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .status-time {
+        font-size: 20px;
+    }
+
+
+    /* Battery */
+
+    .battery {
+        width: 44px;
+        height: 24px;
+    }
+
+    .battery-inner {
+        top: 1px;
+        left: 1px;
+        bottom: 1px;
+
+        width: calc(89% - 2px);
+    }
+
+    .battery span {
+        font-size: 16px;
+    }
+
+    /* OTP CONTENT - TABLET */
+
+.otp-heading {
+    top: 106px;
+    font-size: 40px;
+}
+
+.otp-subheading {
+    width: calc(100% - 80px);
+    max-width: 500px;
+    left: 40px;
+white-space: nowrap;
+    font-size: 20px;
+    line-height: 22px;
+}
+
+.otp-input-container {
+    width: min(420px, calc(100% - 80px));
+    height: 55px;
+     display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.otp-box {
+    width: 55px;
+    height: 55px;
+    flex: 0 0 55px;
+
+    font-size: 22px;
+}
+
+.otp-done-button {
+    width: min(520px, calc(100% - 80px));
+    max-width: none;
+    height: 55px;
+    top: 319px;
+    font-size: 18px;
+}
+
+.otp-resend {
+    top: 400px;
+    width: max-content;
+    height: auto;
+    font-size: 20px;
+}
+
+.login-prompt {
+        top: auto;
+        bottom: 8%;
+
+        left: 50%;
+        transform: translateX(-50%);
+
+        font-size: 18px;
+    }
+
+    /* Notification Backdrop */
+
+    .notification-backdrop {
+        width: 100%;
+        height: 100%;
+    }
+
+
+    /* Notification Box */
+
+    .otp-notification {
+        width: min(500px, calc(100% - 60px));
+        height: 230px;
+
+        top: 80px;
+        left: 50%;
+
+        padding: 20px 24px;
+        border-radius: 14px;
+    }
+
+
+    /* Notification Content */
+
+    .notification-content {
+        width: 100%;
+        height: auto;
+    }
+
+    .notification-content h2 {
+        font-size: 20px;
+        margin-bottom: 14px;
+    }
+
+    .notification-content p {
+        font-size: 16px;
+        line-height: 23px;
+    }
+
+
+    /* OTP Number */
+
+    .notification-otp {
+        font-size: 18px;
+    }
+
+    .copy-otp-icon {
+        width: 20px;
+        height: 20px;
+        margin-right: 5px;
+    }
+
+
+    /* Mark as Read Button */
+
+    .mark-read-button {
+        width: 110px;
+        height: 48px;
+
+        margin-top: 16px;
+
+        font-size: 16px;
+        border-radius: 10px;
+    }
+
+
+    /* OTP Error Message */
+
+    .otp-error {
+    top: 600px;
+    font-size: 36px;
+}
+
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+   Up to 767px
+========================= */
+
+@media screen and (max-width: 767px) {
+
+    body {
+        padding: 0;
+    }
+
+    .otp-screen {
+        width: 100%;
+        height: 100svh;
+
+        max-width: none;
+        aspect-ratio: auto;
+
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+
+
+}
+
+/* =========================
+   DESKTOP PREVIEW
+   1200px and above
+========================= */
+
+@media screen and (min-width: 1200px) {
+
+    body {
+        padding: 16px;
+    }
+
+    .otp-screen {
+        width: min(
+            402px,
+            calc((100svh - 32px) * 402 / 874)
+        );
+
+        height: auto;
+
+        aspect-ratio: 402 / 874;
+
+        border-radius: 28px;
+
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+}
+
+/* =========================
+   OTP NOTIFICATION BACKDROP
+========================= */
+
+.notification-backdrop {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.5);
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 500ms ease-in-out,
+                visibility 0s linear 500ms;
+
+    z-index: 10;
+}
+
+
+/* =========================
+   OTP NOTIFICATION
+========================= */
+
+.otp-notification {
+    position: absolute;
+
+    width: 369px;
+    height: 220px; /* 206px → 220px */
+
+    top: 65px;
+    left: 50%;
+
+    transform: translate(-50%, -150%);
+    transition: transform 500ms ease-in-out;
+
+    background: #FFFFFF;
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 15px 18px;
+
+    z-index: 11;
+}
+
+/* =========================
+   NOTIFICATION CONTENT
+========================= */
+
+.notification-content {
+    width: 332px;
+    height: 121px;
+}
+
+.notification-content h2 {
+    font-family: var(--font-primary);
+    font-size: 16px;
+    font-weight: 700;
+
+    color: #000000;
+
+    margin-bottom: 12px;
+}
+
+.notification-content p {
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 500;
+
+    line-height: 19px;
+    color: #000000;
+}
+
+.notification-otp {
+    color: #00A5CF;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   MARK AS READ BUTTON
+========================= */
+
+.mark-read-button {
+    width: 99px;
+    height: 45px;
+
+    align-self: flex-end;
+    flex-shrink: 0;
+    margin-top: 20px;
+    margin-bottom: 0;
+
+    background: #00A5CF;
+    border: none;
+    border-radius: 10px;
+
+    box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.25),
+    4px 4px 10px rgba(0, 0, 0, 0.25);
+
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFFFFF;
+
+    cursor: pointer;
+}
+
+.mark-read-button:active {
+    background: #004E64;
+}
+
+/* =========================
+   NOTIFICATION ACTIVE STATE
+========================= */
+
+.notification-backdrop.show {
+    opacity: 1;
+    visibility: visible;
+
+    transition: opacity 500ms ease-in-out;
+}
+
+.notification-backdrop.show .otp-notification {
+    transform: translate(-50%, 0);
+}
+
+.copy-otp-icon {
+    width: 18px;
+    height: 18px;
+    left:10px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 4px;
+    cursor: pointer;
+}
+
+.notification-otp {
+    color: #00A5CF;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.otp-error {
+    position: absolute;
+    width: 100%;
+    top: 424px;
+    left: 0;
+
+    font-family: var(--font-primary);
+    font-size: 13px;
+    font-weight: 500;
+    color: #FF3B30;
+
+    text-align: center;
+    z-index: 5;
+}
+
+/* =========================
+   TABLET OVERRIDES
+========================= */
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+
+    /* Notification Box */
+
+    .otp-notification {
+        width: min(500px, calc(100% - 60px));
+        height: 230px;
+        top: 80px;
+        left: 50%;
+        padding: 20px 24px;
+        border-radius: 14px;
+    }
+
+    /* Notification Content */
+
+    .notification-content {
+        width: 100%;
+        height: auto;
+    }
+
+    .notification-content h2 {
+        font-size: 20px;
+        margin-bottom: 14px;
+    }
+
+    .notification-content p {
+        font-size: 16px;
+        line-height: 23px;
+    }
+
+    /* OTP Number */
+
+    .notification-otp {
+        font-size: 18px;
+    }
+
+    .copy-otp-icon {
+        width: 20px;
+        height: 20px;
+        margin-right: 5px;
+    }
+
+    /* Mark as Read */
+
+    .mark-read-button {
+        width: 110px;
+        height: 48px;
+        margin-top: 16px;
+        font-size: 16px;
+        border-radius: 10px;
+    }
+
+    /* OTP Error */
+
+    .otp-error {
+        top: 430px;
+        font-size: 20px;
+    }
+
+}
+
+.otp-notification {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.notification-content {
+    flex: 1;
+    height: auto;
+}
+
+.mark-read-button {
+    margin-top: 0px;
+    align-self: flex-end;
+    flex-shrink: 0;
+}

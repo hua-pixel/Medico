@@ -1,0 +1,1577 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   ROOT VARIABLES
+========================= */
+
+:root {
+    --gradient-start: #00A5CF;
+    --gradient-end: #7AE582;
+
+    --black: #000000;
+    --white: #FFFFFF;
+
+    --font-primary: 'Roboto', sans-serif;
+}
+
+
+/* =========================
+   BASE & VIEWPORT
+========================= */
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: #111111;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 16px;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   MAIN APP SCREEN
+========================= */
+
+.checkout-screen {
+    width: 402px;
+    height: 874px;
+
+    aspect-ratio: 402 / 874;
+
+    container-type: inline-size;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--white);
+    border-radius: 28px;
+
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   STATUS BAR
+========================= */
+
+.status-bar {
+    width: 100%;
+
+    padding: 4.5cqw 6cqw 0 8cqw;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 2;
+}
+
+.status-time {
+    font-size: 3.5cqw;
+    font-weight: 800;
+
+    line-height: 1;
+
+    color: var(--black);
+
+    white-space: nowrap;
+}
+
+.status-icons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 2cqw;
+}
+
+.signal-icon,
+.wifi-icon {
+    display: block;
+
+    width: 4.5cqw;
+    height: 4.5cqw;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+}
+
+
+/* =========================
+   BATTERY
+========================= */
+
+.battery {
+    width: 9.5cqw;
+    height: 4.5cqw;
+
+    background-color: rgba(123, 122, 122, 0.45);
+
+    border-radius: 30cqw;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+}
+
+.battery-inner {
+    position: absolute;
+
+    top: 0.3cqw;
+    left: 0.3cqw;
+    bottom: 0.3cqw;
+
+    width: calc(89% - 0.6cqw);
+
+    background-color: rgba(0, 0, 0, 0.55);
+
+    border-radius: 30cqw;
+}
+
+.battery span {
+    position: relative;
+    z-index: 1;
+
+    color: var(--white);
+
+    font-size: 2.75cqw;
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+/* =========================
+   ORDER SUMMARY CARD
+========================= */
+
+.order-summary-card {
+    position: absolute;
+    left: 16px;
+
+    width: 370px;
+    height: 191px;
+
+    background: rgba(0, 165, 207, 0.1);
+
+    border: 1px solid #00A5CF;
+    border-radius: 10px;
+
+    font-family: var(--font-primary);
+}
+
+
+/* Pharmacy Header */
+
+.summary-pharmacy {
+    position: absolute;
+
+    top: 13px;
+    left: 14px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 7.85px;
+}
+
+.summary-pharmacy img {
+    width: 30px;
+    height: 30px;
+
+    object-fit: contain;
+}
+
+.summary-pharmacy h3 {
+    font-size: 16px;
+    font-weight: 600;
+
+    line-height: 19px;
+}
+
+
+/* Subtotal & Delivery */
+
+.summary-row {
+    position: absolute;
+
+    left: 21px;
+    right: 21px;
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    line-height: 16px;
+}
+
+.subtotal-row {
+    top: 53px;
+}
+
+.delivery-row {
+    top: 73px;
+}
+
+
+/* Total */
+
+.summary-total {
+    position: absolute;
+
+    top: 105px;
+    left: 21px;
+    right: 21px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    line-height: 19px;
+}
+
+.summary-total span:last-child {
+    color: #2BB673;
+}
+
+
+/* Order Meta */
+
+.order-meta {
+    position: absolute;
+
+    top: 139px;
+    left: 21px;
+    right: 21px;
+
+    display: flex;
+    justify-content: space-between;
+}
+
+.order-number,
+.order-date {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    line-height: 16px;
+}
+
+.order-date {
+    text-align: left;
+}
+
+
+
+/* =========================
+  CHECKOUT HEADER
+========================= */
+
+.checkout-header {
+    position: absolute;
+    top: 61px;
+    left: 16px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back-icon {
+    width: 24px;
+    height: 24px;
+
+    object-fit: contain;
+}
+
+.checkout-header h1 {
+    font-family: 'Roboto', sans-serif;
+     margin: 0;
+    font-size: 24px;
+    line-height: 24px;
+    font-weight: 700;
+
+    line-height: 1;
+
+    color: #000000;
+}
+
+.back-btn {
+    width: 24px;
+    height: 24px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+.back-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* =========================
+   CHECKOUT CONTENT
+========================= */
+.checkout-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* =========================
+   CHECKOUT SCROLL
+========================= */
+
+.checkout-scroll {
+    position: absolute;
+
+    top: 100px;
+    bottom: 17.4cqw;
+
+    left: 0;
+    right: 0;
+
+    width: 100%;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+}
+
+.checkout-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* =========================
+   SCROLL INNER CONTENT
+========================= */
+
+.checkout-scroll-inner {
+    position: relative;
+
+    width: 100%;
+    height: 850px;
+}
+
+/* =========================
+   ORDER SUMMARY CARD
+   Figma: X16 Y113
+========================= */
+
+.order-summary-card {
+    position: absolute;
+
+    top: 13px;
+    left: 16px;
+
+    width: 370px;
+    height: 191px;
+
+    background: rgba(0, 165, 207, 0.1);
+
+    border: 1px solid #00A5CF;
+    border-radius: 10px;
+
+    font-family: var(--font-primary);
+}
+
+
+/* =========================
+   CHECKOUT FIELD LABELS
+========================= */
+
+.name-field label,
+.address-field label,
+.contact-field label {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 19px;
+
+    color: #000000;
+}
+
+/* =========================
+   NAME FIELD
+   Label: Y328
+   Input: Y351
+========================= */
+
+.name-field {
+    position: absolute;
+
+    top: 228px;
+    left: 17px;
+
+    width: 370px;
+    height: 68px;
+}
+
+.name-field input {
+    position: absolute;
+
+    top: 23px;
+    left: 0;
+
+    width: 370px;
+    height: 45px;
+
+    padding: 0 12px;
+
+    background: #FAFAFA;
+
+    border: 1px solid #00A5CF;
+    border-radius: 10px;
+
+    outline: none;
+
+    font-family: var(--font-primary);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* =========================
+   ADDRESS FIELD
+   Label: Y412
+   Input: Y435
+========================= */
+
+.address-field {
+    position: absolute;
+
+    top: 312px;
+    left: 17px;
+
+    width: 370px;
+    height: 68px;
+}
+
+.address-field textarea {
+    position: absolute;
+
+    top: 23px;
+    left: 0;
+
+    width: 370px;
+    height: 45px;
+
+    padding: 10px 12px;
+
+    background: #FAFAFA;
+
+    border: 1px solid #00A5CF;
+    border-radius: 10px;
+
+    outline: none;
+    resize: none;
+
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================
+   EMAIL / PHONE FIELD
+   Label: Y496
+   Input: Y519
+========================= */
+
+.contact-field {
+    position: absolute;
+
+    top: 396px;
+    left: 17px;
+
+    width: 370px;
+    height: 68px;
+}
+
+.contact-field input {
+    position: absolute;
+
+    top: 23px;
+    left: 0;
+
+    width: 370px;
+    height: 45px;
+
+    padding: 0 12px;
+
+    background: #FAFAFA;
+
+    border: 1px solid #00A5CF;
+    border-radius: 10px;
+
+    outline: none;
+
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================
+   PAYMENT METHOD
+   Heading: Y580
+========================= */
+
+.payment-section {
+    position: absolute;
+
+    top: 480px;
+    left: 17px;
+
+    width: 370px;
+}
+
+.checkout-section h3 {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    font-family: var(--font-primary);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 19px;
+
+    color: #000000;
+}
+
+/* Payment option cards */
+
+.payment-section .option-card {
+    position: absolute;
+
+    left: 0;
+
+    width: 370px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 12px;
+
+    background: #FAFAFA;
+
+    border: 1px solid #00A5CF;
+    border-radius: 10px;
+
+    font-family: var(--font-primary);
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.cod-option {
+    top: 21px;
+}
+
+.online-option {
+    top: 76px;
+}
+
+.option-card input {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
+
+/* =========================
+   DELIVERY TYPE
+   Heading: Y718
+========================= */
+
+.delivery-section {
+    position: absolute;
+
+    top: 618px;
+    left: 17px;
+
+    width: 370px;
+}
+
+.delivery-section .option-card {
+    position: absolute;
+
+    left: 0;
+
+    width: 370px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 12px;
+
+    background: #FAFAFA;
+
+    border: 1px solid #00A5CF;
+    border-radius: 10px;
+
+    font-family: var(--font-primary);
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.regular-option {
+    top: 23px;
+}
+
+.express-option {
+    top: 76px;
+}
+
+/* =========================
+   SAVE BILLING DETAILS
+   Figma: X25 Y851
+========================= */
+
+.save-billing {
+    position: absolute;
+
+    top: 751px;
+    left: 25px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-family: var(--font-primary);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.save-billing input {
+    width: 24px;
+    height: 24px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    border: 1px solid #00A5CF;
+    border-radius: 5px;
+
+    background: #FFFFFF;
+
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+/* Checked State */
+
+/* Checked State */
+
+.save-billing input:checked {
+    background-color: #00A5CF;
+    border: 1px solid #00A5CF;
+
+    position: relative;
+}
+
+/* White Tick Mark */
+
+.save-billing input:checked::after {
+    content: "✓";
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -55%);
+
+    color: #FFFFFF;
+
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* =========================
+   CHECKOUT ACTION BUTTONS
+   Figma: Y895
+========================= */
+
+.checkout-actions {
+    position: absolute;
+
+    top: 795px;
+    left: 25px;
+
+    width: 352.05px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cancel-order,
+.confirm-order {
+    width: 176.05px;
+    height: 45px;
+
+    border-radius: 10px;
+
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.25),
+    4px 4px 10px rgba(0, 0, 0, 0.25);
+
+
+    cursor: pointer;
+}
+
+.cancel-order {
+    background: #FFFFFF;
+    color: #00A5CF;
+    border: 1px solid #00A5CF;
+    border-radius: 10px;
+}
+
+.confirm-order {
+    background: #00A5CF;
+    color: #FFFFFF;
+    border: 1px solid #00A5CF;
+}
+
+.confirm-order:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================
+   INPUT FOCUS
+========================= */
+
+.checkout-field input:focus,
+.checkout-field textarea:focus {
+    border-color: #007F9F;
+    box-shadow: 0 0 0 2px rgba(0, 165, 207, 0.12);
+}
+
+
+/* =========================
+   BOTTOM NAVIGATION
+========================= */
+
+.bottom-nav {
+    position: absolute;
+
+    width: calc(100% - 2.5rem);
+    height: 4rem;
+
+    left: 50%;
+    right: auto;
+    bottom: 0.75rem;
+
+    transform: translateX(-50%);
+
+    padding: 0 1rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    background: rgba(141 138 138 / 5%);
+
+backdrop-filter: blur(15px);
+-webkit-backdrop-filter: blur(15px);
+
+border: 1px solid rgba(255, 255, 255, 0.8);
+border-radius: 10px;
+
+box-shadow:
+    0 4px 18px rgba(0, 78, 100, 0.12),
+    inset 0 1px 2px rgba(255, 255, 255, 0.6);
+
+    z-index: 100;
+}
+
+
+.nav-btn {
+    width: 11.2cqw;
+    height: 11.2cqw;
+
+    background: none;
+    border: none;
+    border-radius: 1.25cqw;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    transition: background-color 150ms ease;
+}
+
+.nav-btn img {
+    width: 6.7cqw;
+    height: 6.7cqw;
+    object-fit: contain;
+     filter: brightness(0);
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+   320px - 767px
+========================================= */
+
+@media screen and (max-width: 767px) {
+
+    body {
+        width: 100%;
+
+        height: 100vh;
+        height: 100svh;
+
+        min-height: 100svh;
+
+        padding: 0;
+
+        background: #FFFFFF;
+
+        overflow: hidden;
+    }
+
+    .checkout-screen {
+        width: 100vw;
+        height: 100svh;
+
+        aspect-ratio: auto;
+
+        border-radius: 0;
+
+        box-shadow: none;
+
+        flex-shrink: 0;
+    }
+
+    .checkout-content {
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Checkout Scroll */
+
+    .checkout-scroll {
+        top: 100px;
+        bottom: 17.4cqw;
+    }
+
+    .checkout-scroll-inner {
+        width: 100%;
+        height: 870px;
+    }
+
+    /* Order Summary */
+
+    .order-summary-card {
+        left: 16px;
+        width: calc(100% - 32px);
+    }
+
+    /* Name */
+
+    .name-field {
+        left: 17px;
+        width: calc(100% - 34px);
+    }
+
+    .name-field input {
+        width: 100%;
+    }
+
+    /* Address */
+
+    .address-field {
+        left: 17px;
+        width: calc(100% - 34px);
+    }
+
+    .address-field textarea {
+        width: 100%;
+    }
+
+    /* Email / Phone */
+
+    .contact-field {
+        left: 17px;
+        width: calc(100% - 34px);
+    }
+
+    .contact-field input {
+        width: 100%;
+    }
+
+    /* Payment */
+
+    .payment-section {
+        left: 17px;
+        width: calc(100% - 34px);
+    }
+
+    .payment-section .option-card {
+        width: 100%;
+    }
+
+    /* Delivery */
+
+    .delivery-section {
+        left: 17px;
+        width: calc(100% - 34px);
+    }
+
+    .delivery-section .option-card {
+        width: 100%;
+    }
+
+    /* Checkout Buttons */
+
+    .checkout-actions {
+        left: 25px;
+        width: calc(100% - 50px);
+    }
+
+    .cancel-order,
+    .confirm-order {
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* Bottom Navigation */
+
+    .bottom-nav {
+    width: calc(100% - 2.5rem);
+    height: 17.4cqw;
+}
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+   768px - 1199px
+========================================= */
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+
+    body {
+        width: 100%;
+
+        height: 100vh;
+        height: 100svh;
+
+        min-height: 100svh;
+
+        padding: 0;
+
+        background: #FFFFFF;
+
+        overflow: hidden;
+    }
+
+    .checkout-screen {
+        width: 100vw;
+        height: 100svh;
+
+        aspect-ratio: auto;
+
+        border-radius: 0;
+
+        box-shadow: none;
+
+        flex-shrink: 0;
+    }
+
+    /* Status Bar */
+
+    .status-bar {
+        padding: 18px 32px 0;
+    }
+
+    .status-time {
+        font-size: 18px;
+    }
+
+    .signal-icon,
+    .wifi-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .status-icons {
+        gap: 12px;
+    }
+
+    .battery {
+        width: 42px;
+        height: 21px;
+    }
+
+    .battery span {
+        font-size: 12px;
+    }
+
+    /* Checkout Header */
+
+    .checkout-header {
+        top: 61px;
+        left: 32px;
+
+        gap: 12px;
+    }
+
+    .back-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .checkout-header h1 {
+        font-size: clamp(26px, 3vw, 34px);
+    }
+
+    /* Checkout Scroll */
+
+ .checkout-scroll {
+    position: absolute;
+    top: 96px;
+    bottom: 100px;
+
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(45rem, calc(100% - 3rem));
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: none;
+}
+
+.checkout-scroll-inner {
+    position: relative;
+
+    width: 100%;
+    max-width: 45rem;
+    min-width: 0;
+
+    height: 900px;
+    margin: 0 auto;
+
+    transform: none;
+}
+
+    /* Bottom Navigation */
+
+    .bottom-nav {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+
+    width: 720px;
+    max-width: 100%;
+
+    height: 4.5rem;
+    padding: 0 1.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #00a6cf2d;
+
+backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
+
+border: 1px solid rgba(255, 255, 255, 0.75);
+
+box-shadow:
+    0 8px 24px rgba(0, 78, 100, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+    z-index: 20;
+
+    transform: translateX(-50%);
+    z-index: 5;
+}
+
+.nav-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+}
+
+.nav-btn img {
+    width: 1.625rem;
+    height: 1.625rem;
+    object-fit: contain;
+}
+
+
+/* =========================
+   TABLET CONTENT WIDTH
+========================= */
+
+.order-summary-card,
+.name-field,
+.address-field,
+.contact-field,
+.payment-section,
+.delivery-section {
+
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 100%;
+}
+
+
+/* =========================
+   ORDER SUMMARY
+========================= */
+
+.order-summary-card {
+    width: 100%;
+}
+
+
+/* =========================
+   NAME / EMAIL / ADDRESS
+========================= */
+
+.name-field input,
+.address-field textarea,
+.contact-field input {
+
+    width: 100%;
+    height: 3.375rem;
+
+    font-size: 1.25rem;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   PAYMENT OPTIONS
+========================= */
+
+.payment-section .option-card {
+
+    width: 100%;
+    height: 3.375rem;
+
+    font-size: 1rem;
+}
+
+.cod-option {
+    top: 1.75rem;
+}
+
+.online-option {
+    top: 5.625rem;
+}
+
+
+/* =========================
+   DELIVERY OPTIONS
+========================= */
+
+.delivery-section {
+    top: 636px;
+}
+
+
+.delivery-section .option-card {
+
+    width: 100%;
+    height: 3.375rem;
+
+    font-size: 1rem;
+}
+
+.regular-option {
+    top: 1.75rem;
+}
+
+.express-option {
+    top: 5.625rem;
+}
+
+
+/* =========================
+   SAVE BILLING
+========================= */
+
+.save-billing {
+    top: 49.5rem;
+    left: 1rem;
+    font-size: 1rem;
+}
+
+.checkout-actions {
+    position: absolute;
+
+    top: 52.25rem;
+
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(45rem, 100%);
+
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.cancel-order,
+.confirm-order {
+    flex: 1 1 0;
+    min-width: 0;
+
+    height: 3.375rem;
+    min-height: 3.375rem;
+
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+}
+
+}
+
+/* =========================
+   CHECKOUT INPUT VALIDATION
+========================= */
+
+/* Valid fields */
+
+.checkout-field input.valid-field,
+.checkout-field textarea.valid-field {
+    border: 1px solid #00B050;
+    background: #F0FFF4;
+}
+
+/* Invalid fields */
+
+.checkout-field input.invalid-field,
+.checkout-field textarea.invalid-field {
+    border: 1px solid #FF0000;
+    background: #FFF0F0;
+}
+
+/* Disabled Confirm Button */
+
+.confirm-order:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.confirm-order:not(:disabled) {
+    opacity: 1;
+    cursor: pointer;
+}
+
+/* =========================
+   CHECKOUT POPUP DESIGN
+========================= */
+
+.checkout-popup-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.5);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 999;
+
+    animation: popupFade 250ms ease;
+}
+
+.checkout-popup {
+
+    width: min(340px, calc(100% - 40px));
+
+    padding: 28px 22px;
+
+    background: #FFFFFF;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    animation: popupScale 300ms ease;
+}
+
+.popup-icon {
+
+    width: 55px;
+    height: 55px;
+
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+
+    background: #E1FFE3;
+
+    color: #2BB673;
+
+    font-size: 32px;
+    font-weight: 700;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.checkout-popup h2 {
+
+    font-family: 'Roboto', sans-serif;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    margin-bottom: 10px;
+}
+
+.checkout-popup p {
+
+    font-family: 'Roboto', sans-serif;
+
+    font-size: 14px;
+    line-height: 21px;
+
+    margin-bottom: 20px;
+}
+
+.popup-ok-btn {
+
+    width: 100%;
+    height: 45px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #00A5CF;
+
+    color: #FFFFFF;
+
+    font-family: 'Roboto', sans-serif;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+@keyframes popupFade {
+
+    from { opacity: 0; }
+    to { opacity: 1; }
+
+}
+
+@keyframes popupScale {
+
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+/* CANCEL CONFIRMATION BUTTONS */
+
+.cancel-popup-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.cancel-popup-actions button {
+    flex: 1;
+    height: 45px;
+
+    border-radius: 10px;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* GO BACK */
+
+.go-back-btn {
+    background: #FFFFFF;
+    color: #FF3333;
+    border: 1px solid #FF3333;
+}
+
+
+/* YES CANCEL */
+
+.yes-cancel-btn {
+    background: #FF3333;
+    color: #FFFFFF;
+    border: none;
+}
+
+/* YES CONFIRM BUTTON */
+
+.yes-confirm-btn {
+    flex: 1;
+    height: 45px;
+
+    background: #2BB673;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 10px;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+/* =========================================
+   TABLET POPUP RESPONSIVE
+   768px - 1199px
+========================================= */
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+
+    .checkout-popup {
+        width: 440px;
+        padding: 35px 30px;
+        border-radius: 24px;
+    }
+
+    .popup-icon {
+        width: 68px;
+        height: 68px;
+        font-size: 38px;
+        margin-bottom: 20px;
+    }
+
+    .checkout-popup h2 {
+        font-size: 23px;
+        line-height: 28px;
+        margin-bottom: 12px;
+    }
+
+    .checkout-popup p {
+        font-size: 17px;
+        line-height: 25px;
+        margin-bottom: 24px;
+    }
+
+    .popup-ok-btn {
+        height: 52px;
+        font-size: 17px;
+        border-radius: 12px;
+    }
+
+    .cancel-popup-actions {
+        gap: 14px;
+        margin-top: 24px;
+    }
+
+    .cancel-popup-actions button {
+        height: 52px;
+        font-size: 16px;
+        border-radius: 12px;
+    }
+
+    .checkout-popup-overlay {
+        padding: 20px;
+    }
+
+}
+
+.online-payment-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.saved-card-info {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #004E64;
+}

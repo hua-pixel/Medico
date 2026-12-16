@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Medico | Your health, Our priority</title>
+ <link rel="stylesheet" href="appointment.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="appointment-screen">
+
+        <section class="appointment-content" aria-label="Appointment">
+
+            <!-- Status Bar -->
+<header class="status-bar" aria-label="Status Bar">
+
+    <time class="status-time" datetime="19:45">19:45</time>
+
+    <div class="status-icons">
+
+        <img
+            src="icons/fluent_cellular-4g-24-filled.svg"
+            alt="4G mobile signal"
+            class="signal-icon"
+        >
+
+        <img
+            src="icons/wifi.svg"
+            alt="Wi-Fi signal"
+            class="wifi-icon"
+        >
+
+        <div class="battery">
+            <div class="battery-inner"></div>
+            <span>89%</span>
+        </div>
+
+    </div>
+
+</header>
+
+<!-- Scrollable Content -->
+        <div class="scroll-content">
+
+
+<!-- Appointment Header -->
+<div class="appointment-header">
+
+    <button type="button" class="back-btn" aria-label="Go back">
+        <img src="assets/back.svg" alt="" class="back-icon">
+    </button>
+
+    <h1>Book Appointment</h1>
+
+    <button type="button" class="appointment-filter-btn"
+        aria-label="Appointment settings">
+        <img src="assets/filter1.svg" alt="">
+    </button>
+
+</div>
+
+<!-- Doctor Profile Card -->
+
+<section class="appointment-doctor-section">
+
+    <div class="appointment-doctor-card">
+
+        <!-- Background Rectangle -->
+        <div class="doctor-bg-rectangle"></div>
+
+        <!-- Doctor Image -->
+        <img
+            src="assets/Rectangle 98.jpg"
+            alt="Dr. Aisha Hamid"
+            class="appointment-doctor-image"
+        >
+
+        <!-- Doctor Back Icon -->
+        <img
+            src="assets/docback.svg"
+            alt=""
+            class="doctor-back-icon"
+        >
+
+        <!-- Rating -->
+        <div class="appointment-doctor-rating">
+            <span class="rating-star">★</span>
+            <span>4/5</span>
+        </div>
+
+        <!-- Doctor Information -->
+        <div class="appointment-doctor-info">
+
+            <h2>Dr. Aisha Hamid</h2>
+
+            <p class="doctor-qualification">MBBS, MD</p>
+
+            <p class="doctor-speciality">Dermatologists</p>
+
+            <div class="doctor-hospital">
+
+                <img src="assets/docloc.svg" alt="">
+
+                <span>Hemas Hospital<br>Wattala</span>
+
+            </div>
+
+        </div>
+
+        <!-- Chat Button -->
+        <button
+            type="button"
+            class="doctor-chat-btn"
+            aria-label="Chat with doctor"
+        >
+            <img src="assets/chat.svg" alt="">
+        </button>
+
+    </div>
+
+</section>
+
+<section>
+    <!-- Doctor Details -->
+
+<div class="doctor-details">
+
+    <!-- Experience -->
+
+    <div class="doctor-detail-card experience-card">
+
+        <img src="assets/experience.svg" alt="" class="detail-icon">
+
+        <h3>10 Years</h3>
+        <p>Experience</p>
+
+    </div>
+
+
+    <!-- Language -->
+
+    <div class="doctor-detail-card language-card">
+
+        <img src="assets/lan.svg" alt="" class="detail-icon">
+
+        <h3>Sin - Tam - Eng</h3>
+        <p>Language</p>
+
+    </div>
+
+
+    <!-- Availability -->
+
+    <div class="doctor-detail-card availability-card">
+
+        <img src="assets/time.svg" alt="" class="detail-icon">
+
+        <h3>9:00 - 19:00</h3>
+        <p>Availability</p>
+
+    </div>
+
+</div>
+</section>
+
+<!-- Select Session Type -->
+
+<section class="session-type-section">
+
+    <h2>Select Session Type</h2>
+
+    <div class="session-options">
+
+        <!-- Option 1 -->
+
+        <label class="session-option">
+
+            <input type="radio" name="session" value="in-person">
+
+            <span class="custom-radio"></span>
+
+            <span class="session-label">In-Person Session</span>
+
+        </label>
+
+
+        <!-- Option 2 -->
+
+        <label class="session-option">
+
+            <input type="radio" name="session" value="video">
+
+            <span class="custom-radio"></span>
+
+            <span class="session-label">Video Call (Online)</span>
+
+        </label>
+
+
+        <!-- Option 3 -->
+
+        <label class="session-option">
+
+            <input type="radio" name="session" value="audio">
+
+            <span class="custom-radio"></span>
+
+            <span class="session-label">Audio Call</span>
+
+        </label>
+
+    </div>
+
+</section>
+
+<!-- Select Date and Time -->
+
+<section class="date-time-section">
+
+    <h2>Select Date and Time</h2>
+
+    <!-- Month Navigation -->
+
+<div class="month-navigation">
+
+    <button class="month-arrow" id="prevMonth" aria-label="Previous month">
+        <img src="assets/docback.svg" alt="">
+    </button>
+
+    <h3 id="currentMonth">November</h3>
+
+    <button class="month-arrow next-month" id="nextMonth" aria-label="Next month">
+        <img src="assets/docback.svg" alt="">
+    </button>
+
+</div>
+
+<div class="date-selector">
+
+    <button class="date-card">
+        <span>Wed</span>
+        <strong>11</strong>
+    </button>
+
+    <button class="date-card">
+        <span>Thu</span>
+        <strong>12</strong>
+    </button>
+
+    <button class="date-card">
+        <span>Fri</span>
+        <strong>13</strong>
+    </button>
+
+    <button class="date-card">
+        <span>Sat</span>
+        <strong>14</strong>
+    </button>
+
+    <button class="date-card" disabled>
+        <span>Sun</span>
+        <strong>15</strong>
+    </button>
+
+    <button class="date-card">
+        <span>Mon</span>
+        <strong>16</strong>
+    </button>
+
+    <button class="date-card">
+        <span>Tue</span>
+        <strong>17</strong>
+    </button>
+
+    <button class="date-card">
+        <span>Wed</span>
+        <strong>18</strong>
+    </button>
+
+    <button class="date-card">
+        <span>Thu</span>
+        <strong>19</strong>
+    </button>
+
+</div>
+</section>
+
+<!-- Available Time Slots -->
+
+<div class="time-slots">
+
+    <button class="time-slot">10:00 AM</button>
+    <button class="time-slot">11:00 AM</button>
+    <button class="time-slot">12:00 PM</button>
+
+    <button class="time-slot">2:00 PM</button>
+    <button class="time-slot">3:00 PM</button>
+    <button class="time-slot">5:00 PM</button>
+
+    <button class="time-slot">6:00 PM</button>
+
+</div>
+
+<!-- Appointment Reminder -->
+
+<div class="reminder-card">
+
+    <img src="assets/reminder.svg" alt="" class="reminder-icon">
+
+    <span class="reminder-text">
+        Remind me 1 hour before
+    </span>
+
+    <label class="reminder-toggle">
+
+        <input type="checkbox" id="reminderToggle">
+
+        <span class="toggle-slider"></span>
+
+    </label>
+
+</div>
+
+<!-- Consultation Fee Warning -->
+
+<div class="consultation-warning">
+
+    <img src="assets/warning.svg"
+         alt=""
+         class="warning-icon">
+
+    <p>
+        Please ensure that your consultation fee is settled before or immediately after the session to avoid any inconvenience.
+    </p>
+
+</div>
+
+<!-- Appointment Action Buttons -->
+
+<div class="appointment-actions">
+
+    <button class="cancel-booking-btn">
+        Cancel
+    </button>
+
+    <button class="confirm-booking-btn" disabled>
+    Confirm Booking
+</button>
+
+</div>
+</div>
+
+    <!-- Bottom Navigation -->
+            <nav class="bottom-nav" aria-label="Main Navigation">
+
+                <button class="nav-btn nav-active" aria-label="Home">
+                    <img src="icons/home.svg" alt="">
+                </button>
+
+                <button class="nav-btn" aria-label="Activity">
+                    <img src="icons/chart-box.svg" alt="">
+                </button>
+
+                <button class="nav-btn" aria-label="Cart">
+                    <img src="icons/shopping-cart.svg" alt="">
+                </button>
+
+                <button class="nav-btn" aria-label="Profile">
+                    <img src="icons/profile.svg" alt="">
+                </button>
+                </nav>
+            </section>
+
+        <!-- Booking Success Overlay -->
+<div class="booking-success-backdrop" id="booking-success-backdrop">
+
+    <div class="booking-success-notification">
+
+        <img src="assets/right.svg" alt="" class="booking-success-icon">
+
+        <div class="booking-success-content">
+
+            <p class="booking-success-title">Booking Confirmed!</p>
+
+            <p class="booking-success-subtitle">
+                Your appointment with Dr. Aisha Hamid has been successfully booked.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+    </main>
+
+<div class="reminder-toast"
+     id="reminderToast"
+     role="status"
+     aria-live="polite">
+</div>
+
+<script src="appointment.js"></script>
+
+        </body>
+        </html>

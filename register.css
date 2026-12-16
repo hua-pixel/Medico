@@ -1,0 +1,978 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   ROOT VARIABLES
+========================= */
+
+:root {
+    --gradient-start: #00A5CF;
+    --gradient-end: #7AE582;
+
+    --black: #000000;
+    --white: #FFFFFF;
+
+    --font-primary: 'Roboto', sans-serif;
+}
+
+
+/* =========================
+   BASE & VIEWPORT
+========================= */
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: #111111;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 16px;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   MAIN REGISTER SCREEN
+========================= */
+
+.register-screen {
+    width: min(100%, 402px);
+    height: min(874px, calc(100svh - 32px));
+
+    aspect-ratio: 402 / 874;
+
+    container-type: inline-size;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--white);
+    border-radius: 28px;
+
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   STATUS BAR
+========================= */
+
+.status-bar {
+    position: relative;
+
+    width: 100%;
+
+    padding: 4.5cqw 6cqw 0 8cqw;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 2;
+}
+
+.status-time {
+    font-size: 3.5cqw;
+    font-weight: 800;
+
+    line-height: 1;
+
+    color: var(--black);
+
+    white-space: nowrap;
+}
+
+.status-icons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 2cqw;
+}
+
+.signal-icon,
+.wifi-icon {
+    display: block;
+
+    width: 4.5cqw;
+    height: 4.5cqw;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+}
+
+
+/* =========================
+   BATTERY
+========================= */
+
+.battery {
+    width: 9.5cqw;
+    height: 4.5cqw;
+
+    background-color: rgba(123, 122, 122, 0.45);
+
+    border-radius: 30cqw;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+}
+
+.battery-inner {
+    position: absolute;
+
+    top: 0.3cqw;
+    left: 0.3cqw;
+    bottom: 0.3cqw;
+
+    width: calc(89% - 0.6cqw);
+
+    background-color: rgba(0, 0, 0, 0.55);
+
+    border-radius: 30cqw;
+}
+
+.battery span {
+    position: relative;
+    z-index: 1;
+
+    color: var(--white);
+
+    font-size: 2.75cqw;
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+
+/* =========================
+   REGISTER HEADING
+========================= */
+
+.register-heading {
+    position: absolute;
+
+    width: 137px;
+    height: 42px;
+
+    left: 50%;
+    top: 106px;
+
+    transform: translateX(-50%);
+
+    font-family: var(--font-primary);
+    font-size: 36px;
+    font-weight: 800;
+
+    color: #000000;
+    text-align: center;
+    line-height: 42px;
+
+    z-index: 2;
+}
+
+
+/* =========================
+   BACKGROUND OVERLAY
+========================= */
+
+.register-overlay {
+    position: absolute;
+
+    width: 99.5cqw;
+    height: 199cqw;
+
+    left: 0;
+    top: -11.2cqw;
+
+    transform: rotate(0deg);
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+
+/* =========================
+   BACKGROUND BLUR
+========================= */
+
+.register-blur {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    left: 0;
+
+    background: rgba(255, 255, 255, 0.5);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+
+/* =========================
+   TABLET RESPONSIVE
+   768px - 1199px
+========================= */
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+
+    body {
+        padding: 0;
+        background-color: #FFFFFF;
+        min-height: 100svh;
+    }
+     .register-screen {
+        width: 100%;
+        height: 100svh;
+
+        max-width: none;
+        aspect-ratio: auto;
+
+        border-radius: 0;
+        box-shadow: none;
+    }
+    /* Status Bar */
+
+    .status-bar {
+        padding: 18px 32px 0;
+    }
+
+    .status-time {
+        font-size: 18px;
+    }
+
+    .signal-icon,
+    .wifi-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .status-icons {
+        gap: 12px;
+    }
+
+    .battery {
+        width: 42px;
+        height: 21px;
+    }
+
+    .battery span {
+        font-size: 12px;
+    }
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+   Up to 767px
+========================= */
+
+@media screen and (max-width: 767px) {
+
+    body {
+        padding: 0;
+    }
+
+    .register-screen {
+        width: 100%;
+        height: 100svh;
+
+        max-width: none;
+        aspect-ratio: auto;
+
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+
+
+}
+
+/* =========================
+   DESKTOP PREVIEW
+   1200px and above
+========================= */
+
+@media screen and (min-width: 1200px) {
+
+    body {
+        padding: 16px;
+    }
+
+    .register-screen {
+        width: min(
+            402px,
+            calc((100svh - 32px) * 402 / 874)
+        );
+
+        height: auto;
+
+        aspect-ratio: 402 / 874;
+
+        border-radius: 28px;
+
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .register-button {
+    font-size: 1.25rem;
+}
+
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media screen and (max-width: 767px) {
+
+    .register-fields {
+        top: 42.5cqw;
+    }
+
+    .register-submit-button {
+        font-size: 3.98cqw;
+    }
+
+}
+
+.register-form {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    left: 0;
+
+    z-index: 2;
+}
+
+/* =========================
+   REGISTER FIELDS
+========================= */
+
+.register-fields {
+    position: absolute;
+
+    width: 85.32%;
+    height: auto;
+
+    left: 50%;
+    top: 42.5cqw;
+    z-index: 2;
+
+    transform: translateX(-50%);
+}
+
+
+/* Individual Fields */
+
+.register-field {
+    position: absolute;
+
+    width: 100%;
+    height: auto;
+}
+
+
+/* Field Labels */
+
+.register-field label {
+    position: absolute;
+
+    left: 1.74%;
+    top: 0;
+
+    font-family: var(--font-primary);
+    font-size: 3.98cqw;
+    font-weight: 500;
+
+    color: var(--black);
+
+    line-height: 19px;
+}
+
+
+/* Input Fields */
+
+.register-field > input,
+.password-input input {
+
+    position: absolute;
+
+    width: 100%;
+    height: 11.19cqw;
+
+    left: 0;
+    top: 6.72cqw;
+
+    padding: 0 4cqw;
+
+    background: var(--white);
+
+    border: 1px solid #00A5CF;
+    border-radius: 10px;
+
+    font-family: var(--font-primary);
+    font-size: 3.98cqw;
+    font-weight: 400;
+
+    color: var(--black);
+
+    outline: none;
+}
+
+
+/* Input Focus */
+
+.register-field input:focus {
+    border-color: #00A5CF;
+}
+
+
+/* =========================
+   FIELD POSITIONS
+========================= */
+
+.register-field:nth-child(1) {
+    top: 0;
+}
+
+.register-field:nth-child(2) {
+    top: 21.89cqw;
+}
+
+.register-field:nth-child(3) {
+    top: 43.78cqw;
+}
+
+.register-field:nth-child(4) {
+    top: 65.67cqw;
+}
+
+.register-field:nth-child(5) {
+    top: 92.29cqw;
+}
+
+
+/* =========================
+   PASSWORD INPUT
+========================= */
+
+.password-input {
+    position: absolute;
+
+    width: 100%;
+    height: 11.19cqw;
+
+    top: 6.72cqw;
+    left: 0;
+}
+
+.password-input input {
+    top: 0;
+
+    padding-right: 13cqw;
+}
+
+
+/* Password Eye Icon */
+
+.password-input img {
+    position: absolute;
+
+    width: 5.97cqw;
+    height: 5.97cqw;
+
+    right: 4.67%;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    object-fit: contain;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   PASSWORD HINT
+========================= */
+
+.password-hint {
+    position: absolute;
+
+    left: 1.74%;
+    top: 19.15cqw;
+
+    width: 83.67%;
+
+    font-family: var(--font-primary);
+    font-size: 3.48cqw;
+    font-weight: 400;
+
+    line-height: 16px;
+
+    color: var(--black);
+}
+
+
+/* =========================
+   TERMS & CONDITIONS
+========================= */
+
+.terms-condition {
+    position: absolute;
+
+    left: 1.74%;
+    top: 114.18cqw;
+
+    display: flex;
+    align-items: center;
+
+    gap: 1.99cqw;
+}
+
+
+/* Checkbox */
+
+.terms-condition input {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 5.97cqw;
+    height: 5.97cqw;
+
+    flex-shrink: 0;
+
+    background: var(--white);
+
+    border: 1px solid #00A5CF;
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+
+/* Checked State */
+
+.terms-condition input:checked {
+    background-color: #00A5CF;
+    border-color: #00A5CF;
+}
+
+.terms-condition input {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 5.97cqw;
+    height: 5.97cqw;
+
+    flex-shrink: 0;
+
+    background: #FFFFFF;
+
+    border: 1px solid #00A5CF;
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    position: relative;
+}
+
+
+/* Checked State */
+
+.terms-condition input:checked {
+    background-color: #00A5CF;
+}
+
+
+/* Checkmark */
+
+.terms-condition input:checked::after {
+    content: "✓";
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+
+/* Terms Label */
+
+.terms-condition label {
+    font-family: var(--font-primary);
+    font-size: 3.48cqw;
+    font-weight: 500;
+
+    color: var(--black);
+
+    white-space: nowrap;
+}
+
+
+/* Terms Link */
+
+.terms-condition a {
+    color: var(--black);
+    text-decoration: underline;
+    font-weight:600;
+}
+
+
+/* =========================
+   REGISTER BUTTON
+========================= */
+
+.register-submit-button {
+    position: absolute;
+
+    width: 85.32%;
+    height: 11.19cqw;
+
+    left: 50%;
+    top: 172.39cqw;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #00A5CF;
+
+    border: none;
+    border-radius: 10px;
+box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.25),
+    4px 4px 10px rgba(0, 0, 0, 0.25);
+    font-family: var(--font-primary);
+    font-size: 3.98cqw;
+    font-weight: 600;
+
+    color: var(--white);
+
+    cursor: pointer;
+
+    z-index: 2;
+
+    transition:
+        background-color 300ms ease,
+        transform 300ms ease;
+}
+
+
+/* Button Active */
+
+.register-submit-button:active {
+    background-color: #004E64;
+}
+
+
+/* =========================
+   LOGIN PROMPT
+========================= */
+
+.login-prompt {
+    position: absolute;
+
+    width: 228px;
+    height: 19px;
+
+    left: 50%;
+    bottom: 8%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    white-space: nowrap;
+
+    font-family: var(--font-primary);
+    font-size: 16px;
+    font-weight: 500;
+
+    color: #000000;
+
+    z-index: 3;
+}
+
+
+/* Login Link */
+
+.login-prompt a {
+    margin-left: 4px;
+
+    font-family: var(--font-primary);
+    font-size: 16px;
+    font-weight: 800;
+
+    color: #000000;
+
+    text-decoration: none;
+}
+
+/* =========================
+   TABLET RESPONSIVE
+   REGISTER SCREEN
+========================= */
+
+@media screen and (min-width: 744px) and (max-width: 1199px) {
+.register-fields {
+    width: min(85%, 520px);
+
+    left: 50%;
+    top: 171px;
+
+    transform: translateX(-50%);
+}
+
+
+    /* Individual Fields */
+
+    .register-field {
+        width: 100%;
+    }
+
+
+    /* Field Labels */
+
+    .register-field label {
+        left: 0;
+        top: 0;
+
+        font-size: 18px;
+        line-height: 19px;
+    }
+
+
+    /* Input Fields */
+
+    .register-field > input,
+    .password-input input {
+        width: 100%;
+        height: 54px;
+
+        left: 0;
+        top: 27px;
+
+        padding: 0 16px;
+
+        font-size: 16px;
+    }
+
+
+    /* Field Positions */
+
+    .register-field:nth-child(1) {
+        top: 0;
+    }
+
+    .register-field:nth-child(2) {
+        top: 101px;
+    }
+
+    .register-field:nth-child(3) {
+        top: 202px;
+    }
+
+    .register-field:nth-child(4) {
+        top: 303px;
+    }
+
+    .register-field:nth-child(5) {
+        top: 425px;
+    }
+
+
+    /* Password Input */
+
+    .password-input {
+        top: 27px;
+        height: 54px;
+    }
+
+    .password-input input {
+        top: 0;
+    }
+
+    .password-input img {
+        width: 24px;
+        height: 24px;
+    }
+
+
+    /* Password Hint */
+
+    .password-hint {
+        top: 86px;
+
+        font-size: 14px;
+        line-height: 16px;
+    }
+
+
+    /* Terms & Conditions */
+
+    .terms-condition {
+        top: 526px;
+        left: 0;
+
+        gap: 9px;
+    }
+
+    .terms-condition input {
+        width: 26px;
+        height: 26px;
+    }
+
+    .terms-condition label {
+        font-size: 16px;
+    }
+
+
+    /* Register Button */
+
+    .register-submit-button {
+       width: min(85%, 520px);
+        height: 54px;
+
+        left: 50%;
+        top: 743px;
+
+        transform: translateX(-50%);
+
+        font-size: 20px;
+    }
+
+
+    /* Login Prompt */
+
+    .login-prompt {
+        top: auto;
+        bottom: 8%;
+
+        left: 50%;
+        transform: translateX(-50%);
+
+        font-size: 20px;
+    }
+
+    .login-prompt,
+.login-prompt a {
+    font-size: 1.25rem;
+}
+
+}
+
+/* Password Error State */
+
+.password-input input.password-error {
+    border: 1px solid #FF0000;
+    background-color: #FFF0F0;
+}
+
+.password-hint.password-error-text {
+    color: #FF0000;
+}
+
+/* Password Valid State */
+
+.password-input input.password-valid {
+    border: 1px solid #00B050;
+    background-color: #F0FFF4;
+}
+
+/* =========================
+   FIELD VALIDATION STATES
+========================= */
+
+/* Invalid */
+
+.register-field input.field-invalid {
+    border: 1px solid #FF0000;
+    background-color: #FFF0F0;
+}
+
+/* Valid */
+
+.register-field input.field-valid {
+    border: 1px solid #00B050;
+    background-color: #F0FFF4;
+}
+
+/* Password Hint */
+
+.password-hint.password-error-text {
+    color: #FF0000;
+}
+
+.register-password-toggle {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+
+    border: none;
+    background: transparent;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    color: #999999;
+}
+
+/* Hide Browser Default Password Eye Icon */
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}

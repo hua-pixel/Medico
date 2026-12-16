@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Medico | Your health, Our priority</title>
+ <link rel="stylesheet" href="prescription.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="prescription-screen">
+
+        <section class="prescription-content" aria-label="Prescription">
+
+            <!-- Status Bar -->
+<header class="status-bar" aria-label="Status Bar">
+
+    <time class="status-time" datetime="19:45">19:45</time>
+
+    <div class="status-icons">
+
+        <img
+            src="icons/fluent_cellular-4g-24-filled.svg"
+            alt="4G mobile signal"
+            class="signal-icon"
+        >
+
+        <img
+            src="icons/wifi.svg"
+            alt="Wi-Fi signal"
+            class="wifi-icon"
+        >
+
+        <div class="battery">
+            <div class="battery-inner"></div>
+            <span>89%</span>
+        </div>
+
+    </div>
+
+</header>
+                <!-- Location Search Suggestions -->
+
+<div class="search-suggestions" id="search-suggestions">
+
+</div>
+
+<!-- Check Availability Button -->
+
+<button class="check-availability-btn" id="check-availability">
+    Check Availability
+</button>
+
+<!-- Pharmacy Results Section -->
+
+<section class="pharmacy-results" id="pharmacy-results">
+
+    <!-- Pharmacy Cards Scroll Area -->
+
+    <div class="pharmacy-scroll">
+
+        <!-- 1. Lanka Pharmacy -->
+
+        <div class="pharmacy-card">
+
+            <img src="assets/parma.svg" alt="" class="pharmacy-icon">
+
+            <div class="pharmacy-details">
+                <h3>Lanka Pharmacy</h3>
+                <p>Delivery available</p>
+                <span>Now open</span>
+            </div>
+
+            <div class="pharmacy-status">
+                Full available
+            </div>
+
+            <button class="view-button" data-pharmacy="lanka">
+    View
+</button>
+            
+
+        </div>
+
+
+        <!-- 2. Rajaya Osusala -->
+
+        <div class="pharmacy-card">
+
+            <img src="assets/parma.svg" alt="" class="pharmacy-icon">
+
+            <div class="pharmacy-details">
+                <h3>Rajaya Osusala</h3>
+                <p>In-store</p>
+                <span>Now open</span>
+            </div>
+
+            <div class="pharmacy-status">
+                Full available
+            </div>
+
+            <button class="view-button" data-pharmacy="rajaya">
+    View
+</button>
+
+        </div>
+
+
+        <!-- 3. People Pharmacy -->
+
+        <div class="pharmacy-card">
+
+            <img src="assets/parma.svg" alt="" class="pharmacy-icon">
+
+            <div class="pharmacy-details">
+                <h3>People Pharmacy</h3>
+                <p>Delivery available</p>
+                <span>Closing soon</span>
+            </div>
+
+            <div class="pharmacy-status closing-status">
+                Partly available
+            </div>
+
+            <button class="view-button" data-pharmacy="people">
+    View
+</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+            <!-- Prescription Header -->
+            <div class="prescription-header">
+
+                <button type="button" class="back-btn" aria-label="Go back">
+    <img src="assets/back.svg" alt="" class="back-icon">
+</button>
+
+                <h1>Prescription</h1>
+
+            </div>
+
+        <!-- Upload Prescription -->
+            <div class="upload-box">
+
+                <img
+                    src="assets/cam.svg"
+                    alt="Upload"
+                    class="camera-icon"
+                >
+
+                <p>Click here to upload the image</p>
+
+            </div>
+
+
+            <!-- Location Search Bar -->
+            <div class="search-bar">
+
+                <img
+                    src="icons/search.svg"
+                    alt="Search"
+                    class="search-icon"
+                >
+
+                <input
+                    type="text"
+                    placeholder="Search the location"
+                    class="search-input"
+                >
+
+                <img
+                    src="assets/basil_location-plus-solid.svg"
+                    alt="Select location"
+                    class="location-icon"
+                >
+
+            </div>
+
+            <!-- Upload Options Backdrop -->
+<div class="upload-backdrop" id="upload-backdrop"></div>
+
+
+<!-- Upload Options Bottom Sheet -->
+<div class="upload-sheet" id="upload-sheet">
+    <!-- Bottom Sheet Handle -->
+<div class="sheet-handle"></div>
+
+<h2>Upload prescription</h2>
+
+<p>Select an option below to upload the prescription.</p>
+
+    <!-- Take a Photo -->
+    <button class="upload-option" id="take-photo">
+
+        <img src="assets/camera.svg" alt="">
+
+        <span>Take a photo</span>
+
+    </button>
+
+    <!-- Choose from Gallery -->
+    <button class="upload-option" id="choose-gallery">
+
+        <img src="assets/gallery.svg" alt="">
+
+        <span>Choose from gallery</span>
+
+    </button>
+
+    <!-- Select from Saved -->
+    <button class="upload-option" id="select-saved">
+
+        <img src="assets/save.svg" alt="">
+
+        <span>Select from saved</span>
+
+    </button>
+
+</div>
+
+
+<!-- Camera Input -->
+<input
+    type="file"
+    id="camera-input"
+    accept="image/*"
+    capture="environment"
+    hidden
+>
+
+<!-- Gallery Input -->
+<input
+    type="file"
+    id="gallery-input"
+    accept="image/*"
+    hidden
+>
+
+<!-- Pharmacy Details Content -->
+<section class="pharmacy-detail-content" id="pharmacy-detail-content" hidden>
+<button type="button" class="restore-button" aria-label="Restore deleted medicines">
+    <img src="assets/restore.svg" alt="Restore">
+</button>
+
+<!-- Restore Popup -->
+
+<div class="restore-popup" id="restore-popup">
+
+    <div class="restore-popup-header">
+
+        <div class="restore-heading">
+            <img src="assets/restore.svg" alt="">
+            <div>
+                <h3>Deleted Medicines</h3>
+                <p>Restore your removed medicines</p>
+            </div>
+        </div>
+
+        <button type="button" class="close-restore" id="close-restore">
+    &times;
+</button>
+
+    </div>
+
+    <div class="deleted-medicine-list" id="deleted-medicine-list">
+
+        <div class="empty-restore">
+            <img src="assets/restore.svg" alt="">
+            <p>No deleted medicines</p>
+            <span>Deleted medicines will appear here.</span>
+        </div>
+
+    </div>
+
+</div>
+
+    <div class="medical-warning">
+        <img src="assets/warning.svg" alt="Warning" class="warning-icon">
+
+        <p>
+            Medical misuse may lead to legal consequences.
+            Please be responsible. Read
+            <a href="#" class="terms-link">Terms &amp; Conditions</a>
+            for more.
+        </p>
+    </div>
+
+    <!-- Selected Pharmacy Card -->
+
+<div class="selected-pharmacy-card">
+
+    <img src="assets/parma.svg"
+         alt="Pharmacy"
+         class="detail-pharmacy-icon">
+
+    <button class="favorite-button" aria-label="Add to favourites">
+        <img src="assets/heart.svg" alt="">
+    </button>
+    <div class="favourite-toast" id="favouriteToast">
+    Added to favourites ❤️
+</div>
+
+    <div class="detail-pharmacy-info">
+
+        <h3>Lanka Pharmacy</h3>
+
+        <p>Delivery available</p>
+
+        <span>Now open</span>
+
+    </div>
+
+    <!-- WhatsApp Button -->
+
+    <button class="contact-button whatsapp-button">
+
+        <img src="assets/whatsapp.svg" alt="">
+
+        <span>WhatsApp</span>
+
+    </button>
+
+    <!-- Call Button -->
+
+    <button class="contact-button call-button">
+
+        <img src="assets/call.svg" alt="">
+
+        <span>Call</span>
+
+    </button>
+
+</div>
+
+
+<!-- Medicine List -->
+
+<div class="medicine-list" id="medicine-list">
+
+<!-- Medicine 1 -->
+<div class="medicine-card medicine-one">
+
+    <div class="medicine-info">
+        <h3>Paracetamol 500mg - Tablet</h3>
+        <p>8 In-stock</p>
+        <span class="medicine-price">Rs.285</span>
+    </div>
+
+    <div class="medicine-actions">
+
+    <img src="assets/available.svg" alt="Available" class="available-icon">
+
+    <button class="delete-medicine" aria-label="Delete medicine">
+        <img src="assets/delete.svg" alt="">
+    </button>
+
+</div>
+
+    <div class="quantity-control">
+        <button class="quantity-minus" aria-label="Decrease quantity">
+            <img src="assets/minus.svg" alt="">
+        </button>
+
+        <span class="quantity">1</span>
+
+        <button class="quantity-plus" aria-label="Increase quantity">
+            <img src="assets/plus.svg" alt="">
+        </button>
+    </div>
+
+</div>
+
+
+<!-- Medicine 2 -->
+<div class="medicine-card medicine-two">
+
+    <div class="medicine-info">
+        <h3>Ibuprofen 200mg – Tablet</h3>
+        <p>18 In-stock</p>
+        <span class="medicine-price">Rs.630</span>
+    </div>
+
+    <div class="medicine-actions">
+
+    <img src="assets/available.svg" alt="Available" class="available-icon">
+
+    <button class="delete-medicine" aria-label="Delete medicine">
+        <img src="assets/delete.svg" alt="">
+    </button>
+
+</div>
+
+    <div class="quantity-control">
+        <button class="quantity-minus" aria-label="Decrease quantity">
+            <img src="assets/minus.svg" alt="">
+        </button>
+
+        <span class="quantity">1</span>
+
+        <button class="quantity-plus" aria-label="Increase quantity">
+            <img src="assets/plus.svg" alt="">
+        </button>
+    </div>
+
+</div>
+
+
+<!-- Medicine 3 -->
+<div class="medicine-card medicine-three">
+
+    <div class="medicine-info">
+        <h3>Paracetamol 120mg/5ml – Oral 
+            suspension (syrup)</h3>
+        <p>6 In-stock</p>
+        <span class="medicine-price">Rs.1400</span>
+    </div>
+
+    <div class="medicine-actions">
+
+    <img src="assets/available.svg" alt="Available" class="available-icon">
+
+    <button class="delete-medicine" aria-label="Delete medicine">
+        <img src="assets/delete.svg" alt="">
+    </button>
+
+</div>
+
+    <div class="quantity-control">
+        <button class="quantity-minus" aria-label="Decrease quantity">
+            <img src="assets/minus.svg" alt="">
+        </button>
+
+        <span class="quantity">1</span>
+
+        <button class="quantity-plus" aria-label="Increase quantity">
+            <img src="assets/plus.svg" alt="">
+        </button>
+    </div>
+
+</div>
+</div>
+
+<!-- Subtotal -->
+
+<div class="subtotal-card">
+
+    <span class="subtotal-label">Subtotal :</span>
+
+    <span class="subtotal-amount">Rs. 2315</span>
+
+</div>
+<!-- Prescription Actions -->
+
+<div class="prescription-actions">
+
+    <button class="add-to-cart-btn">
+        Add to cart
+    </button>
+
+    <button class="checkout-btn">
+        Go to checkout
+    </button>
+
+</div>
+
+</section>
+
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav" aria-label="Main Navigation">
+
+    <button class="nav-btn" aria-label="Home">
+        <img src="icons/home.svg" alt="">
+    </button>
+
+    <button class="nav-btn" aria-label="Activity">
+        <img src="icons/chart-box.svg" alt="">
+    </button>
+
+    <button class="nav-btn" aria-label="Cart">
+        <img src="icons/shopping-cart.svg" alt="">
+    </button>
+
+    <button class="nav-btn" aria-label="Profile">
+        <img src="icons/profile.svg" alt="">
+    </button>
+
+</nav>
+
+        </section>
+        </main>
+
+    <script src="prescription.js"></script>
+
+</body>
+</html>

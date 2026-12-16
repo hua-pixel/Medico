@@ -1,0 +1,2082 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   ROOT VARIABLES
+========================= */
+
+:root {
+    --gradient-start: #00A5CF;
+    --gradient-end: #7AE582;
+
+    --black: #000000;
+    --white: #FFFFFF;
+
+    --font-primary: 'Roboto', sans-serif;
+
+    
+}
+
+
+/* =========================
+   BASE & VIEWPORT
+========================= */
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: #111111;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 16px;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   MAIN APP SCREEN
+========================= */
+
+.order-screen {
+    width: 402px;
+    height: 874px;
+
+    aspect-ratio: 402 / 874;
+
+    container-type: inline-size;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--white);
+    border-radius: 28px;
+
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   STATUS BAR
+========================= */
+
+.status-bar {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    min-height: 44px;
+   padding: 0 6cqw 0 8cqw;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 53px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.status-time {
+    font-size: 3.5cqw;
+    font-weight: 800;
+
+    line-height: 1;
+
+    color: var(--black);
+
+    white-space: nowrap;
+}
+
+.status-icons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 2cqw;
+}
+
+.signal-icon,
+.wifi-icon {
+    display: block;
+
+    width: 4.5cqw;
+    height: 4.5cqw;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+}
+
+
+/* =========================
+   BATTERY
+========================= */
+
+.battery {
+    width: 9.5cqw;
+    height: 4.5cqw;
+
+    background-color: rgba(123, 122, 122, 0.45);
+
+    border-radius: 30cqw;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+}
+
+.battery-inner {
+    position: absolute;
+
+    top: 0.3cqw;
+    left: 0.3cqw;
+    bottom: 0.3cqw;
+
+    width: calc(89% - 0.6cqw);
+
+    background-color: rgba(0, 0, 0, 0.55);
+
+    border-radius: 30cqw;
+}
+
+.battery span {
+    position: relative;
+    z-index: 1;
+
+    color: var(--white);
+
+    font-size: 2.75cqw;
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+/* =========================
+  Order HEADER
+========================= */
+
+.order-header {
+    width: 100%;
+    min-height: 36px;
+    margin-top: 6px;
+    top: 61px;
+    left: 16px;
+    padding: 0 16px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.back-btn{
+    position: static;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.back-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.order-header h1 {
+    position: static;
+    flex: 1;
+    margin: 0;
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--black);
+}
+
+
+.filter-btn {
+    position: static;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.filter-btn img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* SCROLLABLE CONTENT */
+
+.scroll-content {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+
+    
+    padding-bottom: 90px;
+}
+
+.scroll-content::-webkit-scrollbar {
+    display: none;
+}
+
+/* =========================
+   ORDER PROGRESS INDICATOR
+========================= */
+
+.order-progress-indicator {
+    position: relative;
+
+    width: 246px;
+    height: 30px;
+
+    margin: 24px auto 0;
+
+    flex-shrink: 0;
+}
+
+/* FIRST COMPLETED STEP */
+
+.indicator-step.completed {
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    width: 30px;
+    height: 30px;
+}
+
+.indicator-step.completed img {
+    width: 30px;
+    height: 30px;
+
+    object-fit: contain;
+}
+
+/* REMAINING CIRCLES */
+
+.indicator-step:not(.completed) {
+    position: absolute;
+
+    width: 20px;
+    height: 20px;
+
+    top: 5px;
+
+    background: #D9D9D9;
+    border-radius: 50%;
+}
+
+.indicator-step:nth-of-type(3) {
+    left: 90px;
+}
+
+.indicator-step:nth-of-type(5) {
+    left: 160px;
+}
+
+.indicator-step:nth-of-type(7) {
+    left: 226px;
+}
+
+/* CONNECTING LINES */
+
+.indicator-line {
+    position: absolute;
+    height: 2px;
+
+    background: #E0E0E0;
+
+    top: 15px;
+
+    z-index: 0;
+}
+
+.indicator-step {
+    z-index: 1;
+}
+
+.indicator-line:nth-of-type(2) {
+    left: 30px;
+    width: 63px;
+}
+
+.indicator-line:nth-of-type(4) {
+    left: 95px;
+    width: 66px;
+}
+
+.indicator-line:nth-of-type(6) {
+    left: 167px;
+    width: 66px;
+}
+
+.order-success-animation {
+    position: static;
+    width: 180px;
+    height: 186px;
+    margin: 0 auto 12px;
+}
+
+.order-confirmation {
+    width: 100%;
+    padding: 16px 24px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.order-confirmation h2 {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-bottom: 8px;
+    font-family: var(--font-primary);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--black);
+}
+
+.order-confirmation p {
+    position: static;
+    width: 100%;
+    max-width: 347px;
+    height: auto;
+    margin: 0 auto;
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    line-height: 1.4;
+    font-weight: 500;
+    color: var(--black);
+}
+/* =========================
+   ORDER SUMMARY CARD
+========================= */
+
+.order-summary-card {
+    position: relative;
+    margin: 24px auto 0;
+    width: 370px;
+    height: 283px;
+    flex-shrink: 0;
+
+    background: rgba(0, 165, 207, 0.10);
+    border-radius: 12px;
+}
+
+/* PHARMACY INFO */
+
+.pharmacy-info {
+    position: absolute;
+    top: 12px;
+    left: 13.96px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pharmacy-icon {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.pharmacy-info h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 19px;
+    color: #000000;
+}
+
+
+/* SUBTOTAL */
+
+.subtotal-info {
+    position: absolute;
+    top: 49px;
+    left: 13px;
+    right: 13px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.subtotal-label,
+.subtotal-price {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 16px;
+    color: #000000;
+}
+
+/* DELIVERY FEE */
+
+.delivery-fee-info {
+    position: absolute;
+    top: 71px;
+    left: 13px;
+    right: 13px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.delivery-fee-label,
+.delivery-fee-price {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 16px;
+    color: #000000;
+}
+
+/* TOTAL */
+
+.total-info {
+    position: absolute;
+    top: 99px;
+    left: 13px;
+    right: 13px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.total-label {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 19px;
+    color: #000000;
+}
+
+.total-price {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 19px;
+    color: #2BB673;
+}
+
+
+/* ORDER DETAILS */
+
+.order-details {
+    position: absolute;
+    top: 137px;
+    left: 13px;
+    right: 13px;
+
+    display: flex;
+    justify-content: space-between;
+}
+
+.order-number,
+.order-date {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.order-number-label,
+.order-number-value,
+.order-date-label,
+.order-date-value {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 16px;
+    color: #000000;
+}
+
+
+/* PAYMENT METHOD */
+
+.payment-method {
+    position: absolute;
+    top: 190px;
+    left: 14.96px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.payment-check-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.payment-method span {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 16px;
+    color: #000000;
+}
+
+/* =========================
+   DOWNLOAD BUTTON
+========================= */
+
+.download-btn {
+    position: absolute;
+    top: 221px;
+    left: 97px;
+
+    width: 175px;
+    height: 45px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #00A5CF;
+    color: #FFFFFF;
+    box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.25),
+    4px 4px 10px rgba(0, 0, 0, 0.25);
+
+
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 19px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: background-color 200ms ease,
+                transform 150ms ease;
+}
+
+
+/* HOVER STATE */
+
+.download-btn:hover {
+    background: #008FB5;
+}
+
+
+/* CLICK / ACTIVE STATE */
+
+.download-btn:active {
+    background: #004E64;
+    transform: scale(0.97);
+}
+
+
+/* KEYBOARD FOCUS */
+
+.download-btn:focus-visible {
+    outline: 2px solid #004E64;
+    outline-offset: 3px;
+}
+
+/* GO TO FILE BUTTON */
+
+.go-to-file-btn {
+    display: none;
+
+    width: 100%;
+    height: 42px;
+
+    margin-top: 18px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #008FB5;
+    color: #FFFFFF;
+
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.go-to-file-btn:hover {
+    background: #004E64;
+}
+
+.go-to-file-btn:focus-visible {
+    outline: 2px solid #004E64;
+    outline-offset: 3px;
+}
+
+/* TRACKING DETAILS CARD */
+
+.tracking-details-card {
+    position: relative;
+    width: 370px;
+    height: 141px;
+    margin: 24px auto 0;
+    flex-shrink: 0;
+
+    background: rgba(68, 231, 34, 0.10);
+    border-radius: 10px;
+}
+
+/* HEADING */
+
+.tracking-details-card h3 {
+    position: absolute;
+    left: 14px;
+    top: 10px;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #000000;
+}
+
+/* COURIER */
+
+.tracking-courier {
+    position: absolute;
+    left: 14px;
+    top: 45px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tracking-courier img {
+    width: 24px;
+    height: 24px;
+}
+
+.tracking-courier span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #000000;
+}
+
+/* TRACKING NUMBER */
+
+.tracking-number {
+    position: absolute;
+    left: 14px;
+    top: 83px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tracking-label,
+.tracking-value,
+.delivery-label,
+.delivery-date {
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #000000;
+}
+
+/* STATUS */
+
+.tracking-status {
+    position: absolute;
+    left: 265px;
+    top: 10px;
+
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.status-dot {
+    width: 14px;
+    height: 14px;
+    background: #44E722;
+    border-radius: 50%;
+}
+
+.tracking-status span:last-child {
+    font-size: 14px;
+    font-weight: 500;
+    color: #000000;
+}
+
+/* ESTIMATED DELIVERY */
+
+.estimated-delivery {
+    position: absolute;
+    left: 237px;
+    top: 82px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+/* CANCEL ORDER BUTTON */
+
+.cancel-order-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 343px;
+    height: 45px;
+    margin: 24px auto 30px;
+    background: #FFFFFF;
+    border: 1px solid #D2192F;
+    border-radius: 8px;
+    box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.25),
+    4px 4px 10px rgba(0, 0, 0, 0.25);
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #D2192F;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* CANCEL CONFIRMATION BACKDROP */
+
+.cancel-confirm-backdrop {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.5);
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 30;
+}
+
+/* MODAL */
+
+.cancel-confirm-modal {
+    width: calc(100% - 40px);
+    max-width: 350px;
+
+    padding: 24px 20px;
+
+    background: #FFFFFF;
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+transform: scale(0.85);
+transition: opacity 250ms ease, transform 250ms ease;
+}
+
+.cancel-confirm-backdrop.show .cancel-confirm-modal {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.cancel-confirm-modal h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #000000;
+}
+
+.cancel-question {
+    margin-top: 12px;
+
+    font-size: 15px;
+    line-height: 21px;
+    color: #333333;
+}
+
+/* WARNING */
+
+.cancel-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-top: 20px;
+    padding: 12px;
+
+    background: #FFF0F0;
+    border-radius: 10px;
+
+    text-align: left;
+}
+
+.cancel-warning img {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.cancel-warning p {
+    font-size: 13px;
+    line-height: 19px;
+    font-weight: 500;
+    color: #D2192F;
+}
+
+/* ACTION BUTTONS */
+
+.cancel-actions {
+    display: flex;
+    gap: 12px;
+
+    margin-top: 22px;
+}
+
+.cancel-actions button {
+    flex: 1;
+    height: 42px;
+
+    border-radius: 8px;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+#confirmCancelBtn {
+    background: #D2192F;
+    color: #FFFFFF;
+    border: none;
+}
+
+#keepOrderBtn {
+    background: #FFFFFF;
+    color: #000000;
+    border: 1px solid #CCCCCC;
+}
+
+.cancel-success-toast {
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-15px);
+
+    width: calc(100% - 32px);
+    max-width: 369px;
+    min-height: 76px;
+
+    padding: 12px;
+
+    display: none;
+    align-items: center;
+    gap: 12px;
+
+    background: #E1FFE3;
+    border: 1px solid #44E722;
+    border-radius: 16px;
+
+    z-index: 40;
+
+    animation: cancelToastIn 400ms ease forwards;
+}
+
+.cancel-success-toast img {
+    width: 45px;
+    height: 45px;
+}
+
+.cancel-success-toast h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #000;
+}
+
+.cancel-success-toast p {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 17px;
+    color: #000;
+}
+
+@keyframes cancelToastIn {
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* =========================
+   ORDER SUCCESS TOAST
+========================= */
+
+.order-success-toast {
+    position: absolute;
+    top: 65px;
+    left: 50%;
+
+    width: calc(100% - 32px);
+    max-width: 369px;
+    min-height: 76px;
+
+    padding: 12px;
+
+    display: none;
+    align-items: center;
+    gap: 12px;
+
+    background: #E1FFE3;
+    border: 1px solid #44E722;
+    border-radius: 10px;
+
+    z-index: 40;
+
+    opacity: 0;
+    transform: translate(-50%, -25px);
+}
+
+/* MOVE IN */
+
+.order-success-toast.show {
+    display: flex;
+    animation: orderToastMoveIn 500ms ease forwards;
+}
+
+/* MOVE OUT */
+
+.order-success-toast.hide {
+    display: flex;
+    animation: orderToastMoveOut 500ms ease forwards;
+}
+
+/* ICON */
+
+.order-success-toast img {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+}
+
+/* TEXT */
+
+.order-success-toast h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #000;
+}
+
+.order-success-toast p {
+    margin-top: 4px;
+    font-size: 0.8125rem;
+    line-height: 1.1rem;
+    color: #000;
+}
+
+/* ANIMATIONS */
+
+@keyframes orderToastMoveIn {
+
+    from {
+        opacity: 0;
+        transform: translate(-50%, -25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@keyframes orderToastMoveOut {
+
+    from {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(-50%, -25px);
+    }
+}
+
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+
+    .order-success-toast {
+        top: 65px;
+        width: calc(100% - 48px);
+        max-width: 420px;
+        min-height: 82px;
+        padding: 14px;
+        gap: 14px;
+    }
+
+    .order-success-toast img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .order-success-toast h3 {
+        font-size: 1.0625rem;
+    }
+
+    .order-success-toast p {
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+    }
+}
+/* MEDICINE RETURN WARNING */
+
+.medicine-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    width: 318px;
+    height: 48px;
+
+    margin: 24px auto 0;
+    flex-shrink: 0;
+}
+
+.warning-icon {
+    width: 34px;
+    height: 31px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.medicine-warning p {
+    width: 287px;
+    height: 48px;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 16px;
+
+    color: #D2192F;
+}
+
+/* =========================
+   BOTTOM NAVIGATION
+========================= */
+
+.bottom-nav {
+    position: absolute;
+
+    width: calc(100% - 2.5rem);
+    height: 4rem;
+
+    left: 50%;
+    right: auto;
+    bottom: 0.75rem;
+
+    transform: translateX(-50%);
+
+    padding: 0 1rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    background: rgba(141 138 138 / 5%);
+
+backdrop-filter: blur(15px);
+-webkit-backdrop-filter: blur(15px);
+
+border: 1px solid rgba(255, 255, 255, 0.8);
+border-radius: 10px;
+
+box-shadow:
+    0 4px 18px rgba(0, 78, 100, 0.12),
+    inset 0 1px 2px rgba(255, 255, 255, 0.6);
+
+    z-index: 100;
+}
+
+
+.nav-btn {
+    width: 11.2cqw;
+    height: 11.2cqw;
+
+    background: none;
+    border: none;
+    border-radius: 1.25cqw;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    transition: background-color 150ms ease;
+}
+
+.nav-btn img {
+    width: 6.7cqw;
+    height: 6.7cqw;
+    object-fit: contain;
+     filter: brightness(0);
+}
+
+
+
+/* =========================
+   DOWNLOAD BACKDROP
+========================= */
+
+.download-backdrop {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 20;
+}
+
+
+/* =========================
+   DOWNLOAD NOTIFICATION
+========================= */
+
+.download-notification {
+    width: calc(100% - 32px);
+    max-width: 369px;
+    min-height: 150px;
+
+    padding: 22px 20px;
+
+    background: #FFFFFF;
+    border-radius: 20px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+
+/* HEADER */
+
+.download-notification-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.download-notification-header h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 20px;
+    color: #000000;
+}
+
+#downloadPercentage {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #00A5CF;
+    white-space: nowrap;
+}
+
+
+/* MESSAGE */
+
+#downloadMessage {
+    margin-top: 10px;
+
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 20px;
+
+    color: #555555;
+}
+
+
+/* PROGRESS TRACK */
+
+.download-progress-track {
+    width: 100%;
+    height: 8px;
+
+    margin-top: 18px;
+
+    background: #E6E6E6;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+
+/* PROGRESS FILL */
+
+.download-progress-fill {
+    width: 0%;
+    height: 100%;
+
+    background: #00A5CF;
+    border-radius: 20px;
+
+    transition: width 100ms linear;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+   320px - 767px
+========================================= */
+
+@media screen and (max-width: 767px) {
+
+    body {
+        width: 100%;
+
+        height: 100vh;
+        height: 100svh;
+
+        min-height: 100svh;
+
+        padding: 0;
+
+        background: #FFFFFF;
+
+        overflow: hidden;
+    }
+
+    .order-screen {
+        width: 100vw;
+        height: 100svh;
+
+        aspect-ratio: auto;
+
+        border-radius: 0;
+
+        box-shadow: none;
+
+        flex-shrink: 0;
+    }
+
+    /* RESPONSIVE CARDS */
+
+.order-summary-card,
+.tracking-details-card {
+    width: calc(100% - 32px);
+    max-width: 370px;
+}
+
+/* MEDICINE WARNING */
+
+.medicine-warning {
+    width: calc(100% - 64px);
+    max-width: 318px;
+}
+
+/* TRACKING CARD - SMALL MOBILE */
+
+.tracking-status {
+    left: auto;
+    right: 14px;
+}
+
+.estimated-delivery {
+    left: auto;
+    right: 14px;
+}
+
+/* RESPONSIVE TYPOGRAPHY */
+
+.pharmacy-info h2,
+.total-label,
+.total-price,
+.payment-method span,
+.tracking-details-card h3 {
+    font-size: clamp(0.8rem, 4cqw, 1rem);
+}
+
+.subtotal-label,
+.subtotal-price,
+.delivery-fee-label,
+.delivery-fee-price,
+.order-number-label,
+.order-number-value,
+.order-date-label,
+.order-date-value,
+.tracking-courier span,
+.tracking-label,
+.tracking-value,
+.delivery-label,
+.delivery-date,
+.tracking-status span:last-child {
+    font-size: clamp(0.72rem, 3.5cqw, 0.875rem);
+}
+
+.medicine-warning p {
+    font-size: clamp(0.72rem, 3.5cqw, 0.875rem);
+    line-height: 1.2;
+}
+
+.download-btn,
+.cancel-order-btn {
+    font-size: clamp(0.8rem, 4cqw, 1rem);
+}
+
+/* =========================
+   SMALL MOBILE
+   320px - 360px
+========================= */
+
+@media screen and (max-width: 360px) {
+
+    /* DOWNLOAD BUTTON CENTER */
+
+    .download-btn {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .download-btn:active {
+        transform: translateX(-50%) scale(0.97);
+    }
+
+    /* HEADER FONT */
+
+    .order-header h1 {
+        font-size: 1.3rem;
+    }
+
+    /* ORDER CONFIRMATION HEADING */
+
+    .order-confirmation h2 {
+        font-size: 18px;
+    }
+
+    /* PHARMACY HEADING */
+
+    .pharmacy-info h2 {
+        font-size: 0.9rem;
+    }
+
+    /* TRACKING HEADING */
+
+    .tracking-details-card h3 {
+        font-size: 14px;
+    }
+}
+
+/* FILTER ICON */
+
+.filter-btn {
+    right: 16px;
+    width: 24px;
+    height: 24px;
+}
+
+.filter-btn img {
+    width: 24px;
+    height: 24px;
+}
+
+
+/* CANCEL ORDER BUTTON */
+
+.cancel-order-btn {
+    width: calc(100% - 32px);
+    max-width: 343px;
+    height: 45px;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    font-size: 0.9rem;
+}
+
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+   768px - 1199px
+========================================= */
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+
+    body {
+        padding: 0;
+        margin: 0;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background: #FFFFFF;
+        overflow: hidden;
+    }
+
+    .order-screen {
+        width: min(100%, 1024px);
+        max-width: 1024px;
+
+        height: 100svh;
+        aspect-ratio: auto;
+
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+
+/* =========================
+   STATUS BAR - TABLET
+========================= */
+
+    .status-bar {
+        padding: 18px 32px 0;
+    }
+
+    .status-time {
+        font-size: 18px;
+    }
+
+    .signal-icon,
+    .wifi-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .status-icons {
+        gap: 12px;
+    }
+
+    .battery {
+        width: 42px;
+        height: 21px;
+    }
+
+    .battery span {
+        font-size: 12px;
+    }
+
+/* =========================
+   ORDER HEADER - TABLET
+========================= */
+
+.order-header {
+    width: 100%;
+    min-height: 42px;
+
+    margin-top: 8px;
+    padding: 0 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+.back-btn {
+    width: 32px;
+    height: 32px;
+}
+
+.back-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.order-header h1 {
+    flex: 1;
+
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 2.375rem;
+    font-weight: 700;
+}
+
+.filter-btn {
+    position: static;
+
+    width: 32px;
+    height: 32px;
+}
+
+.filter-btn img {
+    width: 24px;
+    height: 24px;
+}
+
+
+/* ORDER PROGRESS INDICATOR - TABLET */
+
+.order-progress-indicator {
+    width: 320px;
+    height: 39px;
+    margin: 30px auto 0;
+}
+
+/* FIRST COMPLETED STEP */
+
+.indicator-step.completed {
+    width: 39px;
+    height: 39px;
+}
+
+.indicator-step.completed img {
+    width: 39px;
+    height: 39px;
+}
+
+/* REMAINING CIRCLES */
+
+.indicator-step:not(.completed) {
+    width: 26px;
+    height: 26px;
+    top: 6.5px;
+}
+
+.indicator-step:nth-of-type(3) {
+    left: 117px;
+}
+
+.indicator-step:nth-of-type(5) {
+    left: 208px;
+}
+
+.indicator-step:nth-of-type(7) {
+    left: 294px;
+}
+
+/* CONNECTING LINES */
+
+.indicator-line {
+    height: 2.6px;
+    top: 19.5px;
+}
+
+.indicator-line:nth-of-type(2) {
+    left: 39px;
+    width: 82px;
+}
+
+.indicator-line:nth-of-type(4) {
+    left: 124px;
+    width: 86px;
+}
+
+.indicator-line:nth-of-type(6) {
+    left: 217px;
+    width: 86px;
+}
+
+/* ORDER SUCCESS ANIMATION - TABLET */
+
+    .order-success-toast {
+        top: 65px;
+        width: calc(100% - 48px);
+        max-width: 520px;
+        min-height: 82px;
+        padding: 14px;
+        gap: 14px;
+    }
+
+    .order-success-toast img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .order-success-toast h3 {
+        font-size: 1.25rem;
+    }
+
+    .order-success-toast p {
+        font-size: 1rem;
+        line-height: 1.25rem;
+    }
+
+.order-success-animation {
+    width: 230px;
+    height: 238px;
+    margin: 0 auto 16px;
+}
+
+.order-confirmation {
+        padding: 20px 32px 12px;
+    }
+
+    .order-confirmation h2 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+
+    .order-confirmation p {
+        max-width: 500px;
+        font-size: 1.125rem;
+    }
+
+    /* ORDER SUMMARY CARD */
+
+    .order-summary-card {
+        width: 90%;
+        width: min(45rem, calc(100% - 3rem));
+        height: 340px;
+        margin-top: 30px;
+        border-radius: 10px;
+    }
+
+    /* PHARMACY INFO */
+
+    .pharmacy-info {
+        top: 16px;
+        left: 20px;
+        gap: 12px;
+    }
+
+    .pharmacy-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .pharmacy-info h2 {
+        font-size: 1.25rem;
+        line-height: 1.4;
+    }
+
+    /* SUBTOTAL */
+
+    .subtotal-info {
+        top: 65px;
+        left: 20px;
+        right: 20px;
+    }
+
+    .subtotal-label,
+    .subtotal-price {
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+
+    /* DELIVERY FEE */
+
+    .delivery-fee-info {
+        top: 93px;
+        left: 20px;
+        right: 20px;
+    }
+
+    .delivery-fee-label,
+    .delivery-fee-price {
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+
+    /* TOTAL */
+
+    .total-info {
+        top: 130px;
+        left: 20px;
+        right: 20px;
+    }
+
+    .total-label,
+    .total-price {
+        font-size: 1.125rem;
+        line-height: 1.4;
+    }
+
+    /* ORDER DETAILS */
+
+    .order-details {
+        top: 180px;
+        left: 20px;
+        right: 20px;
+    }
+
+    .order-number,
+    .order-date {
+        gap: 6px;
+    }
+
+    .order-number-label,
+    .order-number-value,
+    .order-date-label,
+    .order-date-value {
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+
+    /* PAYMENT METHOD */
+
+    .payment-method {
+        top: 245px;
+        left: 20px;
+        gap: 10px;
+    }
+
+    .payment-check-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .payment-method span {
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+
+    /* DOWNLOAD BUTTON */
+
+    .download-btn {
+        top: 270px;
+        left: 50%;
+        transform: translateX(-50%);
+
+        width: min(20rem, 100%);
+        height: 54px;
+
+        font-size: 1.125rem;
+        line-height: 1.4;
+        border-radius: 12px;
+    }
+
+    .download-btn:active {
+        background: #004E64;
+        transform: translateX(-50%) scale(0.97);
+    }
+
+    /* GO TO FILE BUTTON */
+
+    .go-to-file-btn {
+        height: 48px;
+        margin-top: 22px;
+        font-size: 1.125rem;
+        border-radius: 12px;
+    }
+
+    /* TRACKING DETAILS CARD */
+
+    .tracking-details-card {
+        width: 90%;
+        width: min(45rem, calc(100% - 3rem));
+        height: 175px;
+        margin-top: 30px;
+        border-radius: 14px;
+    }
+
+    /* HEADING */
+
+    .tracking-details-card h3 {
+        left: 20px;
+        top: 14px;
+
+        font-size: 1.25rem;
+    }
+
+    /* COURIER */
+
+    .tracking-courier {
+        left: 20px;
+        top: 58px;
+        gap: 12px;
+    }
+
+    .tracking-courier img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .tracking-courier span {
+        font-size: 1rem;
+    }
+
+    /* TRACKING NUMBER */
+
+    .tracking-number {
+        left: 20px;
+        top: 105px;
+        gap: 6px;
+    }
+
+    .tracking-label,
+    .tracking-value,
+    .delivery-label,
+    .delivery-date {
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+
+    /* STATUS */
+
+    .tracking-status {
+        left: auto;
+        right: 20px;
+        top: 15px;
+        gap: 7px;
+    }
+
+    .status-dot {
+        width: 20px;
+        height: 20px;
+    }
+
+    .tracking-status span:last-child {
+        font-size: 1rem;
+    }
+
+    /* ESTIMATED DELIVERY */
+
+    .estimated-delivery {
+        left: auto;
+        right: 20px;
+        top: 105px;
+        gap: 6px;
+    }
+
+    .medicine-warning {
+        width: 90%;
+        width: min(45rem, calc(100% - 3rem));
+        height: auto;
+
+        margin-top: 30px;
+        gap: 14px;
+    }
+
+    .warning-icon {
+        width: 38px;
+        height: 36px;
+    }
+
+    .medicine-warning p {
+        width: 100%;
+        height: auto;
+
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .cancel-order-btn {
+        width: 90%;
+        max-width: 520px;
+        height: 54px;
+        margin: 30px auto 35px;
+        border-radius: 10px;
+        font-size: 1.125rem;
+    }
+
+    /* CANCEL CONFIRMATION MODAL */
+
+    .cancel-confirm-modal {
+        width: calc(100% - 64px);
+        max-width: 480px;
+        padding: 30px 28px;
+        border-radius: 24px;
+    }
+
+    .cancel-confirm-modal h2 {
+        font-size: 1.5rem;
+        line-height: 1.3;
+    }
+
+    .cancel-question {
+        margin-top: 16px;
+        font-size: 1.125rem;
+        line-height: 1.5;
+    }
+
+    /* WARNING */
+
+    .cancel-warning {
+        gap: 12px;
+        margin-top: 24px;
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .cancel-warning img {
+        width: 26px;
+        height: 26px;
+    }
+
+    .cancel-warning p {
+        font-size: 0.9375rem;
+        line-height: 1.5;
+    }
+
+    /* ACTION BUTTONS */
+
+    .cancel-actions {
+        gap: 16px;
+        margin-top: 26px;
+    }
+
+    .cancel-actions button {
+        height: 48px;
+        border-radius: 10px;
+        font-size: 1rem;
+    }
+
+    /* SUCCESS TOAST */
+
+    .cancel-success-toast {
+        top: 75px;
+        width: calc(100% - 48px);
+        max-width: 500px;
+        min-height: 86px;
+        padding: 16px;
+        gap: 14px;
+        border-radius: 18px;
+    }
+
+    .cancel-success-toast img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .cancel-success-toast h3 {
+        font-size: 1.125rem;
+        line-height: 1.3;
+    }
+
+    .cancel-success-toast p {
+        margin-top: 5px;
+        font-size: 0.9375rem;
+        line-height: 1.4;
+    }
+
+    .download-notification {
+        width: calc(100% - 64px);
+        max-width: 480px;
+        min-height: 175px;
+
+        padding: 28px 26px;
+        border-radius: 24px;
+    }
+
+    /* HEADER */
+
+    .download-notification-header {
+        gap: 14px;
+    }
+
+    .download-notification-header h2 {
+        font-size: 1.25rem;
+        line-height: 1.4;
+    }
+
+    #downloadPercentage {
+        font-size: 1rem;
+    }
+
+    /* MESSAGE */
+
+    #downloadMessage {
+        margin-top: 14px;
+
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    /* PROGRESS TRACK */
+
+    .download-progress-track {
+        height: 10px;
+        margin-top: 22px;
+    }
+
+/* =========================
+   BOTTOM NAVIGATION - TABLET
+========================= */
+
+    .bottom-nav {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+
+    width: 720px;
+    max-width: 100%;
+
+    height: 4.5rem;
+    padding: 0 1.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #00a6cf2d;
+
+backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
+
+border: 1px solid rgba(255, 255, 255, 0.75);
+
+box-shadow:
+    0 8px 24px rgba(0, 78, 100, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+    z-index: 20;
+
+    transform: translateX(-50%);
+    z-index: 5;
+}
+
+.nav-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+}
+
+.nav-btn img {
+    width: 1.625rem;
+    height: 1.625rem;
+    object-fit: contain;
+}
+
+}
+

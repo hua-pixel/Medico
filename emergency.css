@@ -1,0 +1,1080 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   ROOT VARIABLES
+========================= */
+
+:root {
+    --gradient-start: #00A5CF;
+    --gradient-end: #7AE582;
+
+    --black: #000000;
+    --white: #FFFFFF;
+
+    --font-primary: 'Roboto', sans-serif;
+}
+
+
+/* =========================
+   BASE & VIEWPORT
+========================= */
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: #111111;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 16px;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   MAIN APP SCREEN
+========================= */
+
+.emergency-screen {
+    width: 402px;
+    height: 874px;
+
+    aspect-ratio: 402 / 874;
+
+    container-type: inline-size;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--white);
+    border-radius: 28px;
+
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   STATUS BAR
+========================= */
+
+.status-bar {
+    width: 100%;
+
+    padding: 4.5cqw 6cqw 0 8cqw;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 2;
+}
+
+.status-time {
+    font-size: 3.5cqw;
+    font-weight: 800;
+
+    line-height: 1;
+
+    color: var(--black);
+
+    white-space: nowrap;
+}
+
+.status-icons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 2cqw;
+}
+
+.signal-icon,
+.wifi-icon {
+    display: block;
+
+    width: 4.5cqw;
+    height: 4.5cqw;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+}
+
+
+/* =========================
+   BATTERY
+========================= */
+
+.battery {
+    width: 9.5cqw;
+    height: 4.5cqw;
+
+    background-color: rgba(123, 122, 122, 0.45);
+
+    border-radius: 30cqw;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+}
+
+.battery-inner {
+    position: absolute;
+
+    top: 0.3cqw;
+    left: 0.3cqw;
+    bottom: 0.3cqw;
+
+    width: calc(89% - 0.6cqw);
+
+    background-color: rgba(0, 0, 0, 0.55);
+
+    border-radius: 30cqw;
+}
+
+.battery span {
+    position: relative;
+    z-index: 1;
+
+    color: var(--white);
+
+    font-size: 2.75cqw;
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+/* =========================
+   EMERGENCY HEADER
+========================= */
+
+.emergency-header {
+    position: relative;
+
+    width: calc(100% - 2rem);
+    margin: 0 auto;
+    padding-top: 0.5rem;
+
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.emergency-header h1 {
+    font-family: var(--font-primary);
+    margin: 0;
+
+    font-size: 1.5rem;
+    line-height: 1.5rem;
+    font-weight: 700;
+
+    color: #000000;
+}
+
+.back-btn {
+    width: 24px;
+    height: 24px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.back-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.emergency-search-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+
+    margin-left: auto;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.emergency-search-btn img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.back-icon {
+    width: 24px;
+    height: 24px;
+
+    object-fit: contain;
+}
+
+.emergency-header h1 {
+    font-family: 'Roboto', sans-serif;
+     margin: 0;
+    font-size: 24px;
+    line-height: 24px;
+    font-weight: 700;
+
+    line-height: 1;
+
+    color: #000000;
+}
+
+.back-btn {
+    width: 24px;
+    height: 24px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+.back-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.emergency-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* =========================
+   CHECKOUT SCROLL
+========================= */
+
+.emergency-scroll {
+    position: absolute;
+
+    top: 42px;
+    bottom: 17.4cqw;
+
+    left: 0;
+    right: 0;
+
+    width: 100%;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    overscroll-behavior: contain;
+}
+
+.emergency-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* =========================
+   SCROLL INNER CONTENT
+========================= */
+
+.emergency-scroll-inner {
+    position: relative;
+    width: 100%;
+    min-height: 100%;
+    height: auto;
+    padding-bottom: 1rem;
+}
+
+/* =========================
+   EMERGENCY NOTICE
+========================= */
+
+.emergency-notice {
+    width: calc(100% - 2rem);
+    min-height: 5.1875rem;
+
+    margin: 1.5rem auto 1rem;
+    padding: 0.75rem 1rem;
+
+    display: flex;
+    align-items: center;
+
+    background: rgba(255, 153, 154, 0.10);
+
+    border: 1px solid #D2192F;
+    border-radius: 0.625rem;
+
+    box-sizing: border-box;
+}
+
+.emergency-notice p {
+    width: 100%;
+    margin: 0;
+
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.1875rem;
+
+    color: #000000;
+}
+
+/* Important Emergency Numbers */
+
+.important-numbers {
+    width: calc(100% - 2rem);
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.emergency-number-card {
+    width: 100%;
+    min-height: 3.75rem;
+
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    padding: 0.5rem 0.875rem;
+
+    background: #DC2626;
+    border-radius: 0.625rem;
+
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.emergency-number-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+}
+
+.emergency-number-text {
+    display: block;
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.1875rem;
+}
+
+.emergency-number-text span {
+    display: inline;
+}
+
+.emergency-number-text strong {
+    display: inline;
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.1875rem;
+}
+
+/* =========================
+   GOVERNMENT CONTACTS
+========================= */
+
+.government-contacts {
+    width: calc(100% - 2rem);
+    margin: 1.5rem auto 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* Section Heading */
+
+.government-contacts h2 {
+    width: 100%;
+    margin: 0 0 1rem;
+
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4375rem;
+
+    color: #000000;
+}
+
+/* Contact Cards */
+
+.government-contact-card {
+    width: 100%;
+    min-height: 3.75rem;
+
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    padding: 0.5rem 0.875rem;
+
+    background: rgba(220, 38, 38, 0.17);
+    border-radius: 0.625rem;
+
+    text-decoration: none;
+    color: #000000;
+}
+
+.government-contact-card + .government-contact-card {
+    margin-top: 0.5rem;
+}
+
+/* Icon */
+
+.government-contact-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+/* Contact Text */
+
+.government-contact-text {
+    display: block;
+
+    color: #000000;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.1875rem;
+}
+
+.government-contact-text span,
+.government-contact-text strong {
+    display: inline;
+}
+
+.government-contact-text strong {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #000000;
+}
+
+/* =========================
+   PRIVATE EMERGENCY CONTACTS
+========================= */
+
+.private-contacts {
+    width: calc(100% - 2rem);
+    margin: 1.5rem auto 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* Section Heading */
+
+.private-contacts h2 {
+    width: 100%;
+    margin: 0 0 1rem;
+
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4375rem;
+
+    color: #000000;
+}
+
+/* Contact Cards */
+
+.private-contact-card {
+    width: 100%;
+    min-height: 3.75rem;
+
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    padding: 0.5rem 0.875rem;
+
+    background: rgba(220, 38, 38, 0.17);
+    border-radius: 0.625rem;
+
+    text-decoration: none;
+    color: #000000;
+}
+
+.private-contact-card + .private-contact-card {
+    margin-top: 0.5rem;
+}
+
+/* Icon */
+
+.private-contact-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+/* Contact Text */
+
+.private-contact-text {
+    display: block;
+
+    color: #000000;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.1875rem;
+}
+
+.private-contact-text span,
+.private-contact-text strong {
+    display: inline;
+}
+
+.private-contact-text strong {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #000000;
+}
+
+.emergency-number-card,
+.government-contact-card,
+.private-contact-card {
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.15s ease;
+}
+
+.emergency-number-card.is-pressed {
+    background-color: #790000 !important;
+}
+
+.government-contact-card.is-pressed,
+.private-contact-card.is-pressed {
+    background-color: #790000 !important;
+}
+
+/* Text visibility */
+.government-contact-card.is-pressed .government-contact-text,
+.government-contact-card.is-pressed .government-contact-text span,
+.government-contact-card.is-pressed .government-contact-text strong,
+.private-contact-card.is-pressed .private-contact-text,
+.private-contact-card.is-pressed .private-contact-text span,
+.private-contact-card.is-pressed .private-contact-text strong {
+    color: #FFFFFF !important;
+}
+
+/* Icon visibility */
+.government-contact-card.is-pressed img,
+.private-contact-card.is-pressed img {
+    filter: brightness(0) invert(1);
+}
+
+/* =========================
+   BOTTOM NAVIGATION
+========================= */
+
+.bottom-nav {
+    position: absolute;
+
+    width: calc(100% - 2.5rem);
+    height: 4rem;
+
+    left: 50%;
+    right: auto;
+    bottom: 0.75rem;
+
+    transform: translateX(-50%);
+
+    padding: 0 1rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    background: rgba(141 138 138 / 5%);
+
+backdrop-filter: blur(15px);
+-webkit-backdrop-filter: blur(15px);
+
+border: 1px solid rgba(255, 255, 255, 0.8);
+border-radius: 10px;
+
+box-shadow:
+    0 4px 18px rgba(0, 78, 100, 0.12),
+    inset 0 1px 2px rgba(255, 255, 255, 0.6);
+
+    z-index: 5;
+}
+
+.nav-indicator {
+    background: linear-gradient(
+        135deg,
+        rgba(122, 229, 130, 0.95),
+        rgba(0, 165, 207, 0.95)
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    box-shadow: 0 4px 14px rgba(0, 165, 207, 0.22);
+}
+
+.nav-btn {
+    width: clamp(2.75rem, 11.2cqw, 3.25rem);
+    height: clamp(2.75rem, 11.2cqw, 3.25rem);
+
+    background: none;
+    border: none;
+    border-radius: 1.25cqw;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    flex-shrink: 0;
+
+    transition: background-color 150ms ease;
+}
+
+.nav-btn img {
+    width: clamp(1.5rem, 6.7cqw, 1.75rem);
+    height: clamp(1.5rem, 6.7cqw, 1.75rem);
+
+    object-fit: contain;
+    filter: brightness(0);
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+   320px - 767px
+========================================= */
+
+@media screen and (max-width: 767px) {
+
+    body {
+        width: 100%;
+
+        height: 100vh;
+        height: 100svh;
+
+        min-height: 100svh;
+
+        padding: 0;
+
+        background: #FFFFFF;
+
+        overflow: hidden;
+    }
+
+    .emergency-screen {
+        width: 100vw;
+        height: 100svh;
+
+        aspect-ratio: auto;
+
+        border-radius: 0;
+
+        box-shadow: none;
+
+        flex-shrink: 0;
+    }
+
+    .emergency-content {
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Emergency Scroll */
+
+.emergency-scroll {
+        position: absolute;
+
+        top: 42px;
+        bottom: 17.4cqw;
+
+        left: 0;
+        right: 0;
+
+        width: 100%;
+        max-width: 100%;
+
+        transform: none;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .emergency-scroll-inner {
+        width: 100%;
+        min-height: 100%;
+        height: auto;
+
+        padding-bottom: 1rem;
+    }
+}
+
+/* =========================
+   TABLET RESPONSIVE
+   768px - 1199px
+========================= */
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+
+    body {
+        padding: 0;
+        background-color: #FFFFFF;
+        min-height: 100svh;
+    }
+
+    /* Main Screen */
+
+    .emergency-screen {
+        width: 100%;
+        height: 100svh;
+
+        max-width: none;
+        aspect-ratio: auto;
+
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .emergency-content {
+        width: 100%;
+        height: 100%;
+    }
+
+
+    /* =========================
+       STATUS BAR
+    ========================= */
+
+    .status-bar {
+        width: 100%;
+        padding: 18px 32px 0;
+    }
+
+    .status-time {
+        font-size: 18px;
+    }
+
+    .signal-icon,
+    .wifi-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .status-icons {
+        gap: 12px;
+    }
+
+    .battery {
+        width: 42px;
+        height: 21px;
+    }
+
+    .battery span {
+        font-size: 12px;
+    }
+
+
+    /* =========================
+       SCROLLABLE CONTENT
+    ========================= */
+
+    .emergency-scroll {
+        position: absolute;
+
+        top: 42px;
+        bottom: 5rem;
+
+        left: 50%;
+        right: auto;
+
+        width: 720px;
+        max-width: 100%;
+
+        transform: translateX(-50%);
+
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        scrollbar-width: none;
+        scroll-behavior: smooth;
+    }
+
+    .emergency-scroll::-webkit-scrollbar {
+        display: none;
+    }
+
+    .emergency-scroll-inner {
+    width: 100%;
+    min-height: 100%;
+    height: auto;
+
+    padding-top: 8px;
+    padding-bottom: 1rem;
+}
+
+
+/* =========================
+   EMERGENCY HEADER
+========================= */
+
+.emergency-header {
+    width: min(720px, calc(100% - 3rem));
+    margin: 0 auto;
+    gap: 0.75rem;
+    transform: translateX(-18px);
+}
+
+.back-icon {
+    width: 30px;
+    height: 30px;
+}
+
+.emergency-header h1 {
+    font-size: clamp(26px, 3vw, 34px);
+        font-weight: 700;
+}
+
+.back-btn {
+    width: 30px;
+    height: 30px;
+}
+
+/* =========================
+   CONTENT SECTION WIDTH
+========================= */
+
+.emergency-notice,
+.important-numbers,
+.government-contacts,
+.private-contacts {
+    width: 100%;
+}
+
+.emergency-notice {
+    min-height: 4rem;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+}
+
+
+    /* Bottom Navigation */
+
+    .bottom-nav {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+
+    width: 720px;
+    max-width: 100%;
+
+    height: 4.5rem;
+    padding: 0 1.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #00a6cf2d;
+
+backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
+
+border: 1px solid rgba(255, 255, 255, 0.75);
+
+box-shadow:
+    0 8px 24px rgba(0, 78, 100, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+    z-index: 20;
+
+    transform: translateX(-50%);
+    z-index: 5;
+}
+
+.nav-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+}
+
+.nav-btn img {
+    width: 1.625rem;
+    height: 1.625rem;
+    object-fit: contain;
+}
+
+}
+
+/* =========================
+   DESKTOP PREVIEW
+   1200px and above
+========================= */
+
+@media screen and (min-width: 1200px) {
+
+    body {
+        padding: 16px;
+    }
+
+    .emergency-screen {
+    width: min(402px, calc((100svh - 32px) * 402 / 874));
+    height: min(874px, calc(100svh - 32px));
+
+    aspect-ratio: 402 / 874;
+
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+}
+
+/* =================================
+   EMERGENCY SEARCH BAR
+================================= */
+
+.emergency-search-wrapper {
+    width: calc(100% - 2rem);
+    margin: 0 auto;
+
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+
+    background: var(--white);
+    border-radius: 2.5cqw;
+
+    box-shadow:
+        6px -4px 10px rgba(255, 149, 0, 0.2),
+        -2px 4px 10px rgba(254, 0, 0, 0.2);
+
+    transition:
+        max-height 350ms ease,
+        opacity 250ms ease,
+        margin-top 350ms ease;
+}
+
+.emergency-search-wrapper.active {
+    max-height: 4rem;
+    opacity: 1;
+    margin-top: 0.75rem;
+}
+
+.emergency-search-input {
+    width: 100%;
+    height: 2.75rem;
+
+    padding: 0 0.875rem;
+
+    border: none;
+    border-radius: 2.5cqw;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 1rem;
+
+    outline: none;
+    background: var(--white);
+    box-shadow: none;
+}
+
+.emergency-search-input:focus {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+/* =================================
+   TABLET - EMERGENCY SEARCH
+================================= */
+
+@media (min-width: 768px) and (max-width: 1199px) {
+
+    .emergency-search-wrapper {
+        width: 100%;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: 1;
+        overflow: visible;
+    }
+
+    .emergency-search-wrapper.active {
+        max-height: 4rem;
+        margin-top: 0.75rem;
+    }
+
+    .emergency-search-input {
+        width: 100%;
+        height: 3.375rem;
+        padding: 0 1rem;
+        font-size: 1rem;
+        border-radius: 1rem;
+    }
+
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+
+    .emergency-search-wrapper {
+        width: calc(100% - 1rem);
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: 0.625rem;
+    }
+
+    .emergency-search-shadow {
+        margin: 0.5rem;
+    }
+
+    .emergency-search-input {
+    border-radius: 10px;
+}
+
+}

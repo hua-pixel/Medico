@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Medico | Your health, Our priority</title>
+ <link rel="stylesheet" href="emergency.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="emergency-screen">
+
+        <section class="emergency-content" aria-label="Emergency">
+
+            <!-- Status Bar -->
+
+<header class="status-bar" aria-label="Status Bar">
+
+    <time class="status-time" datetime="19:45">19:45</time>
+
+    <div class="status-icons">
+
+        <img src="icons/fluent_cellular-4g-24-filled.svg"
+             alt="4G mobile signal"
+             class="signal-icon">
+
+        <img src="icons/wifi.svg"
+             alt="Wi-Fi signal"
+             class="wifi-icon">
+
+        <div class="battery">
+            <div class="battery-inner"></div>
+            <span>89%</span>
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- Scrollable Content -->
+
+<div class="emergency-scroll">
+
+    <div class="emergency-scroll-inner">
+
+        <!-- Emergency Header -->
+
+        <div class="emergency-header">
+
+            <button type="button" class="back-btn" aria-label="Go back">
+                <img src="assets/back.svg" alt="" class="back-icon">
+            </button>
+
+            <h1>Emergency SOS</h1>
+
+            <button type="button"
+                    class="emergency-search-btn"
+                    aria-label="Search emergency contacts">
+
+                <img src="assets/emerS.svg" alt="">
+
+            </button>
+
+        </div>
+
+<div class="emergency-search-wrapper">
+
+    <div class="emergency-search-shadow">
+
+        <input
+            type="search"
+            class="emergency-search-input"
+            placeholder="Search contacts..."
+            aria-label="Search emergency contacts"
+        >
+
+    </div>
+
+</div>
+
+
+        <!-- Emergency Notice -->
+
+        <div class="emergency-notice">
+
+            <p>
+                Tap the emergency number below to connect immediately
+                with emergency medical services and share your live location.
+            </p>
+
+        </div>
+
+
+        <!-- Important Emergency Numbers -->
+
+        <section class="important-numbers"
+                 aria-label="Important Emergency Numbers">
+
+            <a href="call.html" class="emergency-number-card">
+                <img src="assets/emergencyC.svg" alt=""
+                     class="emergency-number-icon">
+
+                <span class="emergency-number-text">
+                    <span>Suwa Seriya Ambulance Service :</span>
+                    <strong>1990</strong>
+                </span>
+            </a>
+
+            <a href="tel:0112691111" class="emergency-number-card">
+                <img src="assets/emergencyC.svg" alt=""
+                     class="emergency-number-icon">
+
+                <span class="emergency-number-text">
+                    <span>National Hospital, Colombo (Accident Service) :</span>
+                    <strong>011-2691111</strong>
+                </span>
+            </a>
+
+            <a href="tel:119" class="emergency-number-card">
+                <img src="assets/emergencyC.svg" alt=""
+                     class="emergency-number-icon">
+
+                <span class="emergency-number-text">
+                    <span>Police Emergency Hotline :</span>
+                    <strong>119</strong>
+                </span>
+            </a>
+
+        </section>
+
+        <!-- Government Emergency Contacts -->
+
+<section class="government-contacts">
+
+    <h2>Emergency Contacts - Government</h2>
+
+    <!-- Sri Jayewardenepura General Hospital -->
+
+    <a href="tel:0112577200" class="government-contact-card">
+
+        <img src="assets/redE.svg"
+             alt=""
+             class="government-contact-icon">
+
+        <span class="government-contact-text">
+            <span>Sri Jayewardenepura General Hospital:</span>
+            <strong>011-2577200</strong>
+        </span>
+
+    </a>
+
+
+    <!-- National Poisons Information Centre -->
+
+    <a href="tel:0112691111" class="government-contact-card">
+
+        <img src="assets/redE.svg"
+             alt=""
+             class="government-contact-icon">
+
+        <span class="government-contact-text">
+            <span>National Poisons Information Centre (at NHSL):</span>
+            <strong>011-2691111</strong>
+        </span>
+
+    </a>
+
+</section>
+
+<!-- Private Emergency Contacts -->
+
+<section class="private-contacts">
+
+    <h2>Emergency Contacts - Private</h2>
+
+    <!-- Lanka Hospitals -->
+
+    <a href="tel:1566" class="private-contact-card">
+
+        <img src="assets/redE.svg" alt=""
+             class="private-contact-icon">
+
+        <span class="private-contact-text">
+            <span>Lanka Hospitals (Colombo 05):</span>
+            <strong>1566 011-5431088 / 011-5431089</strong>
+        </span>
+
+    </a>
+
+
+    <!-- Nawaloka Hospital -->
+
+    <a href="tel:0115577222" class="private-contact-card">
+
+        <img src="assets/redE.svg" alt=""
+             class="private-contact-icon">
+
+        <span class="private-contact-text">
+            <span>Nawaloka Hospital (Colombo 02):</span>
+            <strong>011-5577222 / 077-9511929</strong>
+        </span>
+
+    </a>
+
+
+    <!-- Durdans Hospital -->
+
+    <a href="tel:1344" class="private-contact-card">
+
+        <img src="assets/redE.svg" alt=""
+             class="private-contact-icon">
+
+        <span class="private-contact-text">
+            <span>Durdans Hospital (Colombo 03):</span>
+            <strong>1344</strong>
+        </span>
+
+    </a>
+
+
+    <!-- Western Hospital -->
+
+    <a href="tel:0112685413" class="private-contact-card">
+
+        <img src="assets/redE.svg" alt=""
+             class="private-contact-icon">
+
+        <span class="private-contact-text">
+            <span>Western Hospital (Borella):</span>
+            <strong>011-2685413</strong>
+        </span>
+
+    </a>
+
+</section>
+
+    </div>
+
+</div>
+
+
+<!-- Bottom Navigation -->
+
+<nav class="bottom-nav" aria-label="Main Navigation">
+
+    <button class="nav-btn nav-active" aria-label="Home">
+        <img src="icons/home.svg" alt="">
+    </button>
+
+    <button class="nav-btn" aria-label="Activity">
+        <img src="icons/chart-box.svg" alt="">
+    </button>
+
+    <button class="nav-btn" aria-label="Cart">
+        <img src="icons/shopping-cart.svg" alt="">
+    </button>
+
+    <button class="nav-btn" aria-label="Profile">
+        <img src="icons/profile.svg" alt="">
+    </button>
+
+</nav>
+            </section>
+            </main>
+        <script src="emergency.js"></script>
+</body>
+</html>
+        

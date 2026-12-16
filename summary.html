@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Medico | Your health, Our priority</title>
+ <link rel="stylesheet" href="summary.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="summary-screen">
+
+        <section class="summary-content" aria-label="Summary">
+
+            <!-- Status Bar -->
+<header class="status-bar" aria-label="Status Bar">
+
+    <time class="status-time" datetime="19:45">19:45</time>
+
+    <div class="status-icons">
+
+        <img
+            src="icons/fluent_cellular-4g-24-filled.svg"
+            alt="4G mobile signal"
+            class="signal-icon"
+        >
+
+        <img
+            src="icons/wifi.svg"
+            alt="Wi-Fi signal"
+            class="wifi-icon"
+        >
+
+        <div class="battery">
+            <div class="battery-inner"></div>
+            <span>89%</span>
+        </div>
+
+    </div>
+
+</header>
+
+<!-- Summary Header -->
+<div class="summary-header">
+
+    <button type="button" class="back-btn" aria-label="Go back">
+        <img src="assets/back.svg" alt="" class="back-icon">
+    </button>
+
+    <h1>Book Appointment</h1>
+
+    <button type="button" class="summary-filter-btn"
+        aria-label="Summary settings">
+        <img src="assets/filter1.svg" alt="">
+    </button>
+
+</div>
+
+<!-- Doctor Profile Card -->
+
+<section class="summary-doctor-section" aria-label="Doctor information">
+
+    <div class="summary-doctor-card">
+
+        <!-- Profile Ring -->
+        <div class="summary-profile-ring"></div>
+
+        <!-- Doctor Image -->
+        <img
+            src="assets/Ellipse 37.jpg"
+            alt="Dr. Aisha Hamid"
+            class="summary-doctor-image"
+        >
+
+        <!-- Doctor Information -->
+        <div class="summary-doctor-info">
+            <div class="summary-doctor-name-row">
+                <h2>Dr. Aisha Hamid</h2>
+                <span class="summary-doctor-qualification">
+                    MBBS, MD
+                </span>
+
+            </div>
+
+            <p class="summary-doctor-speciality">
+                Dermatologist
+            </p>
+
+            <!-- Booking Status -->
+            <div class="summary-booked-status">
+                <span class="booked-indicator"></span>
+                <span>Booked</span>
+            </div>
+
+            <!-- Hospital -->
+            <div class="summary-doctor-hospital">
+                <img src="assets/experience.svg" alt="">
+                <span>Hemas Hospital, Wattala</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Appointment Details -->
+
+<section class="summary-details-section" aria-label="Appointment details">
+    <div class="summary-details-card">
+
+        <!-- Date -->
+        <div class="summary-detail-item date-detail">
+
+            <img src="assets/calendarD.svg" alt="" class="detail-icon">
+
+            <div class="summary-detail-info">
+                <span class="detail-label">Date</span>
+                <span class="detail-value">Saturday, Nov 14</span>
+            </div>
+        </div>
+
+        <!-- Time -->
+        <div class="summary-detail-item time-detail">
+
+            <img src="assets/timeD.svg" alt="" class="detail-icon">
+
+            <div class="summary-detail-info">
+                <span class="detail-label">Time</span>
+                <span class="detail-value">9:00 AM</span>
+            </div>
+        </div>
+
+        <!-- Session Type -->
+        <div class="summary-detail-item session-detail">
+
+            <img src="assets/session.svg" alt="" class="detail-icon">
+
+            <div class="summary-detail-info">
+                <span class="detail-label">Session Type</span>
+                <span class="detail-value">Video Call (Online)</span>
+            </div>
+        </div>
+
+
+        <!-- Hospital -->
+
+        <div class="summary-detail-item hospital-detail">
+            <img src="assets/locD.svg" alt="" class="detail-icon">
+            <div class="summary-detail-info">
+                <span class="detail-label">Hospital</span>
+                <span class="detail-value">Hemas Hospital</span>
+                <span class="detail-address">
+                    389 Negombo - Colombo Main Rd, Wattala
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Appointment Total -->
+
+<section class="summary-total-section" aria-label="Appointment total">
+
+    <div class="summary-total-card">
+
+        <h2>Total</h2>
+
+        <span class="summary-total-value">Not Provided</span>
+
+    </div>
+
+</section>
+
+<!-- Add to Calendar -->
+
+<section class="summary-calendar-section">
+
+    <div class="summary-calendar-card">
+
+        <h2>Add to calendar</h2>
+
+        <label class="reminder-toggle" aria-label="Add appointment to calendar">
+
+            <input type="checkbox" id="calendarToggle">
+
+            <span class="toggle-slider"></span>
+
+        </label>
+
+    </div>
+
+</section>
+
+<!-- Bottom Navigation -->
+            <nav class="bottom-nav" aria-label="Main Navigation">
+
+                <button class="nav-btn nav-active" aria-label="Home">
+                    <img src="icons/home.svg" alt="">
+                </button>
+
+                <button class="nav-btn" aria-label="Activity">
+                    <img src="icons/chart-box.svg" alt="">
+                </button>
+
+                <button class="nav-btn" aria-label="Cart">
+                    <img src="icons/shopping-cart.svg" alt="">
+                </button>
+
+                <button class="nav-btn" aria-label="Profile">
+                    <img src="icons/profile.svg" alt="">
+                </button>
+</nav>
+</section>
+</main>
+
+<div class="calendar-toast" id="calendarToast"
+     role="status" aria-live="polite"></div>
+
+<script src="summary.js"></script>
+
+</body>
+</html>

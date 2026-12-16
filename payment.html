@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Medico | Your health, Our priority</title>
+
+    <link rel="stylesheet" href="payment.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="payment-screen">
+
+        <!-- Status Bar -->
+        <header class="status-bar" aria-label="Status Bar">
+
+            <time class="status-time" datetime="19:45">19:45</time>
+
+            <div class="status-icons">
+
+                <img src="icons/fluent_cellular-4g-24-filled.svg"
+                    alt="4G mobile signal" class="signal-icon">
+
+                <img src="icons/wifi.svg"
+                    alt="Wi-Fi signal" class="wifi-icon">
+
+                <div class="battery">
+                    <div class="battery-inner"></div>
+                    <span>89%</span>
+                </div>
+
+            </div>
+        </header>
+
+
+        <!-- Payment Header -->
+        <div class="payment-header">
+
+            <button type="button" class="back-btn" aria-label="Go back">
+    <img src="assets/back.svg" alt="" class="back-icon">
+</button>
+
+            <h1>Online Payment</h1>
+
+        </div>
+
+
+        <!-- Payment Content -->
+
+        <!-- Card Details -->
+
+<section class="card-details">
+
+    <h2>Card Details</h2>
+
+    <p class="card-subtitle">Online Payment (Visa, Master, Amex)</p>
+
+    <!-- Card Type Selection -->
+
+    <div class="card-types">
+
+        <label class="card-option">
+            <input type="radio" name="card-type" value="visa">
+            <span class="radio-circle"></span>
+            <span class="card-label">Visa</span>
+        </label>
+
+        <label class="card-option">
+            <input type="radio" name="card-type" value="master">
+            <span class="radio-circle"></span>
+            <span class="card-label">Master</span>
+        </label>
+
+        <label class="card-option">
+            <input type="radio" name="card-type" value="amex">
+            <span class="radio-circle"></span>
+            <span class="card-label">Amex</span>
+        </label>
+
+    </div>
+
+    <!-- Cardholder Name -->
+
+<div class="payment-field cardholder-field">
+
+    <label for="cardholder-name">Cardholder Name</label>
+
+    <input
+        type="text"
+        id="cardholder-name"
+        placeholder="Name as shown on card"
+        autocomplete="cc-name"
+    >
+
+</div>
+
+
+<!-- Card Number -->
+
+<div class="payment-field cardnumber-field">
+
+    <label for="card-number">Card Number</label>
+
+    <input
+        type="text"
+        id="card-number"
+        placeholder="0000 0000 0000 0000"
+        inputmode="numeric"
+        autocomplete="cc-number"
+        maxlength="19"
+    >
+
+</div>
+
+
+<!-- Expiry Date -->
+
+<div class="payment-field expiry-field">
+
+    <label for="expiry-date">Expiry Date</label>
+
+    <input
+        type="text"
+        id="expiry-date"
+        placeholder="MM / YY"
+        inputmode="numeric"
+        autocomplete="cc-exp"
+        maxlength="7"
+    >
+
+</div>
+
+
+<!-- CVV / CVC -->
+
+<div class="payment-field cvv-field">
+
+    <label for="cvv">CVV / CVC</label>
+
+    <input
+        type="password"
+        id="cvv"
+        placeholder="Security code"
+        inputmode="numeric"
+        autocomplete="cc-csc"
+        maxlength="4"
+    >
+
+</div>
+
+<!-- Payment Security Note -->
+
+<div class="payment-security">
+
+    <img src="assets/secure.svg" alt="" class="secure-icon">
+
+    <p>Your payment is secure. Your CVV will not be saved.</p>
+
+</div>
+
+
+<!-- Save Button -->
+
+<button type="button" class="save-payment-btn">
+    Save
+</button>
+
+<p class="payment-error-message" id="payment-error"></p>
+
+</section>
+ </main>
+
+  
+
+<!-- Card Saved Success Overlay -->
+<div class="card-success-backdrop" id="card-success-backdrop">
+
+    <div class="card-success-notification">
+
+        <img src="assets/right.svg" alt="" class="card-success-icon">
+
+        <div class="card-success-content">
+
+            <p class="card-success-title">Saved Successfully!</p>
+
+            <p class="card-success-subtitle">
+                Your card has been securely saved by MediCo.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+  <script src="payment.js"></script>
+</body>
+</html>

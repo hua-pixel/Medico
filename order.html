@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Medico | Your health, Our priority</title>
+
+    <link rel="stylesheet" href="order.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="order-screen">
+
+        <!-- Status Bar -->
+        <header class="status-bar" aria-label="Status Bar">
+
+            <time class="status-time" datetime="19:45">19:45</time>
+
+            <div class="status-icons">
+
+                <img src="icons/fluent_cellular-4g-24-filled.svg"
+                    alt="4G mobile signal" class="signal-icon">
+
+                <img src="icons/wifi.svg"
+                    alt="Wi-Fi signal" class="wifi-icon">
+
+                <div class="battery">
+                    <div class="battery-inner"></div>
+                    <span>89%</span>
+                </div>
+
+            </div>
+        </header>
+
+<!-- SCROLLABLE CONTENT -->
+<div class="scroll-content">
+
+        <!-- ORDER SUMMARY HEADER -->
+<div class="order-header">
+
+    <button type="button" class="back-btn" aria-label="Go back">
+        <img src="assets/back.svg" alt="" class="back-icon">
+    </button>
+ <h1>Order Summary</h1>
+             <!-- FILTER BUTTON -->
+<button type="button" class="filter-btn" aria-label="Filter orders">
+    <img src="assets/filter.svg" alt="">
+</button>
+
+</div>
+
+<div class="order-progress-indicator">
+
+    <div class="indicator-step completed">
+        <img src="assets/right.svg" alt="">
+    </div>
+
+    <div class="indicator-line"></div>
+
+    <div class="indicator-step"></div>
+
+    <div class="indicator-line"></div>
+
+    <div class="indicator-step"></div>
+
+    <div class="indicator-line"></div>
+
+    <div class="indicator-step"></div>
+
+</div>
+
+    <!-- ORDER SUCCESS ANIMATION -->
+
+<section class="order-confirmation">
+
+    <div id="orderSuccessAnimation"
+         class="order-success-animation"
+         role="img"
+         aria-label="Order successfully confirmed animation">
+    </div>
+
+    <h2>Order Confirmed!</h2>
+
+    <p>Your order has been successfully confirmed by the pharmacy.</p>
+
+</section>
+
+    
+<section class="order-summary-card" aria-label="Order summary">
+
+    <!-- PHARMACY -->
+    <div class="pharmacy-info">
+        <img src="assets/parma.svg" alt="" class="pharmacy-icon">
+        <h2>Lanka Pharmacy</h2>
+    </div>
+
+
+    <!-- SUBTOTAL -->
+    <div class="subtotal-info">
+        <span class="subtotal-label">Subtotal</span>
+        <span class="subtotal-price" id="orderSubtotal">Rs. 2315.00</span>
+    </div>
+
+    <!-- DELIVERY FEE -->
+<div class="delivery-fee-info">
+    <span class="delivery-fee-label">Delivery Fee</span>
+    <span class="delivery-fee-price" id="orderDelivery">350.00</span>
+</div>
+
+
+    <!-- TOTAL -->
+    <div class="total-info">
+        <span class="total-label">Total</span>
+        <span class="total-price" id="orderTotal">Rs. 2665.00</span>
+    </div>
+
+
+    <!-- ORDER DETAILS -->
+    <div class="order-details">
+
+        <div class="order-number">
+            <span class="order-number-label">Order Number</span>
+            <span class="order-number-value" id="orderNumber">#88956</span>
+        </div>
+
+        <div class="order-date">
+            <span class="order-date-label">Date</span>
+            <span class="order-date-value" id="orderDate">30 Nov 2026</span>
+        </div>
+
+    </div>
+
+
+    <!-- PAYMENT METHOD -->
+    <div class="payment-method">
+        <img src="assets/right.svg" alt="" class="payment-check-icon">
+        <span class="payment-method-value" id="paymentMethod">Paid through Card</span>
+    </div>
+
+    <!-- DOWNLOAD BUTTON -->
+<button type="button" class="download-btn" id="downloadBtn">
+    Download
+</button>
+</section>
+
+<!-- TRACKING DETAILS CARD -->
+
+<section class="tracking-details-card">
+
+    <h3>Tracking Information</h3>
+
+    <!-- COURIER -->
+    <div class="tracking-courier">
+        <img src="assets/truck.svg" alt="">
+        <span>CityPack</span>
+    </div>
+
+    <!-- TRACKING NUMBER -->
+    <div class="tracking-number">
+        <span class="tracking-label">Tracking Number</span>
+        <span class="tracking-value">#558562M</span>
+    </div>
+
+    <!-- STATUS -->
+    <div class="tracking-status">
+        <span class="status-dot"></span>
+        <span>Confirmed</span>
+    </div>
+
+    <!-- ESTIMATED DELIVERY -->
+    <div class="estimated-delivery">
+        <span class="delivery-label">Estimate Delivery</span>
+        <span class="delivery-date">13/10/2026</span>
+    </div>
+
+</section>
+
+<!-- MEDICINE RETURN WARNING -->
+<div class="medicine-warning">
+    <img src="assets/warning.svg" alt="" class="warning-icon">
+
+    <p>
+        Medicines cannot be returned or refunded once delivered. Contact support for damaged, incorrect, or expired items.
+    </p>
+</div>
+
+<button type="button" class="cancel-order-btn" id="cancelOrderBtn">
+    Cancel order
+</button>
+</div>
+        
+
+        <!-- Bottom Navigation -->
+            <nav class="bottom-nav" aria-label="Main Navigation">
+
+                <button class="nav-btn nav-active" aria-label="Home">
+                    <img src="icons/home.svg" alt="">
+                </button>
+
+                <button class="nav-btn" aria-label="Activity">
+                    <img src="icons/chart-box.svg" alt="">
+                </button>
+
+                <button class="nav-btn" aria-label="Cart">
+                    <img src="icons/shopping-cart.svg" alt="">
+                </button>
+
+                <button class="nav-btn" aria-label="Profile">
+                    <img src="icons/profile.svg" alt="">
+                </button>
+
+            </nav>
+          
+
+            <!-- DOWNLOAD NOTIFICATION BACKDROP -->
+<div class="download-backdrop" id="downloadBackdrop">
+
+    <div class="download-notification" role="status" aria-live="polite">
+
+        <div class="download-notification-header">
+            <h2 id="downloadTitle">Document Downloading</h2>
+            <span id="downloadPercentage">0%</span>
+        </div>
+
+        <p id="downloadMessage">
+            Please wait while your document is downloading.
+        </p>
+
+        <!-- PROGRESS BAR -->
+        <div class="download-progress-track">
+            <div class="download-progress-fill" id="downloadProgress"></div>
+        </div>
+
+        <!-- GO TO FILE BUTTON -->
+<button type="button" class="go-to-file-btn" id="goToFileBtn">
+    Go to File
+</button>
+
+    </div>
+
+</div>
+
+<!-- CANCEL ORDER CONFIRMATION -->
+
+<div class="cancel-confirm-backdrop" id="cancelConfirmBackdrop">
+
+    <div class="cancel-confirm-modal">
+
+        <h2>Cancel Order?</h2>
+
+        <p class="cancel-question">
+            Are you sure you want to cancel the order?
+        </p>
+
+        <div class="cancel-warning">
+            <img src="assets/warning.svg" alt="">
+
+            <p>
+                If your order is already on the way, a cancellation fee will be deducted.
+            </p>
+        </div>
+
+        <div class="cancel-actions">
+
+            <button type="button" id="confirmCancelBtn">
+                Yes
+            </button>
+
+            <button type="button" id="keepOrderBtn">
+                No
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="cancel-success-toast" id="cancelSuccessToast">
+    <img src="assets/right.svg" alt="">
+    <div>
+        <h3>Order Cancelled!</h3>
+        <p>Your order has been cancelled successfully.</p>
+    </div>
+</div>
+<!-- ORDER CONFIRMED NOTIFICATION -->
+
+<div class="order-success-toast" id="orderSuccessToast"
+     role="status" aria-live="polite">
+
+    <img src="assets/right.svg" alt="">
+
+    <div>
+        <h3>Order Confirmed!</h3>
+        <p>Your order has been successfully placed.</p>
+    </div>
+
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+        <script src="order.js"></script>
+        
+            </body>
+            </html>

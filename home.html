@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Medico | Your health, Our priority</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Noto Sans Tamil -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Noto Sans Sinhala -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Roboto -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Login Success Overlay -->
+<div class="login-success-backdrop" id="login-success-backdrop">
+
+    <div class="login-success-notification">
+
+        <img src="assets/right.svg" alt="" class="login-success-icon">
+
+        <div class="login-success-content">
+
+            <p class="login-success-title">Login Successful!</p>
+
+            <p class="login-success-subtitle">
+                You have successfully logged in to your MediCo account.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <main class="home-screen">
+
+        <section aria-label="Home">
+
+            <!-- Status Bar -->
+            <header class="status-bar" aria-label="Status Bar">
+
+                <time class="status-time" datetime="19:45">19:45</time>
+
+                <div class="status-icons">
+
+                    <img
+                        src="icons/fluent_cellular-4g-24-filled.svg"
+                        alt="4G mobile signal"
+                        class="signal-icon"
+                    >
+
+                    <img
+                        src="icons/wifi.svg"
+                        alt="Wi-Fi signal"
+                        class="wifi-icon"
+                    >
+
+                    <!-- Battery -->
+                    <div class="battery">
+                        <div class="battery-inner"></div>
+                        <span>89%</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+<div class="home-content">
+
+            <!-- Header Section -->
+            <div class="home-header">
+
+                <!-- Logo -->
+                <div class="header-logo">
+                    <img src="assets/logo.svg" alt="Medico" class="logo-icon">
+
+                    <h1 class="logo-text">
+                        <span class="logo-medi">Medi</span><span class="logo-co">Co.</span>
+                    </h1>
+                </div>
+
+                <!-- Language & Notification -->
+                <div class="header-actions">
+                    <button class="notification-btn" aria-label="Notifications">
+                        <img src="icons/notification.svg" alt="">
+                    </button>
+                    <button class="language-btn" id="language-toggle" aria-label="Change Language">
+    <img src="icons/translator.svg" alt="">
+    <span id="language-label">E</span>
+</button>
+                </div>
+
+            </div>
+
+            <!-- Greeting Section -->
+<div class="greeting-section">
+    <h2 class="greeting-title" data-i18n="greeting">
+        Hello Priya!
+    </h2>
+
+    <p class="greeting-subtitle" data-i18n="greetingSubtitle">
+        Need something today? We are here to help you!
+    </p>
+</div>
+
+
+            <!-- Search Bar -->
+<div class="search-bar">
+
+    <img src="icons/search.svg" alt="" class="search-icon">
+
+    <input
+        type="text"
+        placeholder="Search"
+        class="search-input"
+        data-i18n-placeholder="search"
+        id="home-search"
+    >
+
+    <button
+    type="button"
+    class="voice-search-btn"
+    id="voice-search-btn"
+    aria-label="Search by voice"
+    aria-pressed="false"
+    title="Search by voice"
+>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+                d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+            />
+            <path
+                d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3m-4 0h8"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+            />
+        </svg>
+    </button>
+
+</div>
+
+
+            <!-- Feature Cards -->
+            <div class="feature-cards">
+
+                <!-- Upload Prescription Card -->
+                <button class="feature-card card-prescription">
+                    <div class="card-bg-icon">
+                        <img src="assets/card-bg-pill.svg" alt="" class="card-bg">
+                    </div>
+                    <img src="assets/pill.svg" alt="" class="card-icon">
+                    <h3 class="card-title" data-i18n="prescription">Upload Prescription</h3>
+<p class="card-description" data-i18n="prescriptionDesc">Get your medicines easily.</p>
+                    <img src="icons/arrow-right.svg" alt="" class="card-arrow">
+                </button>
+
+                <!-- Doctor Consult Card -->
+                <button class="feature-card card-doctor">
+                    <div class="card-bg-icon">
+                        <img src="assets/card-bg-doctor.svg" alt="" class="card-bg">
+                    </div>
+                    <img src="assets/doc.svg" alt="" class="card-icon">
+                    <h3 class="card-title" data-i18n="doctor">Doctor<br>Consult</h3>
+<p class="card-description" data-i18n="doctorDesc">Connect with expert doctors.</p>
+                    <img src="icons/arrow-right.svg" alt="" class="card-arrow">
+                </button>
+
+                <!-- Emergency Service Card -->
+                <button class="feature-card card-emergency">
+                    <div class="card-bg-icon">
+                        <img src="assets/card-bg-emergency.svg" alt="" class="card-bg">
+                    </div>
+                    <img src="assets/emergency.svg" alt="" class="card-icon">
+                    <h3 class="card-title" data-i18n="emergency">Emergency service</h3>
+<p class="card-description" data-i18n="emergencyDesc">24/7 Emergency contacts.</p>
+                    <img src="icons/arrow-right.svg" alt="" class="card-arrow">
+                </button>
+
+            </div>
+
+
+           <!-- Medicine Urgency Banner -->
+<div class="urgency-banner">
+
+    <img
+        src="assets/medi.jpg"
+        alt=""
+        class="urgency-bg-img">
+
+
+    <div class="urgency-content">
+
+        <h3 class="urgency-title" data-i18n="urgencyTitle">
+            Need medicines urgently?
+        </h3>
+
+        <p class="urgency-text" data-i18n="urgencyText">
+            Get your medicines from anywhere, anytime.
+        </p>
+
+        <button class="order-now-btn" data-i18n="orderNow">
+            Order Now
+        </button>
+
+    </div>
+
+</div>
+
+
+            <!-- Safety Notice -->
+            <div class="safety-notice">
+                <img src="icons/health-safety.svg" alt="" class="safety-icon">
+                <div class="safety-text">
+                    <strong data-i18n="safetyTitle">Your Safety matters,</strong>
+
+<span data-i18n="safetyText">
+    All the orders are verified and delivered by trusted partners.
+</span>
+                </div>
+            </div>
+
+
+            <!-- Nearby Pharmacies Section -->
+            <div class="pharmacies-section">
+
+                <div class="pharmacies-header">
+                    <h2 class="pharmacies-title" data-i18n="nearbyPharmacies">
+    Nearby Pharmacies
+</h2>
+
+<button class="see-all-btn" data-i18n="seeAll">
+    See All
+</button>
+                </div>
+
+                <div class="pharmacies-list">
+
+                    
+
+             <!-- Pharmacy Card 1 -->
+                    <div class="pharmacy-card">
+                        <img src="assets/pharmacy.svg" alt="" class="pharmacy-icon">
+                        <div class="pharmacy-details">
+                            <h3 class="pharmacy-name">New Lanka Pharmacy</h3>
+                            <div class="pharmacy-info">
+                                <span class="pharmacy-distance">2.5km</span>
+                                <span class="pharmacy-dot">•</span>
+                                <img src="icons/map-marker.svg" alt="" class="map-marker">
+                                <span class="pharmacy-location">Dalupitiya</span>
+                            </div>
+                            <span class="pharmacy-status" data-i18n="openNow">Open Now</span>
+                        </div>
+                        <button class="pharmacy-arrow" aria-label="View details">
+                            <img src="icons/arrow-right.svg" alt="">
+                        </button>
+                    </div>
+
+                    <!-- Pharmacy Card 2 -->
+                    <div class="pharmacy-card">
+                        <img src="assets/pharmacy.svg" alt="" class="pharmacy-icon">
+                        <div class="pharmacy-details">
+                            <h3 class="pharmacy-name">Nadhan Pharmacy</h3>
+                            <div class="pharmacy-info">
+                                <span class="pharmacy-distance">8.6km</span>
+                                <span class="pharmacy-dot">•</span>
+                                <img src="icons/map-marker.svg" alt="" class="map-marker">
+                                <span class="pharmacy-location">Wattala</span>
+                            </div>
+                            <span class="pharmacy-status" data-i18n="openNow">Open Now</span>
+                        </div>
+                        <button class="pharmacy-arrow" aria-label="View details">
+                            <img src="icons/arrow-right.svg" alt="">
+                        </button>
+                    </div>
+
+                    <!-- Pharmacy Card 3 -->
+                    <div class="pharmacy-card">
+                        <img src="assets/pharmacy.svg" alt="" class="pharmacy-icon">
+                        <div class="pharmacy-details">
+                            <h3 class="pharmacy-name">Rajaya Osusala</h3>
+                            <div class="pharmacy-info">
+                                <span class="pharmacy-distance">6.6km</span>
+                                <span class="pharmacy-dot">•</span>
+                                <img src="icons/map-marker.svg" alt="" class="map-marker">
+                                <span class="pharmacy-location">Wattala</span>
+                            </div>
+                            <span class="pharmacy-status" data-i18n="openNow">Open Now</span>
+                        </div>
+                        <button class="pharmacy-arrow" aria-label="View details">
+                            <img src="icons/arrow-right.svg" alt="">
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+
+            <!-- Bottom Navigation -->
+             <nav class="bottom-nav" aria-label="Main Navigation">
+
+    <span class="nav-indicator" aria-hidden="true"></span>
+
+
+    <button class="nav-btn nav-active"
+            aria-label="Home"
+            data-page="home.html"
+            data-i18n-aria="navHome">
+        <img src="icons/home.svg" alt="">
+    </button>
+
+    <button class="nav-btn"
+            aria-label="Activity"
+            data-page="activity.html"
+            data-i18n-aria="navAnalytics">
+        <img src="icons/chart-box.svg" alt="">
+    </button>
+
+    <button class="nav-btn"
+            aria-label="Cart"
+            data-page="cart.html"
+            data-i18n-aria="navOrders">
+        <img src="icons/shopping-cart.svg" alt="">
+    </button>
+
+    <button class="nav-btn"
+            aria-label="Profile"
+            data-page="profile.html"
+            data-i18n-aria="navProfile">
+        <img src="icons/profile.svg" alt="">
+    </button>
+
+</nav>
+
+        </section>
+
+    </main>
+
+    <script src="home.js"></script>
+</body>
+</html>

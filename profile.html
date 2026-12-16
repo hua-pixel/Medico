@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Medico | Your health, Our priority</title>
+ <link rel="stylesheet" href="profile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<main class="profile-screen">
+
+    <!-- Fixed Status Bar -->
+    <header class="status-bar" aria-label="Status Bar">
+
+        <time class="status-time" datetime="19:45">19:45</time>
+
+        <div class="status-icons">
+
+            <img src="icons/fluent_cellular-4g-24-filled.svg"
+                 alt="" class="signal-icon">
+
+            <img src="icons/wifi.svg"
+                 alt="" class="wifi-icon">
+
+            <div class="battery">
+                <div class="battery-inner"></div>
+                <span>89%</span>
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- Profile Content Wrapper -->
+<section class="profile-content">
+
+    <!-- Scrollable Content -->
+    <div class="profile-scroll">
+
+        <div class="profile-scroll-inner">
+
+        <!-- Profile Information -->
+<section class="profile-info" aria-label="User profile information">
+
+    <div class="profile-banner">
+
+        <!-- Profile Header -->
+        <div class="profile-header">
+
+           <button class="back-btn" type="button">
+    <img src="assets/back.svg" alt="Back">
+</button>
+
+            <h1>Profile</h1>
+
+        </div>
+
+        <img src="assets/profilelogo.svg" alt="" class="profile-logo">
+
+    </div>
+
+    <div class="profile-avatar" id="profileAvatar">
+
+    <img src="assets/profile.svg"
+         alt="Profile picture"
+         class="profile-avatar-icon"
+         id="profileImage">
+
+    <button type="button"
+            class="edit-profile-btn"
+            id="editProfileBtn"
+            aria-label="Change profile picture">
+
+        <img src="assets/edit.svg" alt="">
+
+    </button>
+
+</div>
+
+
+            <div class="profile-details">
+
+                <h2 class="profile-name">Priya Rajan</h2>
+
+                <div class="profile-contact">
+
+                    <span class="profile-email">priyarajan@gmail.com</span>
+
+                    <span class="contact-divider" aria-hidden="true"></span>
+
+                    <span class="profile-phone">077 787 5896</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Account Section -->
+        <section class="account-section" aria-labelledby="account-title">
+
+            <h2 class="section-title" id="account-title">Account</h2>
+
+            <button type="button" class="profile-menu-item">
+
+                <img src="assets/account.svg" alt="" class="menu-icon">
+
+                <span>Account Details</span>
+
+                <img src="assets/docback.svg" alt="" class="menu-arrow">
+
+            </button>
+
+            <button type="button" class="profile-menu-item">
+
+                <img src="assets/progress.svg" alt="" class="menu-icon">
+
+                <span>My Progress</span>
+
+                <img src="assets/docback.svg" alt="" class="menu-arrow">
+
+            </button>
+
+        </section>
+
+        <!-- General Section -->
+<section class="general-section" aria-labelledby="general-title">
+
+    <h2 class="section-title" id="general-title">General</h2>
+
+    <!-- Notification -->
+    <button type="button" class="profile-menu-item">
+
+        <img src="assets/fillnoti.svg" alt="" class="menu-icon">
+
+        <span>Notification</span>
+
+        <img src="assets/docback.svg" alt="" class="menu-arrow">
+
+    </button>
+
+    <!-- Export Data -->
+    <button type="button" class="profile-menu-item">
+
+        <img src="assets/export.svg" alt="" class="menu-icon">
+
+        <span>Export Data</span>
+
+        <img src="assets/docback.svg" alt="" class="menu-arrow">
+
+    </button>
+
+    <!-- Theme -->
+    <button type="button" class="profile-menu-item">
+
+        <img src="assets/theme.svg" alt="" class="menu-icon">
+
+        <span>Theme</span>
+
+        <img src="assets/docback.svg" alt="" class="menu-arrow">
+
+    </button>
+
+</section>
+
+<!-- PRIVACY SECTION -->
+<section class="privacy-section">
+
+    <h3 class="section-title">Privacy</h3>
+
+    <button class="profile-menu-item">
+        <img src="assets/password.svg" class="menu-icon" alt="">
+        <span>Password Protection</span>
+        <img src="assets/docback.svg" class="menu-arrow" alt="">
+    </button>
+
+    <button class="profile-menu-item">
+        <img src="assets/repo.svg" class="menu-icon" alt="">
+        <span>Health Report Protection</span>
+        <img src="assets/docback.svg" class="menu-arrow" alt="">
+    </button>
+
+    <button class="profile-menu-item">
+        <img src="assets/privacy.svg" class="menu-icon" alt="">
+        <span>Privacy Policy</span>
+        <img src="assets/docback.svg" class="menu-arrow" alt="">
+    </button>
+
+    <button class="profile-menu-item">
+        <img src="assets/terms.svg" class="menu-icon" alt="">
+        <span>Terms and Conditions</span>
+        <img src="assets/docback.svg" class="menu-arrow" alt="">
+    </button>
+
+</section>
+<!-- APP SECTION -->
+<section class="app-section" aria-labelledby="app-title">
+
+    <h2 class="section-title" id="app-title">App</h2>
+
+    <!-- About Us -->
+    <button type="button" class="profile-menu-item">
+
+        <img src="assets/about.svg" alt="" class="menu-icon">
+
+        <span>About Us</span>
+
+        <img src="assets/docback.svg" alt="" class="menu-arrow">
+
+    </button>
+
+    <!-- Feedback -->
+    <button type="button" class="profile-menu-item">
+
+        <img src="assets/feedback.svg" alt="" class="menu-icon">
+
+        <span>Feedback</span>
+
+        <img src="assets/docback.svg" alt="" class="menu-arrow">
+
+    </button>
+
+    <!-- Contact Us -->
+    <button type="button" class="profile-menu-item">
+
+        <img src="assets/service.svg" alt="" class="menu-icon">
+
+        <span>Contact Us</span>
+
+        <img src="assets/docback.svg" alt="" class="menu-arrow">
+
+    </button>
+
+</section>
+
+<!-- FOLLOW US SECTION -->
+<section class="social-section">
+
+    <h2 class="section-title">Follow us on</h2>
+
+</section>
+
+<div class="social-links">
+
+    <!-- Instagram -->
+    <div class="social-item">
+        <a href="#" class="social-card" aria-label="Instagram">
+            <img src="assets/insta.svg" alt="">
+        </a>
+        <span>Instagram</span>
+    </div>
+
+    <!-- Facebook -->
+    <div class="social-item">
+        <a href="#" class="social-card" aria-label="Facebook">
+            <img src="assets/facebook.svg" alt="">
+        </a>
+        <span>Facebook</span>
+    </div>
+
+    <!-- Threads -->
+    <div class="social-item">
+        <a href="#" class="social-card" aria-label="Threads">
+            <img src="assets/threads.svg" alt="">
+        </a>
+        <span>Threads</span>
+    </div>
+
+</div>
+<!-- LOGOUT BUTTON -->
+<div class="logout-section">
+
+    <button type="button" class="logout-btn">
+        Logout
+    </button>
+
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PROFILE IMAGE BOTTOM SHEET -->
+<div class="profile-overlay" id="profileOverlay">
+
+    <div class="profile-bottom-sheet"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="photoSheetTitle">
+
+        <div class="sheet-handle"></div>
+
+        <h2 id="photoSheetTitle">Profile Photo</h2>
+
+<p class="photo-sheet-description">
+    Select an option below to change your profile picture.
+</p>
+
+        <!-- Take Picture -->
+        <button type="button" class="photo-option" id="takePhotoBtn">
+
+            <img src="assets/camera.svg" alt="">
+
+            <span>Take a picture</span>
+
+        </button>
+
+        <!-- Choose Gallery -->
+        <button type="button" class="photo-option" id="chooseGalleryBtn">
+
+            <img src="assets/gallery.svg" alt="">
+
+            <span>Choose from gallery</span>
+
+        </button>
+
+        <!-- Remove Current Image -->
+        <button type="button"
+                class="photo-option remove-photo-option"
+                id="removePhotoBtn">
+
+            <img src="assets/deleteR.svg" alt="">
+
+            <span>Remove current image</span>
+
+        </button>
+
+    </div>
+
+</div>
+<div class="logout-screen" id="logoutScreen">
+
+    <div class="logout-loader">
+
+        <div class="logout-spinner"></div>
+
+        <p>Logging out...</p>
+
+    </div>
+
+</div>
+</main>
+<script src="profile.js"></script>
+</body>
+</html>

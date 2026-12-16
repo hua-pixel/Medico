@@ -1,0 +1,584 @@
+/* =========================
+   CSS RESET
+========================= */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   ROOT VARIABLES
+========================= */
+
+:root {
+    --gradient-start: #00A5CF;
+    --gradient-end: #7AE582;
+
+    --black: #000000;
+    --white: #FFFFFF;
+
+    --font-primary: 'Roboto', sans-serif;
+}
+
+
+/* =========================
+   BASE & VIEWPORT
+========================= */
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: #111111;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 16px;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   MAIN APP SCREEN
+========================= */
+
+.feature-screen {
+    width: min(100%, 402px);
+    height: min(874px, calc(100svh - 32px));
+
+    aspect-ratio: 402 / 874;
+
+    container-type: inline-size;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--white);
+    border-radius: 28px;
+
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   STATUS BAR
+========================= */
+
+.status-bar {
+    width: 100%;
+
+    padding: 4.5cqw 6cqw 0 8cqw;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 2;
+}
+
+.status-time {
+    font-size: 3.5cqw;
+    font-weight: 800;
+
+    line-height: 1;
+
+    color: var(--black);
+
+    white-space: nowrap;
+}
+
+.status-icons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 2cqw;
+}
+
+.signal-icon,
+.wifi-icon {
+    display: block;
+
+    width: 4.5cqw;
+    height: 4.5cqw;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+}
+
+
+/* =========================
+   BATTERY
+========================= */
+
+.battery {
+    width: 9.5cqw;
+    height: 4.5cqw;
+
+    background-color: rgba(123, 122, 122, 0.45);
+
+    border-radius: 30cqw;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+}
+
+.battery-inner {
+    position: absolute;
+
+    top: 0.3cqw;
+    left: 0.3cqw;
+    bottom: 0.3cqw;
+
+    width: calc(89% - 0.6cqw);
+
+    background-color: rgba(0, 0, 0, 0.55);
+
+    border-radius: 30cqw;
+}
+
+.battery span {
+    position: relative;
+    z-index: 1;
+
+    color: var(--white);
+
+    font-size: 2.75cqw;
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+
+/* =========================
+   SVG ILLUSTRATION
+========================= */
+
+.feature-svg {
+    position: absolute;
+
+    width: clamp(180px, 64.68cqw, 260px);
+    height: auto;
+
+    left: 50%;
+    top: 24.49%;
+
+    transform: translateX(-50%);
+}
+
+.feature1 {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* =========================
+   PROGRESS INDICATORS
+========================= */
+
+.progress-indicators {
+    position: absolute;
+
+    top: 13.16%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.progress-circle {
+    display: block;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #7AE582;
+
+    width: 14px;
+    height: 14px;
+}
+
+.progress-circle.active {
+    width: 19px;
+    height: 19px;
+
+    background: #1976D2;
+}
+
+
+/* =========================
+   HEADING
+========================= */
+
+.feature-heading {
+    position: absolute;
+
+    top: 66.13%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 100%;
+    padding: 0 12px;
+
+    font-family: var(--font-primary);
+
+    font-size: clamp(20px, 5.97cqw, 24px);
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    text-align: center;
+}
+
+
+.feature-heading.screen-2 {
+    left: 24.38%;
+    width: 51.49%;
+    padding: 0;
+
+    transform: none;
+    text-align: center;
+}
+
+
+/* Screen 3 – Emergency Contact */
+
+.feature-heading.screen-3 {
+    left: 23.63%;
+    width: 52.74%;
+    padding: 0;
+
+    transform: none;
+    text-align: center;
+}
+
+
+/* =========================
+   DESCRIPTION
+========================= */
+
+.feature-description {
+    position: absolute;
+
+    top: 71.28%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: min(91.79%, 520px);
+
+    font-family: var(--font-primary);
+
+    font-size: clamp(14px, 3.98cqw, 16px);
+    font-weight: 500;
+
+    line-height: 1.3;
+
+    color: var(--black);
+
+    text-align: center;
+}
+
+
+/* =========================
+   ONBOARDING BUTTONS
+========================= */
+
+.onboarding-buttons {
+    position: absolute;
+    width: min(85.32%, 343px);
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 9.38%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.skip-button,
+.next-button {
+    width: calc((100% - 16px) / 2);
+    height: 45px;
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    font-family: var(--font-primary);
+    font-size: 16px;
+    font-weight: 600;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 4px 4px 10px rgba(0, 0, 0, 0.25),
+        4px 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Skip Button */
+
+.skip-button {
+    background: #FFFFFF;
+    color: #00A5CF;
+
+    border: 1px solid #00A5CF;
+}
+
+
+/* Next Button */
+
+.next-button {
+    background: #00A5CF;
+    color: #FFFFFF;
+
+    border: 1px solid #00A5CF;
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+   Up to 767px
+========================= */
+
+@media screen and (max-width: 767px) {
+
+    body {
+        padding: 0;
+    }
+
+    .feature-screen {
+        width: 100%;
+        height: 100svh;
+
+        max-width: none;
+
+        aspect-ratio: auto;
+
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+}
+
+
+/* =========================
+   TABLET RESPONSIVE
+   768px - 1199px
+========================= */
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+
+    body {
+        padding: 0;
+        background-color: #FFFFFF;
+        min-height: 100svh;
+    }
+     .feature-screen {
+        width: 100%;
+        height: 100svh;
+
+        max-width: none;
+        aspect-ratio: auto;
+
+        border-radius: 0;
+        box-shadow: none;
+    }
+    /* Status Bar */
+
+    .status-bar {
+        padding: 18px 32px 0;
+    }
+
+    .status-time {
+        font-size: 18px;
+    }
+
+    .signal-icon,
+    .wifi-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .status-icons {
+        gap: 12px;
+    }
+
+    .battery {
+        width: 42px;
+        height: 21px;
+    }
+
+    .battery span {
+        font-size: 12px;
+    }
+
+    /* SVG Illustration */
+
+    .feature-svg {
+    width: clamp(280px, 35vw, 400px);
+    top: 23%;
+}
+
+
+    .feature1 {
+        width: 100%;
+        height: auto;
+    }
+
+
+    /* Heading */
+
+    .feature-heading {
+    font-size: clamp(28px, 3.3vw, 36px);
+}
+
+
+    /* Description */
+
+    .feature-description {
+    font-size: clamp(19px, 2.35vw, 26px);
+    max-width: 750px;
+}
+
+
+    /* Navigation Buttons */
+
+    .onboarding-buttons {
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(82%, 640px);
+    bottom: 9.38%;
+}
+
+    .skip-button,
+.next-button {
+    width: 44.3%;
+    height: clamp(54px, 6.2vw, 68px);
+    font-size: clamp(16px, 2vw, 22px);
+    border-radius: 12px;
+}
+}
+
+
+/* =========================
+   DESKTOP PREVIEW
+   1200px and above
+========================= */
+
+@media screen and (min-width: 1200px) {
+
+    body {
+        padding: 16px;
+    }
+
+    .feature-screen {
+        width: min(
+            402px,
+            calc((100svh - 32px) * 402 / 874)
+        );
+
+        height: auto;
+
+        aspect-ratio: 402 / 874;
+
+        border-radius: 28px;
+
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+}
+
+.feature-svg,
+.feature-heading,
+.feature-description,
+.onboarding-buttons,
+.progress-indicators {
+    transition: opacity 300ms ease, filter 300ms ease;
+}
+
+.feature-screen.is-fading .feature-svg,
+.feature-screen.is-fading .feature-heading,
+.feature-screen.is-fading .feature-description,
+.feature-screen.is-fading .onboarding-buttons,
+.feature-screen.is-fading .progress-indicators {
+    opacity: 0;
+    filter: blur(4px);
+}
+
+.next-button {
+    transition: background-color 150ms ease;
+}
+
+.skip-button {
+    transition: background-color 150ms ease;
+}
+
+.progress-circle.active,
+.progress-circle.completed {
+    width: 19px;
+    height: 19px;
+    background: #1976D2;
+}
+
+.feature-description.screen-2,
+.feature-description.screen-3 {
+    top: calc(66.13% + 44.8px);
+}
+.feature-heading.screen-2 {
+    left: 50%;
+    width: 90%;
+    padding: 0;
+    transform: translateX(-50%);
+    text-align: center;
+    white-space: nowrap;
+}
+.feature-heading.screen-3 {
+    left: 50%;
+    width: 90%;
+    padding: 0;
+    transform: translateX(-50%);
+    text-align: center;
+    white-space: nowrap;
+}
+/* Screen 1 */
+.feature-heading {
+    top: 66.13%;
+}

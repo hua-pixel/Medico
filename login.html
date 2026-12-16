@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Medico | Your health, Our priority</title>
+ <link rel="stylesheet" href="login.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="login-screen">
+
+        <section aria-label="Login">
+
+            <!-- Status Bar -->
+            <header class="status-bar" aria-label="Status Bar">
+
+                <time class="status-time" datetime="19:45">19:45</time>
+
+                <div class="status-icons">
+
+                    <img
+                        src="icons/fluent_cellular-4g-24-filled.svg"
+                        alt="4G mobile signal"
+                        class="signal-icon"
+                    >
+
+                    <img
+                        src="icons/wifi.svg"
+                        alt="Wi-Fi signal"
+                        class="wifi-icon"
+                    >
+
+                    <!-- Battery -->
+                    <div class="battery">
+                        <div class="battery-inner"></div>
+                        <span>89%</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- Background Overlay -->
+            <img
+                src="assets/overlay.svg"
+                alt=""
+                class="login-overlay"
+            >
+
+            <!-- Background Blur -->
+            <div class="login-blur"></div>
+
+
+            <!-- Login Heading -->
+            <h1 class="login-heading">Login</h1>
+
+
+            <!-- Login Fields -->
+            <form class="login-fields" id="login-form">
+
+                <!-- Email / Phone Number -->
+                <div class="login-field">
+
+    <label for="email">Email/Phone Number</label>
+
+    <input
+        type="text"
+        id="email"
+        placeholder="example@gmail.com"
+    >
+
+    <p class="field-error" id="contact-error"></p>
+
+</div>
+
+
+                <!-- Password -->
+<div class="login-field">
+
+    <label for="password">Password</label>
+
+    <div class="password-wrapper">
+
+        <input
+            type="password"
+            id="password"
+            placeholder="********"
+        >
+
+        <button
+            type="button"
+            class="password-toggle"
+            id="password-toggle"
+            aria-label="Show password"
+        >
+            <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg"
+                width="20" height="20" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path id="eye-slash"d="M3 3l18 18"/>
+
+            </svg>
+        </button>
+
+    </div>
+
+</div>
+
+
+                <!-- Remember Me / Forgot Password -->
+                <div class="login-options">
+
+                    <label class="remember-me">
+
+                        <input type="checkbox" id="remember">
+
+                        <span>Remember me</span>
+
+                    </label>
+
+                    <a href="#" class="forgot-password">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+
+                <!-- Login Button -->
+                <button type="submit" class="login-submit-button">
+    Login
+</button>
+
+<p class="login-error-message" id="login-error"></p>
+
+            </form>
+
+
+            <!-- Register Prompt -->
+            <p class="register-prompt">
+
+                Don't have an account?
+
+                <a href="register.html">Register</a>
+
+            </p>
+
+        </section>
+    </main>
+    <script src="login.js"></script>
+</body>
+</html>

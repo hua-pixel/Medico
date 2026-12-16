@@ -1,0 +1,1334 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   ROOT VARIABLES
+========================= */
+
+:root {
+    --gradient-start: #00A5CF;
+    --gradient-end: #7AE582;
+
+    --black: #000000;
+    --white: #FFFFFF;
+
+    --font-primary: 'Roboto', sans-serif;
+}
+
+
+/* =========================
+   BASE & VIEWPORT
+========================= */
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: #111111;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 16px;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   MAIN APP SCREEN
+========================= */
+
+.summary-screen {
+   width: 100%;
+    height: min(874px, calc(100svh - 32px));
+
+    aspect-ratio: 402 / 874;
+
+    container-type: inline-size;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--white);
+    border-radius: 28px;
+
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+    overflow: hidden;
+}
+
+/* =========================
+   STATUS BAR
+========================= */
+
+.status-bar {
+    position: absolute;
+    top: 0;
+
+    width: 100%;
+
+    padding: 4.5cqw 6cqw 0 8cqw;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 20;
+    background: #FFFFFF;
+}
+
+.status-time {
+    font-size: 3.5cqw;
+    font-weight: 800;
+
+    line-height: 1;
+
+    color: var(--black);
+
+    white-space: nowrap;
+}
+
+.status-icons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 2cqw;
+}
+
+.signal-icon,
+.wifi-icon {
+    display: block;
+
+    width: 4.5cqw;
+    height: 4.5cqw;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+}
+
+
+/* =========================
+   BATTERY
+========================= */
+
+.battery {
+    width: 9.5cqw;
+    height: 4.5cqw;
+
+    background-color: rgba(123, 122, 122, 0.45);
+
+    border-radius: 30cqw;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+}
+
+.battery-inner {
+    position: absolute;
+
+    top: 0.3cqw;
+    left: 0.3cqw;
+    bottom: 0.3cqw;
+
+    width: calc(89% - 0.6cqw);
+
+    background-color: rgba(0, 0, 0, 0.55);
+
+    border-radius: 30cqw;
+}
+
+.battery span {
+    position: relative;
+    z-index: 1;
+
+    color: var(--white);
+
+    font-size: 2.75cqw;
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+
+/* =========================
+   BOTTOM NAVIGATION
+========================= */
+
+.bottom-nav {
+    position: absolute;
+
+    width: calc(100% - 2.5rem);
+    height: 4rem;
+
+    left: 50%;
+    right: auto;
+    bottom: 0.75rem;
+
+    transform: translateX(-50%);
+
+    padding: 0 1rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    background: rgba(141 138 138 / 5%);
+
+backdrop-filter: blur(15px);
+-webkit-backdrop-filter: blur(15px);
+
+border: 1px solid rgba(255, 255, 255, 0.8);
+border-radius: 10px;
+
+box-shadow:
+    0 4px 18px rgba(0, 78, 100, 0.12),
+    inset 0 1px 2px rgba(255, 255, 255, 0.6);
+
+    z-index: 5;
+}
+
+.nav-indicator {
+    background: linear-gradient(
+        135deg,
+        rgba(122, 229, 130, 0.95),
+        rgba(0, 165, 207, 0.95)
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    box-shadow: 0 4px 14px rgba(0, 165, 207, 0.22);
+}
+
+.nav-btn {
+    width: 11.2cqw;
+    height: 11.2cqw;
+
+    background: none;
+    border: none;
+    border-radius: 1.25cqw;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    transition: background-color 150ms ease;
+}
+
+.nav-btn img {
+    width: 6.7cqw;
+    height: 6.7cqw;
+    object-fit: contain;
+     filter: brightness(0);
+}
+
+/* =========================
+   SUMMARY HEADER
+========================= */
+
+.summary-header {
+    position: relative;
+
+    width: calc(100% - 2rem);
+    margin: 3.8125rem auto 0;
+
+    min-height: 1.5rem;
+
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Back Button */
+
+.back-btn {
+    width: 1.5rem;
+    height: 1.5rem;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    cursor: pointer;
+}
+
+.back-icon {
+    width: 24px;
+    height: 24px;
+
+    object-fit: contain;
+}
+
+/* Header Title */
+
+.summary-header h1 {
+    margin: 0;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    font-weight: 700;
+
+    color: #000000;
+
+    white-space: nowrap;
+}
+
+/* Filter Button */
+
+.summary-filter-btn {
+    width: 1.5rem;
+    height: 1.5rem;
+
+    margin-left: auto;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    cursor: pointer;
+}
+
+.summary-filter-btn img {
+    width: 24px;
+    height: 24px;
+
+    object-fit: contain;
+}
+
+/* =========================
+   SUMMARY DOCTOR PROFILE
+========================= */
+
+.summary-doctor-section {
+
+    width: calc(100% - 2rem);
+
+    height: 117px;
+
+    margin: 1.4375rem auto 0;
+}
+
+.summary-doctor-card {
+
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    background: #004E64;
+
+    border-radius: 10px;
+}
+
+
+/* =========================
+   PROFILE RING
+========================= */
+
+.summary-profile-ring {
+    position: absolute;
+
+    left: 12px;
+    top: 12px;
+
+    width: 90px;
+    height: 90px;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+        from 0deg,
+        #7AE582 0deg 360deg
+    );
+
+    -webkit-mask: radial-gradient(
+        farthest-side,
+        transparent 95%,
+        #000 95.5%
+    );
+
+    mask: radial-gradient(
+        farthest-side,
+        transparent 95%,
+        #000 95.5%
+    );
+}
+
+.summary-doctor-image {
+    position: absolute;
+
+    left: 17px;
+    top: 17px;
+
+    width: 80px;
+    height: 80px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    z-index: 1;
+}
+
+/* =========================
+   DOCTOR INFORMATION
+========================= */
+
+.summary-doctor-info {
+
+    position: absolute;
+
+    left: 110px;
+    top: 12px;
+
+    right: 10px;
+}
+
+
+/* Doctor Name */
+
+.summary-doctor-name-row {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    white-space: nowrap;
+}
+
+.summary-doctor-name-row h2 {
+
+    font-size: 1rem;
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    color: #FFFFFF;
+}
+
+.summary-doctor-qualification {
+
+    font-size: 0.75rem;
+    line-height: 1.2;
+
+    font-weight: 500;
+    transform: translateY(2px);
+
+    color: #FFFFFF;
+}
+
+
+/* Speciality */
+
+.summary-doctor-speciality {
+
+    margin-top: 3px;
+
+    font-size: 0.875rem;
+    line-height: 1.2;
+
+    font-weight: 500;
+
+    color: #FFFFFF;
+}
+
+
+/* =========================
+   BOOKED STATUS
+========================= */
+
+.summary-booked-status {
+
+    position: absolute;
+
+    left: 0;
+    top: 43px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 3px;
+
+    white-space: nowrap;
+}
+
+.booked-indicator {
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: #44E722;
+
+    flex-shrink: 0;
+}
+
+.summary-booked-status span:last-child {
+
+    font-size: 0.75rem;
+    line-height: 1.2;
+
+    font-weight: 600;
+
+    color: #44E722;
+}
+
+
+/* =========================
+   HOSPITAL
+========================= */
+
+.summary-doctor-hospital {
+
+    position: absolute;
+
+    left: 0;
+    top: 74px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    white-space: nowrap;
+}
+
+.summary-doctor-hospital img {
+
+    width: 16px;
+    height: 16px;
+
+    object-fit: contain;
+
+    filter: brightness(1) invert(1);
+
+    flex-shrink: 0;
+}
+
+.summary-doctor-hospital span {
+
+    font-size: 0.875rem;
+    line-height: 1.2;
+
+    font-weight: 500;
+
+    color: #FFFFFF;
+}
+
+/* =========================
+   APPOINTMENT DETAILS
+========================= */
+
+.summary-details-section {
+
+    width: calc(100% - 2rem);
+
+    height: 231px;
+
+    margin: 12px auto 0;
+}
+
+.summary-details-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 165, 207, 0.10);
+    border-radius: 10px;
+}
+
+
+/* Common Detail Item */
+
+.summary-detail-item {
+    position: absolute;
+
+    left: 12px;
+    top: 15px;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 6px;
+
+    width: max-content;
+}
+
+
+/* Detail Icons */
+
+.detail-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+
+/* Detail Information */
+
+.summary-detail-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+
+/* Labels */
+
+.detail-label {
+    font-size: 0.875rem;
+    line-height: 1.143;
+    font-weight: 500;
+    color: #616161;
+}
+
+
+/* Values */
+
+.detail-value {
+    font-size: 0.875rem;
+    line-height: 1.143;
+    font-weight: 500;
+    color: #000000;
+}
+
+
+.date-detail {
+    top: 15px;
+}
+
+.time-detail {
+    top: 65px;
+}
+
+.session-detail {
+    top: 115px;
+}
+
+.hospital-detail {
+    top: 165px;
+}
+.detail-address {
+    font-size: 0.875rem;
+    line-height: 1.143;
+    font-weight: 500;
+    color: #000000;
+    white-space: nowrap;
+}
+
+/* =========================
+   APPOINTMENT TOTAL
+========================= */
+
+.summary-total-section {
+
+    width: calc(100% - 2rem);
+
+    height: 45px;
+
+    margin: 12px auto 0;
+}
+
+.summary-total-card {
+
+    width: 100%;
+    height: 100%;
+
+    background: #FFFFFF;
+
+    border: 1px solid #44E722;
+
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 12px 0 23px;
+}
+
+
+/* Total Heading */
+
+.summary-total-card h2 {
+
+    font-size: 1rem;
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    color: #000000;
+}
+
+
+/* Total Value */
+
+.summary-total-value {
+
+    font-size: 0.875rem;
+    line-height: 1.2;
+
+    font-weight: 500;
+
+    color: #616161;
+}
+
+/* =========================
+   ADD TO CALENDAR
+========================= */
+
+.summary-calendar-section {
+
+    width: calc(100% - 2rem);
+
+    height: 45px;
+
+    margin: 12px auto 0;
+}
+
+.summary-calendar-card {
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 165, 207, 0.10);
+
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 12px 0 23px;
+}
+
+.summary-calendar-card h2 {
+
+    font-size: 1rem;
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    color: #000000;
+}
+
+/* Toggle Container */
+
+.reminder-toggle {
+    position: relative;
+
+    width: 52px;
+    height: 24px;
+
+    flex-shrink: 0;
+
+    cursor: pointer;
+}
+
+.reminder-toggle input {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+
+    inset: 0;
+
+    background: #FFFFFF;
+
+    border: 1px solid #00A5CF;
+    border-radius: 20px;
+
+    box-sizing: border-box;
+
+    transition: 0.3s;
+}
+
+.toggle-slider::before {
+    content: "";
+
+    position: absolute;
+
+    width: 18px;
+    height: 18px;
+
+    left: 2px;
+    top: 2px;
+
+    background: #00A5CF;
+
+    border-radius: 50%;
+
+    transition: 0.3s;
+}
+
+/* Toggle ON */
+
+.reminder-toggle input:checked + .toggle-slider {
+    background: #00A5CF;
+    border-color: #00A5CF;
+}
+
+.reminder-toggle input:checked + .toggle-slider::before {
+    transform: translateX(28px);
+    background: #FFFFFF;
+}
+
+/* Keyboard Focus */
+
+.reminder-toggle input:focus-visible + .toggle-slider {
+    outline: 2px solid #004E64;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+   320px - 767px
+========================================= */
+
+@media screen and (max-width: 767px) {
+
+    body {
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        min-height: 100svh;
+        padding: 0;
+        background: #FFFFFF;
+        overflow: hidden;
+    }
+
+    .summary-screen {
+        width: 100vw;
+        height: 100svh;
+        aspect-ratio: auto;
+        border-radius: 0;
+        box-shadow: none;
+        flex-shrink: 0;
+    }
+
+    /* APPOINTMENT DETAILS */
+
+    .summary-detail-item {
+        right: 10px;
+        width: auto;
+        gap: 5px;
+    }
+
+    .summary-detail-info {
+        min-width: 0;
+    }
+
+    .detail-address {
+        white-space: normal;
+        overflow-wrap: break-word;
+        max-width: 100%;
+    }
+
+    /* =========================
+   TOTAL & CALENDAR
+========================= */
+
+.summary-total-section,
+.summary-calendar-section {
+    width: calc(100% - 2rem);
+    flex-shrink: 0;
+}
+
+.summary-total-card,
+.summary-calendar-card {
+    width: 100%;
+    min-width: 0;
+}
+
+.summary-total-card {
+    gap: 8px;
+}
+
+.summary-total-value {
+    white-space: nowrap;
+}
+
+.summary-calendar-card {
+    gap: 8px;
+}
+
+.summary-calendar-card h2 {
+    min-width: 0;
+}
+
+.reminder-toggle {
+    flex-shrink: 0;
+}
+
+}
+
+@media screen and (max-width: 359px) {
+
+    .summary-details-section {
+        height: 250px;
+        flex-shrink: 0;
+    }
+
+    .summary-details-card {
+        height: 250px;
+        padding-bottom: 16px;
+    }
+
+    .hospital-detail {
+        right: 12px;
+    }
+
+    .detail-address {
+        white-space: normal;
+        overflow-wrap: break-word;
+        line-height: 1.3;
+    }
+
+}
+
+/* =========================
+   TABLET RESPONSIVE
+   768px - 1199px
+========================= */
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+
+    body {
+        padding: 0;
+        background-color: #FFFFFF;
+        min-height: 100svh;
+    }
+     .summary-screen {
+        width: 100%;
+        height: 100svh;
+
+        max-width: none;
+        aspect-ratio: auto;
+
+        border-radius: 0;
+        box-shadow: none;
+    }
+    /* Status Bar */
+
+    .status-bar {
+        padding: 18px 32px 0;
+    }
+
+    .status-time {
+        font-size: 18px;
+    }
+
+    .signal-icon,
+    .wifi-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .status-icons {
+        gap: 12px;
+    }
+
+    .battery {
+        width: 42px;
+        height: 21px;
+    }
+
+    .battery span {
+        font-size: 12px;
+    }
+
+
+    /* Checkout Header */
+
+    .summary-header {
+        width: calc(100% - 4rem);
+        margin: 3.8125rem auto 0;
+        gap: 0.75rem;
+    }
+
+    .back-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .summary-header h1 {
+        font-size: clamp(26px, 3vw, 34px);
+    }
+
+/* TABLET CONTENT WIDTH */
+
+.summary-header,
+.summary-doctor-section,
+.summary-details-section,
+.summary-total-section,
+.summary-calendar-section {
+
+    width: min(720px, calc(100% - 3rem));
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =========================
+   DOCTOR PROFILE – TABLET
+========================= */
+
+.summary-doctor-section {
+    height: 145px;
+    flex-shrink: 0;
+}
+
+.summary-doctor-card {
+    width: 100%;
+    height: 100%;
+}
+
+/* Profile Ring */
+
+.summary-profile-ring {
+    left: 12px;
+    top: 17px;
+
+    width: 110px;
+    height: 110px;
+}
+
+/* Doctor Image */
+
+.summary-doctor-image {
+    left: 17px;
+    top: 22px;
+
+    width: 100px;
+    height: 100px;
+}
+
+/* Doctor Information */
+
+.summary-doctor-info {
+    left: 140px;
+    top: 16px;
+    right: 16px;
+}
+
+/* Doctor Name */
+
+.summary-doctor-name-row {
+    gap: 10px;
+}
+
+.summary-doctor-name-row h2 {
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+
+.summary-doctor-qualification {
+    font-size: 0.875rem;
+}
+
+/* Speciality */
+
+.summary-doctor-speciality {
+    font-size: 1rem;
+}
+
+/* Booked Status */
+
+.summary-booked-status {
+    top: 48px;
+}
+
+.summary-booked-status span:last-child {
+    font-size: 0.875rem;
+}
+
+/* Hospital */
+
+.summary-doctor-hospital {
+    top: 88px;
+    gap: 8px;
+}
+
+.summary-doctor-hospital img {
+    width: 20px;
+    height: 20px;
+}
+
+.summary-doctor-hospital span {
+    font-size: 1rem;
+}
+/* APPOINTMENT DETAILS – TABLET */
+
+.summary-details-section {
+    height: 290px;
+    flex-shrink: 0;
+}
+
+.summary-details-card {
+    width: 100%;
+    height: 100%;
+}
+
+.summary-detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.summary-detail-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.detail-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.detail-label,
+.detail-value,
+.detail-address {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.detail-address {
+    white-space: normal;
+}
+
+/* Individual row spacing */
+
+.date-detail  { top: 14px; }
+.time-detail  { top: 76px; }
+.session-detail { top: 138px; }
+.hospital-detail { top: 200px; }
+
+
+/* TOTAL SECTION – TABLET */
+
+.summary-total-section {
+    width: min(720px, calc(100% - 3rem));
+    height: 56px;
+    margin: 16px auto 0;
+    flex-shrink: 0;
+}
+
+.summary-total-section h3 {
+    font-size: 1.125rem;
+}
+
+.summary-total-section span {
+    font-size: 1rem;
+}
+
+
+/* CALENDAR SECTION – TABLET */
+
+.summary-calendar-section {
+    width: min(720px, calc(100% - 3rem));
+    height: 56px;
+    margin: 16px auto 0;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.summary-calendar-section .reminder-text {
+    font-size: 1.125rem;
+}
+
+.reminder-toggle {
+    right: 15px;
+    top: 15px;
+    transform: translateY(-50%);
+
+    width: 64px;
+    height: 30px;
+}
+
+.toggle-slider::before {
+    width: 24px;
+    height: 24px;
+    left: 2px;
+    top: 2px;
+}
+
+.reminder-toggle input:checked + .toggle-slider::before {
+    transform: translateX(34px);
+}
+/* Bottom Navigation */
+
+    .bottom-nav {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+
+    width: 720px;
+    max-width: 100%;
+
+    height: 4.5rem;
+    padding: 0 1.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #00a6cf2d;
+
+backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
+
+border: 1px solid rgba(255, 255, 255, 0.75);
+
+box-shadow:
+    0 8px 24px rgba(0, 78, 100, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+    z-index: 20;
+
+    transform: translateX(-50%);
+    z-index: 5;
+}
+
+.nav-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+}
+
+.nav-btn img {
+    width: 1.625rem;
+    height: 1.625rem;
+    object-fit: contain;
+}
+
+.calendar-toast {
+    bottom: 110px;
+    font-size: 1rem;
+    padding: 0.875rem 1.75rem;
+    max-width: calc(100% - 48px);
+}
+
+}
+
+/* =========================
+   CALENDAR TOAST
+========================= */
+
+.calendar-toast {
+    position: fixed;
+
+    left: 50%;
+    bottom: 90px;
+
+    transform: translateX(-50%) translateY(15px);
+
+    width: max-content;
+    max-width: calc(100% - 32px);
+
+    padding: 0.75rem 1.5rem;
+
+    background: #004E64;
+    color: #FFFFFF;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+
+    text-align: center;
+    border-radius: 25px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 250ms ease,
+        transform 250ms ease,
+        visibility 250ms ease;
+
+    z-index: 9999;
+    white-space: normal;
+}
+
+.calendar-toast.show {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Desktop View */
+
+@media screen and (min-width: 1200px) {
+
+    body {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 16px;
+        justify-content: center;
+        align-items: center;
+        background: #111;
+    }
+
+    .summary-screen {
+        width: 402px;
+        height: min(874px, calc(100svh - 32px));
+        aspect-ratio: 402 / 874;
+        border-radius: 28px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        flex-shrink: 0;
+    }
+
+}

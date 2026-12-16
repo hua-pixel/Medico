@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Medico | Your health, Our priority</title>
+<link rel="stylesheet" href="activity.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<main class="activity-screen">
+    <section class="activity-content" aria-label="Activity">
+        <!-- =========================
+             STATUS BAR
+        ========================= -->
+
+        <header class="status-bar" aria-label="Status Bar">
+
+            <time class="status-time" datetime="19:45">19:45</time>
+
+            <div class="status-icons">
+
+                <img
+                    src="icons/fluent_cellular-4g-24-filled.svg"
+                    alt="4G mobile signal"
+                    class="signal-icon"
+                >
+
+                <img
+                    src="icons/wifi.svg"
+                    alt="Wi-Fi signal"
+                    class="wifi-icon"
+                >
+
+                <div class="battery">
+                    <div class="battery-inner"></div>
+                    <span>89%</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             SCROLLABLE CONTENT
+        ========================= -->
+
+        <div class="activity-scroll">
+
+            <div class="activity-scroll-inner">
+
+
+                <!-- ACTIVITY HEADER -->
+
+                <div class="activity-header">
+
+                    <button type="button" class="back-btn" aria-label="Go back">
+
+                        <img src="assets/back.svg" alt="" class="back-icon">
+
+                    </button>
+
+                    <h1>Activity</h1>
+
+                    <button
+                        type="button"
+                        class="activity-filter-btn"
+                        aria-label="Activity settings"
+                    >
+
+                        <img src="assets/filter1.svg" alt="">
+
+                    </button>
+
+                </div>
+
+
+                <!-- ACTIVITY TABS -->
+
+                <div class="activity-tabs" role="tablist" aria-label="Activity type">
+
+                    <button
+                        type="button"
+                        class="activity-tab active"
+                        id="appointments-tab"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="appointments-panel"
+                    >
+                        Appointments
+                    </button>
+
+                    <button
+                        type="button"
+                        class="activity-tab"
+                        id="orders-tab"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="orders-panel"
+                    >
+                        Orders
+                    </button>
+
+                </div>
+
+
+                <!-- ACTIVITY PERIOD -->
+
+                <h2 class="activity-period">This week</h2>
+
+
+                <!-- =========================
+                     APPOINTMENTS PANEL
+                ========================= -->
+
+                <section
+                    class="activity-panel active"
+                    id="appointments-panel"
+                    role="tabpanel"
+                    aria-labelledby="appointments-tab"
+                >
+
+                    <article class="appointment-card">
+
+                        <img
+                            src="assets/Ellipse 37.jpg"
+                            alt="Dr. Aisha Hamid"
+                            class="doctor-avatar"
+                        >
+
+                        <div class="doctor-details">
+
+                            <h3>Dr. Aisha Hamid</h3>
+
+                            <p class="doctor-specialty">
+                                Dermatologist
+                            </p>
+
+                            <p class="appointment-date">
+                                Saturday, 14 November 2026
+                            </p>
+
+                        </div>
+
+                        <span class="appointment-status">
+                            Booked
+                        </span>
+
+                    </article>
+
+                </section>
+
+
+                <!-- =========================
+                     ORDERS PANEL
+                ========================= -->
+
+                <section
+                    class="activity-panel"
+                    id="orders-panel"
+                    role="tabpanel"
+                    aria-labelledby="orders-tab"
+                    hidden
+                >
+
+                </section>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             ACTIVITY DATE FILTER
+        ========================= -->
+
+        <div class="activity-filter-popup" id="activity-filter-popup">
+
+            <!-- Popup Header -->
+
+            <div class="activity-filter-header">
+
+                <div class="activity-filter-heading">
+
+                    <img src="assets/filter1.svg" alt="">
+
+                    <div>
+
+                        <h3>Activity Filter</h3>
+
+                        <p>Filter your activity by date</p>
+
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="close-activity-filter"
+                    id="close-activity-filter"
+                    aria-label="Close filter"
+                >
+
+                    &times;
+
+                </button>
+
+            </div>
+
+
+            <!-- Date Options -->
+
+            <div class="activity-date-options">
+
+                <label class="date-filter-option">
+
+                    <input
+                        type="radio"
+                        name="activityDateFilter"
+                        value="week"
+                        checked
+                    >
+
+                    <span>This Week</span>
+
+                </label>
+
+
+                <label class="date-filter-option">
+
+                    <input
+                        type="radio"
+                        name="activityDateFilter"
+                        value="month"
+                    >
+
+                    <span>This Month</span>
+
+                </label>
+
+
+                <label class="date-filter-option">
+
+                    <input
+                        type="radio"
+                        name="activityDateFilter"
+                        value="3months"
+                    >
+
+                    <span>Last 3 Months</span>
+
+                </label>
+
+
+                <label class="date-filter-option">
+
+                    <input
+                        type="radio"
+                        name="activityDateFilter"
+                        value="6months"
+                    >
+
+                    <span>Last 6 Months</span>
+
+                </label>
+
+
+                <label class="date-filter-option">
+
+                    <input
+                        type="radio"
+                        name="activityDateFilter"
+                        value="year"
+                    >
+
+                    <span>This Year</span>
+
+                </label>
+
+
+                <label class="date-filter-option">
+
+                    <input
+                        type="radio"
+                        name="activityDateFilter"
+                        value="all"
+                    >
+
+                    <span>All Time</span>
+
+                </label>
+
+            </div>
+
+
+            <!-- Filter Actions -->
+
+            <div class="activity-filter-actions">
+
+                <button
+                    type="button"
+                    id="reset-activity-filter"
+                >
+                    Reset
+                </button>
+
+                <button
+                    type="button"
+                    id="apply-activity-filter"
+                >
+                    Apply Filter
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             BOTTOM NAVIGATION
+        ========================= -->
+
+        <!-- Bottom Navigation -->
+             <nav class="bottom-nav" aria-label="Main Navigation">
+
+    <span class="nav-indicator" aria-hidden="true"></span>
+
+
+    <button class="nav-btn nav-active"
+            aria-label="Home"
+            data-page="home.html"
+            data-i18n-aria="navHome">
+        <img src="icons/home.svg" alt="">
+    </button>
+
+    <button class="nav-btn"
+            aria-label="Activity"
+            data-page="activity.html"
+            data-i18n-aria="navAnalytics">
+        <img src="icons/chart-box.svg" alt="">
+    </button>
+
+    <button class="nav-btn"
+            aria-label="Cart"
+            data-page="cart.html"
+            data-i18n-aria="navOrders">
+        <img src="icons/shopping-cart.svg" alt="">
+    </button>
+
+    <button class="nav-btn"
+            aria-label="Profile"
+            data-page="profile.html"
+            data-i18n-aria="navProfile">
+        <img src="icons/profile.svg" alt="">
+    </button>
+
+</nav>
+
+</section>
+
+</main>
+<script src="activity.js"></script>
+</body>
+</html>

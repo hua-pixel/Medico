@@ -1,0 +1,967 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   ROOT VARIABLES
+========================= */
+
+:root {
+    --gradient-start: #00A5CF;
+    --gradient-end: #7AE582;
+
+    --black: #000000;
+    --white: #FFFFFF;
+
+    --font-primary: 'Roboto', sans-serif;
+}
+
+
+/* =========================
+   BASE & VIEWPORT
+========================= */
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: #111111;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 16px;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   MAIN APP SCREEN
+========================= */
+
+.payment-screen {
+    width: 402px;
+    height: 874px;
+
+    aspect-ratio: 402 / 874;
+
+    container-type: inline-size;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--white);
+    border-radius: 28px;
+
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   STATUS BAR
+========================= */
+
+.status-bar {
+    width: 100%;
+
+    padding: 4.5cqw 6cqw 0 8cqw;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 2;
+}
+
+.status-time {
+    font-size: 3.5cqw;
+    font-weight: 800;
+
+    line-height: 1;
+
+    color: var(--black);
+
+    white-space: nowrap;
+}
+
+.status-icons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 2cqw;
+}
+
+.signal-icon,
+.wifi-icon {
+    display: block;
+
+    width: 4.5cqw;
+    height: 4.5cqw;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+}
+
+
+/* =========================
+   BATTERY
+========================= */
+
+.battery {
+    width: 9.5cqw;
+    height: 4.5cqw;
+
+    background-color: rgba(123, 122, 122, 0.45);
+
+    border-radius: 30cqw;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+}
+
+.battery-inner {
+    position: absolute;
+
+    top: 0.3cqw;
+    left: 0.3cqw;
+    bottom: 0.3cqw;
+
+    width: calc(89% - 0.6cqw);
+
+    background-color: rgba(0, 0, 0, 0.55);
+
+    border-radius: 30cqw;
+}
+
+.battery span {
+    position: relative;
+    z-index: 1;
+
+    color: var(--white);
+
+    font-size: 2.75cqw;
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+/* =========================
+  PAYMENT HEADER
+========================= */
+
+.payment-header {
+    position: absolute;
+    top: 61px;
+    left: 16px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back-icon {
+    width: 24px;
+    height: 24px;
+
+    object-fit: contain;
+}
+
+.payment-header h1 {
+    font-family: 'Roboto', sans-serif;
+     margin: 0;
+    font-size: 24px;
+    line-height: 24px;
+    font-weight: 700;
+
+    line-height: 1;
+
+    color: #000000;
+}
+
+.back-btn {
+    width: 24px;
+    height: 24px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+.back-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* =========================
+   CARD DETAILS
+========================= */
+
+.card-details {
+    position: absolute;
+
+    top: 105px;
+    left: 17px;
+
+    width: 368px;
+}
+
+.card-details h2 {
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 19px;
+
+    color: #000000;
+}
+
+.card-subtitle {
+    position: absolute;
+
+    top: 24px;
+    left: 0;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 16px;
+
+    color: #000000;
+}
+
+
+/* CARD TYPE OPTIONS */
+
+.card-types {
+    position: absolute;
+
+    top: 56px;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.card-option {
+    display: flex;
+    align-items: center;
+
+    position: relative;
+
+    cursor: pointer;
+}
+
+.card-option:nth-child(1) {
+    margin-right: 46px;
+}
+
+.card-option:nth-child(2) {
+    margin-right: 36px;
+}
+
+.card-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+.radio-circle {
+    width: 24px;
+    height: 24px;
+
+    border: 1px solid #00A5CF;
+    border-radius: 50%;
+
+    background: #FAFAFA;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-option input:checked + .radio-circle::after {
+    content: "";
+
+    width: 12px;
+    height: 12px;
+
+    background: #00A5CF;
+    border-radius: 50%;
+}
+
+.card-label {
+    margin-left: 6px;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 16px;
+
+    color: #000000;
+}
+
+/* =========================
+   PAYMENT FORM FIELDS
+========================= */
+
+.payment-field {
+    position: absolute;
+    left:50%;
+}
+
+.payment-field label {
+    position: absolute;
+
+    top: 0;
+    left: -1px;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 19px;
+
+    color: #000000;
+    white-space: nowrap;
+}
+
+.payment-field input {
+    position: absolute;
+
+    top: 23px;
+    left: 0;
+
+    height: 45px;
+
+    padding: 0 11px;
+
+    background: #FAFAFA;
+    border: 1px solid #00A5CF;
+    border-radius: 10px;
+
+    outline: none;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+
+    color: #000000;
+}
+
+.payment-field input::placeholder {
+    color: #616161;
+    opacity: 1;
+}
+
+
+/* CARDHOLDER NAME */
+
+.cardholder-field {
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 24px;
+    width: 370px;
+}
+
+.cardholder-field input {
+    width: 370px;
+    margin-bottom: 24px;
+}
+
+
+/* CARD NUMBER */
+
+.cardnumber-field {
+    top: 194px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 370px;
+}
+
+.cardnumber-field input {
+    width: 370px;
+    margin-bottom: 24px;
+
+}
+
+/* EXPIRY DATE */
+
+.expiry-field {
+    top: 285px;
+    left: calc(50% - 186px);
+    width: 178px;
+}
+
+.expiry-field input {
+    width: 178px;
+}
+
+
+/* CVV / CVC */
+
+.cvv-field {
+    top: 285px;
+    left: calc(50% + 8px);
+    width: 178px;
+}
+
+.cvv-field input {
+    width: 178px;
+}
+
+/* =========================
+   PAYMENT SECURITY NOTE
+========================= */
+
+.payment-security {
+    position: absolute;
+
+    top: 366px;
+    left: 7px;
+
+    width: 354px;
+    height: 16px;
+
+    display: flex;
+    align-items: center;
+    gap: 7.5px;
+}
+
+.secure-icon {
+    width: 13.5px;
+    height: 15px;
+
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.payment-security p {
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 16px;
+
+    color: #D2192F;
+    white-space: nowrap;
+}
+
+
+/* =========================
+   SAVE PAYMENT BUTTON
+========================= */
+
+.save-payment-btn {
+    position: absolute;
+
+    top: 406px;
+    left: 14px;
+
+    width: 343px;
+    height: 45px;
+
+    background: #00A5CF;
+    border: none;
+    border-radius: 10px;
+    box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.25),
+    4px 4px 10px rgba(0, 0, 0, 0.25);
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+
+    color: #FFFFFF;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+.save-payment-btn {
+    transition: background-color 200ms ease;
+}
+
+.save-payment-btn:active {
+    background-color: #004E64;
+}
+
+/* PAYMENT FIELD VALIDATION */
+
+.payment-field input.valid-field {
+    border: 1px solid #00B050;
+    background: #F0FFF4;
+}
+
+.payment-field input.invalid-field {
+    border: 1px solid #FF0000;
+    background: #FFF0F0;
+}
+
+/* PAYMENT ERROR MESSAGE */
+
+.payment-error-message {
+    position: absolute;
+
+    top: 461px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 343px;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+
+    color: #FF0000;
+    text-align: center;
+
+    display: none;
+}
+
+.payment-error-message.show {
+    display: block;
+}
+
+/* =========================
+   CARD SUCCESS OVERLAY
+========================= */
+
+.card-success-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: calc(env(safe-area-inset-top) + 64px);
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 800ms ease-in-out,
+        visibility 800ms ease-in-out;
+}
+
+.card-success-backdrop.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.card-success-notification {
+    width: 369px;
+    height: 76px;
+    border-radius: 20px;
+    background: #E1FFE3;
+    border: 1px solid #44E722;
+    box-sizing: border-box;
+    transform: translateY(-120px);
+    opacity: 0;
+
+    transition:
+        transform 800ms ease-in-out,
+        opacity 800ms ease-in-out;
+
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.card-success-icon {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    left: 11px;
+    top: 12px;
+}
+
+.card-success-content {
+    position: absolute;
+    left: 73px;
+    top: 12px;
+}
+
+.card-success-title {
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 19px;
+    color: #000000;
+}
+
+.card-success-subtitle {
+    width: 245px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 16px;
+    color: #000000;
+}
+
+.card-success-backdrop.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.card-success-backdrop.show .card-success-notification {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+   320px - 767px
+========================================= */
+
+@media screen and (max-width: 767px) {
+
+    body {
+        width: 100%;
+
+        height: 100vh;
+        height: 100svh;
+
+        min-height: 100svh;
+
+        padding: 0;
+
+        background: #FFFFFF;
+
+        overflow: hidden;
+    }
+
+    .payment-screen {
+        width: 100vw;
+        height: 100svh;
+
+        aspect-ratio: auto;
+
+        border-radius: 0;
+
+        box-shadow: none;
+
+        flex-shrink: 0;
+    }
+
+    .payment-screen {
+    width: 100vw;
+    height: 100svh;
+    aspect-ratio: auto;
+    border-radius: 0;
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+.card-details {
+    width: calc(100% - 34px);
+    left: 17px;
+}
+
+.cardholder-field,
+.cardnumber-field {
+    width: 100%;
+}
+
+.cardholder-field input,
+.cardnumber-field input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.expiry-field {
+    left: 0;
+    width: calc((100% - 16px) / 2);
+}
+
+.expiry-field input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.cvv-field {
+    left: calc(50% + 8px);
+    width: calc((100% - 16px) / 2);
+}
+
+.cvv-field input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.save-payment-btn {
+    width: calc(100% - 50px);
+    left: 25px;
+}
+
+.card-success-notification {
+    width: calc(100% - 32px);
+    max-width: 369px;
+}
+
+.payment-security {
+    left: 7px;
+    width: calc(100% - 14px);
+    max-width: 354px;
+    height: auto;
+    align-items: flex-start;
+}
+
+.payment-security p {
+    font-size: 0.875rem;
+    white-space: normal;
+    overflow-wrap: break-word;
+    line-height: 1.2rem;
+    margin: 0;
+}
+
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+   768px - 1199px
+========================================= */
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+
+    body {
+        width: 100%;
+        height: 100svh;
+        min-height: 100svh;
+
+        padding: 0;
+
+        background: #FFFFFF;
+
+        overflow: hidden;
+    }
+
+    .payment-screen {
+        width: 100vw;
+        height: 100svh;
+
+        aspect-ratio: auto;
+
+        border-radius: 0;
+        box-shadow: none;
+
+        flex-shrink: 0;
+    }
+
+    /* STATUS BAR */
+
+    .status-bar {
+        padding: 18px 32px 0;
+    }
+
+    .status-time {
+        font-size: 18px;
+    }
+
+    .signal-icon,
+    .wifi-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .battery {
+        width: 44px;
+        height: 24px;
+    }
+
+    .battery span {
+        font-size: 13px;
+    }
+
+    /* HEADER */
+
+    .payment-header {
+        top: 68px;
+        left: 32px;
+
+        gap: 12px;
+    }
+
+    .back-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    /* CARD DETAILS */
+
+    .card-details {
+        width: 688px;
+        max-width: calc(100% - 80px);
+        top: 125px;
+
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    /* CARDHOLDER */
+
+    .cardholder-field {
+        top: 104px;
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        width: 688px;
+        max-width: 100%;
+
+        margin-top: 0;
+    }
+
+    .cardholder-field input {
+        width: 100%;
+        height: 54px;
+    }
+
+    /* CARD NUMBER */
+
+    .cardnumber-field {
+        top: 194px;
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        width: 688px;
+        max-width: 100%;
+    }
+
+    .cardnumber-field input {
+        width: 100%;
+        height: 54px;
+    }
+
+    /* EXPIRY DATE */
+
+.expiry-field {
+    top: 285px;
+    left: 0;
+
+    width: 336px;
+}
+
+.expiry-field input {
+    width: 100%;
+    height: 54px;
+}
+
+
+/* CVV */
+
+.cvv-field {
+    top: 285px;
+    left: 352px;
+
+    width: 336px;
+}
+
+.cvv-field input {
+    width: 100%;
+    height: 54px;
+}
+
+    /* SECURITY NOTE */
+
+    .payment-security {
+        top: 370px;
+        left: 50%;
+        font-size: 16px;
+
+        transform: translateX(-50%);
+
+        width: 688px;
+        max-width: 100%;
+    }
+
+    /* SAVE BUTTON */
+
+    .save-payment-btn {
+        top: 406px;
+        left: 50%;
+
+        transform: translateX(-50%);
+        font-size: 16px;
+
+        width: 688px;
+        max-width: 100%;
+        height: 54px;
+    }
+
+    /* ERROR MESSAGE */
+
+    .payment-error-message {
+        top: 470px;
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        width: 520px;
+        max-width: 100%;
+        font-size: 16px;
+    }
+
+    /* CARD SUCCESS OVERLAY - TABLET */
+
+.card-success-notification {
+    width: min(688px, calc(100% - 40px));
+    height: 76px;
+}
+
+.card-success-icon {
+    width: 50px;
+    height: 50px;
+}
+
+.card-success-content {
+    left: 73px;
+    top: 12px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 20px;
+}
+
+.card-success-subtitle {
+    width: auto;
+    max-width: calc(100% - 20px);
+    font-size: 16px;
+    white-space: nowrap;
+    margin: 0;
+}
+
+}

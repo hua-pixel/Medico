@@ -1,0 +1,8 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<line x1="1" y1="3.36" x2="22.97" y2="3.36" stroke-width="2" stroke-linecap="round" stroke="black"/>
+<line x1="1.03125" y1="12.09" x2="23.0012" y2="12.09" stroke-width="2" stroke-linecap="round" stroke="black"/>
+<line x1="1.03125" y1="20.82" x2="23.0012" y2="20.82" stroke-width="2" stroke-linecap="round" stroke="black"/>
+<ellipse cx="6.22531" cy="3.275" rx="2.655" ry="3.275" fill="black"/>
+<ellipse cx="14.195" cy="12.005" rx="2.655" ry="3.275" fill="black"/>
+<ellipse cx="6.22531" cy="20.725" rx="2.655" ry="3.275" fill="black"/>
+</svg>

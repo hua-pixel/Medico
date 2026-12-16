@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Medico | Your health, Our priority</title>
+
+    <link rel="stylesheet" href="register.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="register-screen">
+
+        <section aria-label="Register">
+
+            <!-- Status Bar -->
+
+            <header class="status-bar" aria-label="Status Bar">
+
+                <time class="status-time" datetime="19:45">19:45</time>
+
+                <div class="status-icons">
+
+                    <img
+                        src="icons/fluent_cellular-4g-24-filled.svg"
+                        alt="4G mobile signal"
+                        class="signal-icon"
+                    >
+
+                    <img
+                        src="icons/wifi.svg"
+                        alt="Wi-Fi signal"
+                        class="wifi-icon"
+                    >
+
+                    <div class="battery">
+                        <div class="battery-inner"></div>
+                        <span>89%</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- Background Overlay -->
+
+            <img
+                src="assets/overlay.svg"
+                alt=""
+                class="register-overlay"
+            >
+
+
+            <!-- Background Blur -->
+
+            <div class="register-blur"></div>
+
+
+            <!-- Register Heading -->
+
+            <h1 class="register-heading">Register</h1>
+
+
+            <!-- Register Form -->
+
+            <form class="register-form" action="#" method="post">
+
+                <!-- Register Fields -->
+
+                <div class="register-fields">
+
+                    <!-- First Name -->
+
+                    <div class="register-field">
+
+                        <label for="first-name">First Name</label>
+
+                        <input
+                            type="text"
+                            id="first-name"
+                            placeholder="John"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Last Name -->
+
+                    <div class="register-field">
+
+                        <label for="last-name">Last Name</label>
+
+                        <input
+                            type="text"
+                            id="last-name"
+                            placeholder="Doe"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Email / Phone Number -->
+
+                    <div class="register-field">
+
+                        <label for="email-phone">Email/Phone Number</label>
+
+                        <input
+                            type="text"
+                            id="email-phone"
+                            placeholder="Email or Phone Number"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Password -->
+
+                    <div class="register-field">
+
+                        <label for="password">Password</label>
+
+                        <div class="password-input">
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="********"
+                                minlength="8"
+                                required
+                            >
+
+                            </button>
+
+                            <button
+    type="button"
+    class="register-password-toggle"
+    data-target="password"
+    aria-label="Show password">
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+        width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round">
+
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+        <circle cx="12" cy="12" r="3"/>
+        <path class="eye-slash" d="M3 3l18 18"/>
+
+    </svg>
+</button>
+
+
+                        </div>
+
+                        <small class="password-hint">
+                            Password must contain at least 8 characters.
+                        </small>
+
+                    </div>
+
+
+                    <!-- Confirm Password -->
+
+                    <div class="register-field">
+
+                        <label for="confirm-password">Confirm Password</label>
+
+                        <div class="password-input">
+
+                            <input
+                                type="password"
+                                id="confirm-password"
+                                placeholder="********"
+                                required
+                            >
+
+                            <button
+    type="button"
+    class="register-password-toggle"
+    data-target="confirm-password"
+    aria-label="Show confirm password">
+    <svg xmlns="http://www.w3.org/2000/svg"
+        width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round">
+
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+        <circle cx="12" cy="12" r="3"/>
+        <path class="eye-slash" d="M3 3l18 18"/>
+
+    </svg>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Terms and Conditions -->
+
+                    <div class="terms-condition">
+
+                        <input type="checkbox" id="terms" required>
+
+                        <label for="terms">
+                            Agree with <a href="#">Terms &amp; Conditions</a>
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Register Button -->
+
+                <button type="submit" class="register-submit-button">
+                    Register
+                </button>
+
+            </form>
+
+
+            <!-- Login Prompt -->
+
+<p class="login-prompt">
+    Already have an account? <a href="login.html">Login</a>
+</p>
+
+        </section>
+
+    </main>
+
+
+    <script src="register.js"></script>
+
+</body>
+</html>

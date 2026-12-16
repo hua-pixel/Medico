@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Medico | Your health, Our priority</title>
+
+    <link rel="stylesheet" href="otp.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="otp-screen">
+
+        <section aria-label="OTP">
+
+            <!-- Status Bar -->
+
+            <header class="status-bar" aria-label="Status Bar">
+
+                <time class="status-time" datetime="19:45">19:45</time>
+
+                <div class="status-icons">
+
+                    <img
+                        src="icons/fluent_cellular-4g-24-filled.svg"
+                        alt="4G mobile signal"
+                        class="signal-icon"
+                    >
+
+                    <img
+                        src="icons/wifi.svg"
+                        alt="Wi-Fi signal"
+                        class="wifi-icon"
+                    >
+
+                    <div class="battery">
+                        <div class="battery-inner"></div>
+                        <span>89%</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- Background Overlay -->
+
+            <img
+                src="assets/overlay.svg"
+                alt=""
+                class="otp-overlay"
+            >
+
+
+            <!-- Background Blur -->
+
+            <div class="otp-blur"></div>
+
+
+            <!-- OTP Heading -->
+
+            <h1 class="otp-heading">Register</h1>
+
+            <p class="otp-subheading">
+                Enter the OTP sent to your registered mobile number to verify your account.
+            </p>
+
+
+            <!-- OTP Input -->
+
+            <div class="otp-input-container">
+
+                <input type="text" class="otp-box" maxlength="1" inputmode="numeric">
+                <input type="text" class="otp-box" maxlength="1" inputmode="numeric">
+                <input type="text" class="otp-box" maxlength="1" inputmode="numeric">
+                <input type="text" class="otp-box" maxlength="1" inputmode="numeric">
+                <input type="text" class="otp-box" maxlength="1" inputmode="numeric">
+                <input type="text" class="otp-box" maxlength="1" inputmode="numeric">
+
+            </div>
+
+
+            <!-- Done Button -->
+
+            <button type="button" class="otp-done-button" disabled>
+                Done
+            </button>
+
+            <p class="otp-error" id="otp-error"></p>
+
+
+            <!-- Resend OTP -->
+
+            <p class="otp-resend">
+                Didn't receive the code?
+                <a href="#" class="resend-link">Resend OTP</a>
+            </p>
+
+
+            <!-- Login Prompt -->
+
+            <p class="login-prompt">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+        </section>
+
+
+        <!-- OTP Notification Overlay -->
+
+        <div class="notification-backdrop" id="notification-backdrop">
+
+            <div class="otp-notification" id="otp-notification">
+
+                <div class="notification-content">
+
+                    <h2>Verify Your Phone Number</h2>
+
+                    <p>
+                        Your Medico verification code is
+                        <img
+                            src="assets/copy.svg"
+                            alt="Copy OTP"
+                            class="copy-otp-icon"
+                        >
+
+                        <strong class="notification-otp" id="notification-otp">482916</strong>.<br>
+
+                        Enter this 6-digit OTP to verify your account.
+                        This code will expire in 5 minutes.
+                        <br><br>
+
+                        Please do not share this code with anyone.
+                    </p>
+
+                </div>
+
+                <button type="button" class="mark-read-button" id="mark-as-read">
+                    Mark as read
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="otp.js"></script>
+
+</body>
+</html>

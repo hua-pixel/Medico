@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Medico | Your health, Our priority</title>
+ <link rel="stylesheet" href="doctor1.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="doctor1-screen">
+
+        <section class="doctor1-content" aria-label="Doctor">
+
+            <!-- Status Bar -->
+<header class="status-bar" aria-label="Status Bar">
+
+    <time class="status-time" datetime="19:45">19:45</time>
+
+    <div class="status-icons">
+
+        <img
+            src="icons/fluent_cellular-4g-24-filled.svg"
+            alt="4G mobile signal"
+            class="signal-icon"
+        >
+
+        <img
+            src="icons/wifi.svg"
+            alt="Wi-Fi signal"
+            class="wifi-icon"
+        >
+
+        <div class="battery">
+            <div class="battery-inner"></div>
+            <span>89%</span>
+        </div>
+
+    </div>
+
+</header>
+
+<!-- Scrollable Content -->
+        <div class="scroll-content">
+
+
+<!-- Doctor Header -->
+<div class="doctor1-header">
+
+    <button type="button" class="back-btn" aria-label="Go back">
+        <img src="assets/back.svg" alt="" class="back-icon">
+    </button>
+
+    <h1>Find a Doctor</h1>
+
+</div>
+
+<!-- Doctor Search Section -->
+<section class="doctor-search-section" aria-label="Search doctors">
+
+    <div class="doctor-search-bar">
+
+        <img
+            src="icons/search.svg"
+            alt=""
+            class="doctor-search-icon"
+        >
+
+        <input
+            type="search"
+            class="doctor-search-input"
+            placeholder="Search by name, speciality or clinic..."
+            aria-label="Search by name, speciality or clinic"
+        >
+
+    </div>
+
+    <button
+        type="button"
+        class="doctor-filter-btn"
+        aria-label="Filter doctors"
+    >
+        <img src="assets/filter1.svg" alt="">
+    </button>
+
+</section>
+
+<!-- Upcoming Appointments -->
+
+<section class="upcoming-section" aria-labelledby="upcoming-title">
+
+    <h2 id="upcoming-title">Upcoming appointments</h2>
+
+    <!-- Empty State -->
+
+    <div class="empty-appointment-card" id="emptyAppointmentState">
+
+        <img
+            src="assets/appointment.svg"
+            alt=""
+            class="appointment-icon"
+        >
+
+        <div class="appointment-text">
+
+            <h3>No upcoming appointments.</h3>
+
+            <p>You haven't booked any appointments yet.</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Upcoming Appointment Card -->
+
+    <div class="upcoming-appointment-card" id="upcomingAppointmentCard" hidden>
+
+        <!-- Booking details will be added dynamically using JavaScript -->
+
+    </div>
+
+</section>
+
+<!-- Health Checkup Card -->
+
+<section class="health-checkup-section">
+
+    <div class="health-checkup-card">
+
+        <img
+            src="assets/checkup.jpg"
+            alt=""
+            class="checkup-bg-img"
+        >
+
+        <div class="checkup-content">
+
+            <h3>Time for a Health Checkup</h3>
+
+            <p>
+                Stay on top of your health with regular checkups.
+                Schedule your visit with a trusted hospital today.
+            </p>
+
+        </div>
+
+    </div>
+
+    <button type="button" class="checkup-book-btn">
+        Book
+    </button>
+
+</section>
+
+<!-- Doctor Speciality -->
+<section class="speciality-section" aria-labelledby="speciality-title">
+
+    <h2 id="speciality-title">Doctor speciality</h2>
+
+    <div class="speciality-scroll">
+
+        <!-- Ophthalmologist -->
+        <button type="button" class="speciality-card ophthalmologist">
+            <img src="assets/ophthalmology.svg" alt="">
+            <span>Ophthalmologist</span>
+        </button>
+
+        <!-- Cardiologist -->
+        <button type="button" class="speciality-card cardiologist">
+            <img src="assets/cardio.svg" alt="">
+            <span>Cardiologist</span>
+        </button>
+
+        <!-- Orthopedist -->
+        <button type="button" class="speciality-card orthopedist">
+            <img src="assets/ortho.svg" alt="">
+            <span>Orthopedist</span>
+        </button>
+
+        <!-- Neurologist -->
+        <button type="button" class="speciality-card neurologist">
+            <img src="assets/neuro.svg" alt="">
+            <span>Neurologist</span>
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Top Doctors -->
+<section class="top-doctors-section">
+
+    <div class="top-doctors-header">
+        <h2>Top Doctors</h2>
+        <button type="button" class="see-all-btn">See all</button>
+    </div>
+
+    <div class="doctors-grid">
+
+        <!-- Doctor 1 -->
+        <article class="doctor-card">
+
+            <img src="assets/D1.jpg"
+                 alt="Dr. Aisha Hamid"
+                 class="doctor-image">
+
+            <div class="doctor-info">
+
+                <h3>Dr. Aisha Hamid</h3>
+
+                <div class="doctor-rating">
+                    <span class="doctor-speciality">Dermatologists</span>
+                    <span class="rating-divider"></span>
+                    <span class="stars">★</span>
+                    <span class="rating-value">4/5</span>
+                </div>
+
+                <button class="doctor-arrow" type="button"
+                        aria-label="View Dr. Aisha Hamid">
+                    <img src="assets/back-white.svg" alt="">
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <!-- Doctor 2 -->
+        <article class="doctor-card">
+
+            <img src="assets/D2.jpg"
+                 alt="Dr. Ronisha Fernando"
+                 class="doctor-image">
+
+            <div class="doctor-info">
+
+                <h3>Dr. Ronisha Fernando</h3>
+
+                <div class="doctor-rating">
+                    <span class="doctor-speciality">Gynecologist</span>
+                    <span class="rating-divider"></span>
+                    <span class="stars">★</span>
+                    <span class="rating-value">4.5/5</span>
+                </div>
+
+                <button class="doctor-arrow" type="button"
+                        aria-label="View Dr. Ronisha Fernando">
+                    <img src="assets/back-white.svg" alt="">
+                </button>
+
+            </div>
+
+        </article>
+
+        <!-- Doctor 3 -->
+<article class="doctor-card">
+    <img src="assets/D3.jpg" alt="Dr. Hussain Ahmed" class="doctor-image">
+
+    <div class="doctor-info">
+        <h3>Dr. Hussain Ahmed</h3>
+
+        <div class="doctor-rating">
+            <span class="doctor-speciality">Orthopedist</span>
+            <span class="rating-divider"></span>
+            <span class="stars">★</span>
+            <span class="rating-value">4/5</span>
+        </div>
+
+        <button class="doctor-arrow" type="button" aria-label="View Dr. Hussain Ahmed">
+            <img src="assets/back-white.svg" alt="">
+        </button>
+    </div>
+</article>
+
+<!-- Doctor 4 -->
+<article class="doctor-card">
+    <img src="assets/D4.jpg" alt="Dr. Stella Rosie" class="doctor-image">
+
+    <div class="doctor-info">
+        <h3>Dr. Stella Rosie</h3>
+
+        <div class="doctor-rating">
+            <span class="doctor-speciality">Dentist</span>
+            <span class="rating-divider"></span>
+            <span class="stars">★</span>
+            <span class="rating-value">4/5</span>
+        </div>
+
+        <button class="doctor-arrow" type="button" aria-label="View Dr. Stella Rosie">
+            <img src="assets/back-white.svg" alt="">
+        </button>
+    </div>
+</article>
+
+<!-- Doctor 5 -->
+<article class="doctor-card">
+    <img src="assets/D5.jpg" alt="Dr. Ananya Krishnan" class="doctor-image">
+
+    <div class="doctor-info">
+        <h3>Dr. Ananya Krishnan</h3>
+
+        <div class="doctor-rating">
+            <span class="doctor-speciality">Dentist</span>
+            <span class="rating-divider"></span>
+            <span class="stars">★</span>
+            <span class="rating-value">4.5/5</span>
+        </div>
+
+        <button class="doctor-arrow" type="button" aria-label="View Dr. Ananya Krishnan">
+            <img src="assets/back-white.svg" alt="">
+        </button>
+    </div>
+</article>
+
+<!-- Doctor 6 -->
+<article class="doctor-card">
+    <img src="assets/D6.jpg" alt="Dr. Dilina Gamage" class="doctor-image">
+
+    <div class="doctor-info">
+        <h3>Dr. Dilina Gamage</h3>
+
+        <div class="doctor-rating">
+            <span class="doctor-speciality">Orthopedist</span>
+            <span class="rating-divider"></span>
+            <span class="stars">★</span>
+            <span class="rating-value">4/5</span>
+        </div>
+
+        <button class="doctor-arrow" type="button" aria-label="View Dr. Dilina Gamage">
+            <img src="assets/back-white.svg" alt="">
+        </button>
+    </div>
+</article>
+
+    </div>
+
+</section>
+</div>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav" aria-label="Main Navigation">
+
+                <button class="nav-btn nav-active" aria-label="Home">
+                    <img src="icons/home.svg" alt="">
+                </button>
+
+                <button class="nav-btn" aria-label="Activity">
+                    <img src="icons/chart-box.svg" alt="">
+                </button>
+
+                <button class="nav-btn" aria-label="Cart">
+                    <img src="icons/shopping-cart.svg" alt="">
+                </button>
+
+                <button class="nav-btn" aria-label="Profile">
+                    <img src="icons/profile.svg" alt="">
+                </button>
+
+            </nav>
+            </section>
+        </main>
+        <script src="doctor1.js"></script>
+        </body>
+        </html>
