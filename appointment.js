@@ -291,6 +291,58 @@ confirmBookingBtn.addEventListener("click", function () {
         JSON.stringify(bookingData)
     );
 
+    // =========================
+// SAVE APPOINTMENT NOTIFICATION
+// =========================
+
+const notificationKey =
+    "medicoNotifications_" +
+    encodeURIComponent(currentUser.email.toLowerCase());
+
+
+// Get existing notifications
+
+let notifications = JSON.parse(
+    localStorage.getItem(notificationKey)
+) || [];
+
+
+// Create new notification
+
+const newNotification = {
+
+    id: Date.now(),
+
+    type: "appointment",
+
+    title: "Appointment Confirmed!",
+
+    message: `Your appointment with ${bookingData.doctorName} has been confirmed.`,
+
+    details: `${bookingData.date} | ${bookingData.time} | ${bookingData.session}`,
+
+    date: new Date().toISOString(),
+
+    read: false
+
+};
+
+
+// Add newest notification first
+
+notifications.unshift(newNotification);
+
+
+// Save notifications
+
+localStorage.setItem(
+    notificationKey,
+    JSON.stringify(notifications)
+);
+
+console.log("NOTIFICATION SAVED:", newNotification);
+console.log("NOTIFICATION KEY:", notificationKey);
+console.log("ALL SAVED NOTIFICATIONS:", localStorage.getItem(notificationKey));
     console.log("BOOKING USER:", currentUser);
 console.log("SAVED KEY:", appointmentKey);
 console.log("SAVED DATA:", localStorage.getItem(appointmentKey));
@@ -310,6 +362,7 @@ console.log("SAVED DATA:", localStorage.getItem(appointmentKey));
     }, 2500);
 
 });
+
 
 // ======================================
     // DYNAMIC TIME UPDATE (OPTIONAL)

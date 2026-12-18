@@ -272,7 +272,7 @@ box-shadow:
     position: relative;
     width: calc(100% - 2rem);
 
-    margin: 1.5rem auto 0;
+    margin: 3.8125rem auto 0;
 
     min-height: 1.5rem;
 
@@ -280,6 +280,7 @@ box-shadow:
     align-items: center;
     gap: 0.5rem;
 }
+
 /* Back Button */
 
 .back-btn {

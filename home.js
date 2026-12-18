@@ -693,3 +693,155 @@ document.querySelectorAll(".bottom-nav .nav-btn").forEach(button => {
     });
 
 });
+
+// =========================
+// NOTIFICATION POPUP
+// =========================
+
+const notificationBtn = document.getElementById("notification-btn");
+const notificationPopup = document.getElementById("notification-popup");
+const closeNotification = document.getElementById("close-notification");
+
+if (notificationBtn && notificationPopup && closeNotification) {
+
+    // OPEN / CLOSE ON BELL CLICK
+    notificationBtn.addEventListener("click", (event) => {
+
+        event.stopPropagation();
+
+        const isOpen = notificationPopup.classList.toggle("active");
+
+        notificationBtn.setAttribute("aria-expanded", isOpen);
+
+    });
+
+
+    // CLOSE BUTTON
+    closeNotification.addEventListener("click", () => {
+
+        notificationPopup.classList.remove("active");
+
+        notificationBtn.setAttribute("aria-expanded", "false");
+
+    });
+
+
+    // CLOSE WHEN CLICKING OUTSIDE
+    document.addEventListener("click", (event) => {
+
+        if (
+            !notificationPopup.contains(event.target) &&
+            !notificationBtn.contains(event.target)
+        ) {
+
+            notificationPopup.classList.remove("active");
+
+            notificationBtn.setAttribute("aria-expanded", "false");
+
+        }
+
+    });
+
+
+    // CLOSE WITH ESCAPE KEY
+    document.addEventListener("keydown", (event) => {
+
+        if (event.key === "Escape") {
+
+            notificationPopup.classList.remove("active");
+
+            notificationBtn.setAttribute("aria-expanded", "false");
+
+        }
+
+    });
+
+}
+
+// =========================
+// DYNAMIC NOTIFICATION DISPLAY
+// =========================
+
+function loadNotifications() {
+
+    const notificationList = document.getElementById(
+        "notification-list"
+    );
+
+    if (!notificationList) return;
+
+
+    // Get current logged-in user
+
+    const currentUser = JSON.parse(
+        localStorage.getItem("medicoCurrentUser")
+    );
+
+    if (!currentUser || !currentUser.email) return;
+
+
+    // User-specific notification key
+
+    const notificationKey =
+        "medicoNotifications_" +
+        encodeURIComponent(currentUser.email.toLowerCase());
+
+
+    // Retrieve notifications
+
+    const notifications = JSON.parse(
+        localStorage.getItem(notificationKey)
+    ) || [];
+
+    console.log("HOME USER:", currentUser);
+    console.log("HOME NOTIFICATION KEY:", notificationKey);
+    console.log("HOME NOTIFICATIONS:", notifications);
+
+    // Empty state
+
+    if (notifications.length === 0) {
+
+        notificationList.innerHTML = `
+            <p class="empty-notification">
+                No notifications yet.
+            </p>
+        `;
+
+        return;
+    }
+
+
+// Display notifications
+notificationList.innerHTML = notifications.map(notification => `
+
+    <a href="${notification.type === "appointment" ? "summary.html" : "#"}"
+       class="notification-item">
+
+        <div class="notification-icon">
+            ✓
+        </div>
+
+        <div class="notification-content">
+
+            <h4>${notification.title}</h4>
+
+            <p>${notification.type === "appointment"
+                ? notification.message
+                    .replace("Your appointment with ", "")
+                    .replace(" has been confirmed.", "")
+                : notification.message}</p>
+
+            <small>${notification.details || ""}</small>
+
+        </div>
+
+    </a>
+
+`).join("");
+
+}
+
+
+// Load notifications when page opens
+
+loadNotifications();

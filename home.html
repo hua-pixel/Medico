@@ -90,14 +90,56 @@
 
                 <!-- Language & Notification -->
                 <div class="header-actions">
-                    <button class="notification-btn" aria-label="Notifications">
-                        <img src="icons/notification.svg" alt="">
-                    </button>
+                    <button
+    class="notification-btn"
+    id="notification-btn"
+    aria-label="Notifications"
+    aria-expanded="false"
+    aria-controls="notification-popup"
+>
+    <img src="icons/notification.svg" alt="">
+</button>
+
+
                     <button class="language-btn" id="language-toggle" aria-label="Change Language">
     <img src="icons/translator.svg" alt="">
     <span id="language-label">E</span>
 </button>
                 </div>
+
+                <!-- Notification Popup -->
+
+<div class="notification-popup" id="notification-popup">
+
+    <div class="notification-popup-header">
+
+        <div>
+            <h3>Notifications</h3>
+            <p>Your latest updates</p>
+        </div>
+
+        <button
+            type="button"
+            class="close-notification"
+            id="close-notification"
+            aria-label="Close notifications"
+        >
+            &times;
+        </button>
+
+    </div>
+
+    <div class="notification-list" id="notification-list">
+
+        <div class="empty-notification">
+            <img src="icons/notification.svg" alt="">
+            <p>No notifications yet</p>
+            <span>Your appointments, orders and reminders will appear here.</span>
+        </div>
+
+    </div>
+
+</div>
 
             </div>
 

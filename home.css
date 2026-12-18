@@ -316,6 +316,194 @@ body {
     right: 2.5cqw;
 }
 
+/* =========================
+   NOTIFICATION POPUP
+========================= */
+
+.notification-popup {
+     position: absolute;
+    top: calc(100% + 0.75rem);
+    left: auto;
+    transform: none;
+    top: calc(100% + 1rem);
+    right: 4cqw;
+
+    width: calc(100% - 8cqw);
+    max-height: 20rem;
+
+    padding: 1rem;
+
+    background: rgba(255, 255, 255, 0.78);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 30px rgba(0, 165, 207, 0.12),
+        0 3px 10px rgba(0, 0, 0, 0.06);
+
+    z-index: 30;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(-15px) scale(0.97);
+
+    transition:
+        opacity 250ms ease,
+        transform 250ms ease,
+        visibility 250ms ease;
+
+    overflow-y: auto;
+}
+
+.notification-popup.active {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0) scale(1);
+}
+
+
+/* HEADER */
+
+.notification-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 1rem;
+}
+
+.notification-popup-header h3 {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #04003B;
+}
+
+.notification-popup-header p {
+    margin-top: 0.1875rem;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.875rem;
+    color: #777;
+}
+
+.close-notification {
+    width: 30px;
+    height: 30px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(0, 165, 207, 0.1);
+
+    color: #04003B;
+    font-size: 22px;
+
+    cursor: pointer;
+}
+
+
+/* EMPTY STATE */
+
+.empty-notification {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 1.25rem 0.3125rem;
+    text-align: center;
+}
+
+.empty-notification img {
+    width: 42px;
+    height: 42px;
+    opacity: 0.6;
+}
+
+.empty-notification p {
+    margin-top: 0.625rem;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #04003B;
+}
+
+.empty-notification span {
+    margin-top: 0.3125rem;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.875rem;
+    color: #777;
+}
+
+/* =========================
+   NOTIFICATION CARD
+========================= */
+
+.notification-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    width: 100%;
+    padding: 0.75rem;
+
+    background: #F0FAF7;
+    border: 1px solid #C8E9DC;
+    border-radius: 0.75rem;
+
+    margin-bottom: 0.625rem;
+    text-decoration: none;
+color: inherit;
+cursor: pointer;
+}
+
+.notification-icon {
+    width: 2rem;
+    height: 2rem;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #D9F5E8;
+    color: #2BB673;
+
+    border-radius: 50%;
+
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.notification-content h4 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #004E64;
+}
+
+.notification-content p {
+    font-size: 0.875rem;
+    margin-top: 0.2rem;
+    font-weight: 600;
+    color: #373636;
+}
+
+.notification-content small {
+    display: block;
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+    color: #474747;
+}
+
 
 /* =========================
    GREETING SECTION
@@ -782,7 +970,7 @@ html[lang="ta"] .card-description {
 }
 
 .safety-text {
-    font-size: 0.625rem;
+    font-size: 0.875rem;
     font-weight: 600;
     color: var(--black);
     line-height: 1.4;
@@ -1371,6 +1559,55 @@ box-shadow:
     width: 24px;
     height: 24px;
 }
+
+.notification-popup {
+        width: min(688px, calc(100% - 2rem));
+        max-width: 688px;
+        left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    
+    }
+
+    .notification-popup-header h3 {
+        font-size: 1.25rem;
+    }
+
+    .notification-popup-header p {
+        font-size: 1rem;
+    }
+
+    .close-notification {
+        font-size: 1.75rem;
+    }
+
+    .notification-item {
+        gap: 1rem;
+        padding: 1rem;
+        border-radius: 0.875rem;
+    }
+
+    .notification-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+        font-size: 1.125rem;
+    }
+
+    .notification-content h4 {
+        font-size: 1.25rem;
+    }
+
+    .notification-content p {
+        font-size: 1rem;
+    }
+
+    .notification-content small {
+        font-size: 0.875rem;
+    }
+
+    .empty-notification {
+        font-size: 0.875rem;
+    }
 
     /* Tablet Greeting */
 
