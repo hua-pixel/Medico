@@ -1,308 +1,465 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <title>Medico | Your health, Our priority</title>
- <link rel="stylesheet" href="cart.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;800;900&display=swap" rel="stylesheet">
+<title>Medico | Your health, Our priority</title>
+
+<link rel="stylesheet" href="cart.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;800;900&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
 
 <main class="cart-screen">
 
-    <!-- Fixed Status Bar -->
-    <header class="status-bar" aria-label="Status Bar">
+<!-- FIXED STATUS BAR -->
 
-        <time class="status-time" datetime="19:45">19:45</time>
+<header class="status-bar" aria-label="Status Bar">
 
-        <div class="status-icons">
+    <time class="status-time" datetime="19:45">19:45</time>
 
-            <img src="icons/fluent_cellular-4g-24-filled.svg"
-                 alt="" class="signal-icon">
+    <div class="status-icons">
 
-            <img src="icons/wifi.svg"
-                 alt="" class="wifi-icon">
+        <img src="icons/fluent_cellular-4g-24-filled.svg"
+             alt=""
+             class="signal-icon">
 
-            <div class="battery">
-                <div class="battery-inner"></div>
-                <span>89%</span>
+        <img src="icons/wifi.svg"
+             alt=""
+             class="wifi-icon">
+
+        <div class="battery">
+            <div class="battery-inner"></div>
+            <span>89%</span>
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- CART CONTENT -->
+
+<section class="cart-content">
+
+    <!-- FIXED CART INFORMATION -->
+
+    <section class="cart-info" aria-label="User cart information">
+
+
+        <!-- CART HEADER -->
+
+        <div class="cart-header">
+
+            <button class="back-btn" type="button" aria-label="Go back">
+
+                <img src="assets/back.svg" alt="">
+
+            </button>
+
+            <h1>Cart</h1>
+
+            <button type="button"
+                    class="cart-filter-btn"
+                    aria-label="Cart settings">
+
+                <img src="assets/filter1.svg" alt="">
+
+            </button>
+
+        </div>
+
+
+        <!-- PHARMACY NAME -->
+
+        <div class="cart-title">
+
+            <p>Lanka Pharmacy</p>
+
+        </div>
+
+
+
+        <!-- SCROLLABLE MEDICINE CONTENT -->
+
+        <div class="medicine-scroll">
+
+            <div class="medicine-wrapper">
+
+                <div class="medicine-list" id="medicine-list">
+
+
+                    <!-- MEDICINE 1 -->
+
+                    <div class="medicine-card medicine-one">
+
+                        <div class="medicine-info">
+
+                            <h3>Paracetamol 500mg - Tablet</h3>
+
+                            <p>8 In-stock</p>
+
+                            <span class="medicine-price">Rs.285</span>
+
+                        </div>
+
+
+                        <label class="medicine-checkbox">
+
+                            <input type="checkbox" class="medicine-select">
+
+                            <span class="checkmark"></span>
+
+                        </label>
+
+
+                        <div class="medicine-actions">
+
+                            <img src="assets/available.svg"
+                                 alt="Available"
+                                 class="available-icon">
+
+                            <button type="button"
+                                    class="delete-medicine"
+                                    aria-label="Delete medicine">
+
+                                <img src="assets/delete.svg" alt="">
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="quantity-control">
+
+                            <button type="button"
+                                    class="quantity-minus"
+                                    aria-label="Decrease quantity">
+
+                                <img src="assets/minus.svg" alt="">
+
+                            </button>
+
+                            <span class="quantity">1</span>
+
+                            <button type="button"
+                                    class="quantity-plus"
+                                    aria-label="Increase quantity">
+
+                                <img src="assets/plus.svg" alt="">
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- MEDICINE 2 -->
+
+                    <div class="medicine-card medicine-two">
+
+                        <div class="medicine-info">
+
+                            <h3>Ibuprofen 200mg – Tablet</h3>
+
+                            <p>18 In-stock</p>
+
+                            <span class="medicine-price">Rs.630</span>
+
+                        </div>
+
+
+                        <label class="medicine-checkbox">
+
+                            <input type="checkbox" class="medicine-select">
+
+                            <span class="checkmark"></span>
+
+                        </label>
+
+
+                        <div class="medicine-actions">
+
+                            <img src="assets/available.svg"
+                                 alt="Available"
+                                 class="available-icon">
+
+                            <button type="button"
+                                    class="delete-medicine"
+                                    aria-label="Delete medicine">
+
+                                <img src="assets/delete.svg" alt="">
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="quantity-control">
+
+                            <button type="button"
+                                    class="quantity-minus"
+                                    aria-label="Decrease quantity">
+
+                                <img src="assets/minus.svg" alt="">
+
+                            </button>
+
+                            <span class="quantity">1</span>
+
+                            <button type="button"
+                                    class="quantity-plus"
+                                    aria-label="Increase quantity">
+
+                                <img src="assets/plus.svg" alt="">
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- MEDICINE 3 -->
+
+                    <div class="medicine-card medicine-three">
+
+                        <div class="medicine-info">
+
+                            <h3>Paracetamol 120mg/5ml – Oral
+                                suspension (syrup)</h3>
+
+                            <p>6 In-stock</p>
+
+                            <span class="medicine-price">Rs.1400</span>
+
+                        </div>
+
+
+                        <label class="medicine-checkbox">
+
+                            <input type="checkbox" class="medicine-select">
+
+                            <span class="checkmark"></span>
+
+                        </label>
+
+
+                        <div class="medicine-actions">
+
+                            <img src="assets/available.svg"
+                                 alt="Available"
+                                 class="available-icon">
+
+                            <button type="button"
+                                    class="delete-medicine"
+                                    aria-label="Delete medicine">
+
+                                <img src="assets/delete.svg" alt="">
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="quantity-control">
+
+                            <button type="button"
+                                    class="quantity-minus"
+                                    aria-label="Decrease quantity">
+
+                                <img src="assets/minus.svg" alt="">
+
+                            </button>
+
+                            <span class="quantity">1</span>
+
+                            <button type="button"
+                                    class="quantity-plus"
+                                    aria-label="Increase quantity">
+
+                                <img src="assets/plus.svg" alt="">
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- EMPTY CART -->
+
+            <div class="empty-cart" id="empty-cart">
+
+                <img src="assets/empty.svg" alt="Empty cart">
+
+                <h3>Your Cart is Empty</h3>
+
+                <p>You haven't added any medicines yet.</p>
+
+            </div>
+
+
+            <!-- QUANTITY WARNING -->
+
+            <p class="quantity-warning"
+               id="quantity-warning"
+               role="alert">
+
+                Maximum 4 units allowed per medicine.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- FIXED SUBTOTAL -->
+
+        <div class="subtotal-card">
+
+            <span class="subtotal-label">Subtotal :</span>
+
+            <span class="subtotal-amount">Rs. 2315</span>
+
+        </div>
+
+
+
+        <!-- FIXED CHECKOUT BUTTON -->
+
+        <div class="prescription-actions">
+
+            <button type="button" class="checkout-btn">
+
+                Go to checkout
+
+            </button>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- DELETE CONFIRMATION POPUP -->
+
+    <div class="delete-overlay" id="delete-overlay">
+
+        <div class="delete-popup">
+
+            <div class="delete-icon">
+
+                <img src="assets/delete.svg" alt="">
+
+            </div>
+
+
+            <h2>Delete Item?</h2>
+
+            <p>Are you sure you want to delete this item?</p>
+
+            <span class="delete-description">
+
+                Deleted items cannot be restored.
+
+            </span>
+
+
+            <div class="delete-popup-actions">
+
+                <button type="button" class="cancel-delete">
+
+                    Cancel
+
+                </button>
+
+                <button type="button" class="confirm-delete">
+
+                    Yes, Delete
+
+                </button>
+
             </div>
 
         </div>
 
-    </header>
-
-    <!-- cart Content Wrapper -->
-<section class="cart-content">
-
-    <!-- Scrollable Content -->
-    <div class="cart-scroll">
-
-        <div class="cart-scroll-inner">
-
-        <!-- cart Information -->
-<section class="cart-info" aria-label="User cart information">
-
-        <!-- cart Header -->
-        <div class="cart-header">
-
-           <button class="back-btn" type="button">
-    <img src="assets/back.svg" alt="Back">
-</button>
-
-            <h1>Cart</h1>
-
-            <button type="button" class="cart-filter-btn"
-        aria-label="cart settings">
-        <img src="assets/filter1.svg" alt="">
-    </button>
-
-</div>
-
-<div class="cart-title">
-    <p>Lanka Pharmacy</p>
     </div>
 
-
-    <div class="medicine-wrapper">
-
-<div class="medicine-list" id="medicine-list">
-
-<!-- Medicine List -->
-
-<div class="medicine-list" id="medicine-list">
-
-<!-- Medicine 1 -->
-<div class="medicine-card medicine-one">
-
-    <div class="medicine-info">
-        <h3>Paracetamol 500mg - Tablet</h3>
-        <p>8 In-stock</p>
-        <span class="medicine-price">Rs.285</span>
-    </div>
-
-    <label class="medicine-checkbox">
-    <input type="checkbox" class="medicine-select">
-    <span class="checkmark"></span>
-</label>
-
-    <div class="medicine-actions">
-
-    <img src="assets/available.svg" alt="Available" class="available-icon">
-
-    <button class="delete-medicine" aria-label="Delete medicine">
-        <img src="assets/delete.svg" alt="">
-    </button>
-
-    
-
-</div>
-
-    <div class="quantity-control">
-        <button class="quantity-minus" aria-label="Decrease quantity">
-            <img src="assets/minus.svg" alt="">
-        </button>
-
-        <span class="quantity">1</span>
-
-        <button class="quantity-plus" aria-label="Increase quantity">
-            <img src="assets/plus.svg" alt="">
-        </button>
-    </div>
-
-</div>
-
-
-<!-- Medicine 2 -->
-<div class="medicine-card medicine-two">
-
-    <div class="medicine-info">
-        <h3>Ibuprofen 200mg – Tablet</h3>
-        <p>18 In-stock</p>
-        <span class="medicine-price">Rs.630</span>
-    </div>
-
-    <label class="medicine-checkbox">
-    <input type="checkbox" class="medicine-select">
-    <span class="checkmark"></span>
-</label>
-
-    <div class="medicine-actions">
-
-    <img src="assets/available.svg" alt="Available" class="available-icon">
-
-    <button class="delete-medicine" aria-label="Delete medicine">
-        <img src="assets/delete.svg" alt="">
-    </button>
-
-</div>
-
-    <div class="quantity-control">
-        <button class="quantity-minus" aria-label="Decrease quantity">
-            <img src="assets/minus.svg" alt="">
-        </button>
-
-        <span class="quantity">1</span>
-
-        <button class="quantity-plus" aria-label="Increase quantity">
-            <img src="assets/plus.svg" alt="">
-        </button>
-    </div>
-
-</div>
-
-
-<!-- Medicine 3 -->
-<div class="medicine-card medicine-three">
-
-    <div class="medicine-info">
-        <h3>Paracetamol 120mg/5ml – Oral 
-            suspension (syrup)</h3>
-        <p>6 In-stock</p>
-        <span class="medicine-price">Rs.1400</span>
-    </div>
-
-    <label class="medicine-checkbox">
-    <input type="checkbox" class="medicine-select">
-    <span class="checkmark"></span>
-</label>
-
-    <div class="medicine-actions">
-
-    <img src="assets/available.svg" alt="Available" class="available-icon">
-
-    <button class="delete-medicine" aria-label="Delete medicine">
-        <img src="assets/delete.svg" alt="">
-    </button>
-
-</div>
-
-    <div class="quantity-control">
-        <button class="quantity-minus" aria-label="Decrease quantity">
-            <img src="assets/minus.svg" alt="">
-        </button>
-
-        <span class="quantity">1</span>
-
-        <button class="quantity-plus" aria-label="Increase quantity">
-            <img src="assets/plus.svg" alt="">
-        </button>
-    </div>
-
-</div>
-</div>
-</div>
-</div>
-
-<div class="empty-cart" id="empty-cart">
-    <img src="assets/empty.svg" alt="Empty cart">
-
-    <h3>Your Cart is Empty</h3>
-    <p>You haven't added any medicines yet.</p>
-</div>
-
-<p class="quantity-warning" id="quantity-warning" role="alert">
-    Maximum 4 units allowed per medicine.
-</p>
-
-<!-- Subtotal -->
-
-<div class="subtotal-card">
-
-    <span class="subtotal-label">Subtotal :</span>
-
-    <span class="subtotal-amount">Rs. 2315</span>
-
-</div>
-<!-- Prescription Actions -->
-
-<div class="prescription-actions">
-
-    <button class="checkout-btn">
-        Go to checkout
-    </button>
-
-</div>
 
 </section>
 
-<!-- DELETE CONFIRMATION POPUP -->
-
-<div class="delete-overlay" id="delete-overlay">
-
-    <div class="delete-popup">
-
-        <div class="delete-icon">
-            <img src="assets/delete.svg" alt="">
-        </div>
-
-        <h2>Delete Item?</h2>
-
-        <p>Are you sure you want to delete this item?</p>
-
-        <span class="delete-description">
-            Deleted items cannot be restored.
-        </span>
-
-        <div class="delete-popup-actions">
-
-            <button type="button" class="cancel-delete">
-                Cancel
-            </button>
-
-            <button type="button" class="confirm-delete">
-                Yes, Delete
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-</div>
 
 
-
-        <!-- Bottom Navigation -->
+<!-- FIXED BOTTOM NAVIGATION -->
 
 <nav class="bottom-nav" aria-label="Main Navigation">
 
     <span class="nav-indicator" aria-hidden="true"></span>
 
+
     <button class="nav-btn"
+            type="button"
             aria-label="Home"
             data-page="home.html">
+
         <img src="icons/home.svg" alt="">
+
     </button>
 
+
     <button class="nav-btn"
+            type="button"
             aria-label="Activity"
             data-page="activity.html">
+
         <img src="icons/chart-box.svg" alt="">
+
     </button>
+
 
     <button class="nav-btn nav-active"
+            type="button"
             aria-label="Cart"
             data-page="cart.html">
+
         <img src="icons/shopping-cart.svg" alt="">
+
     </button>
 
+
     <button class="nav-btn"
+            type="button"
             aria-label="Profile"
             data-page="profile.html">
+
         <img src="icons/profile.svg" alt="">
+
     </button>
 
 </nav>
-            </section>
-            </main>
-            <script src="cart.js"></script>
 
-            </body>
-            </html>
+</main>
+
+<script src="cart.js"></script>
+
+</body>
+</html>

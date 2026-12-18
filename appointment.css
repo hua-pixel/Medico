@@ -51,31 +51,27 @@ body {
 ========================= */
 
 .appointment-screen {
-   width: 100%;
+    width: 100%;
     height: min(874px, calc(100svh - 32px));
-
     aspect-ratio: 402 / 874;
-
     container-type: inline-size;
-
     position: relative;
-
     display: flex;
     flex-direction: column;
-
     background: var(--white);
     border-radius: 28px;
-
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-
     overflow: hidden;
 }
 
 .appointment-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
     position: relative;
-    height: 100%;
+    /* Clears the 4rem bottom-nav + 0.75rem offset + breathing space */
+    padding-bottom: 6.5rem;
 }
-
 
 /* =========================
    STATUS BAR
@@ -262,13 +258,25 @@ box-shadow:
     top: 0;
     left: 0;
     right: 0;
-    bottom: 17.4cqw;
+    bottom: 0;
+    padding-bottom: 6.5rem;
+    box-sizing: border-box;
 
     overflow-y: auto;
     overflow-x: hidden;
 
     scrollbar-width: none;
     -ms-overflow-style: none;
+}
+
+.scroll-content::after {
+    content: "";
+    position: absolute;
+    top: 1280px; /* below .appointment-actions (1217px + 45px height + gap) */
+    left: 0;
+    width: 100%;
+    height: 110px; /* clears the 4rem bottom-nav + breathing room */
+    pointer-events: none;
 }
 
 .scroll-content::-webkit-scrollbar {
@@ -1307,7 +1315,7 @@ box-shadow:
     min-width: 0;
     height: 45px;
 
-    border: 1px solid #00A5CF;
+    border: 1px solid #004E64;
     border-radius: 10px;
 
     background: #FFFFFF;
@@ -1321,7 +1329,7 @@ box-shadow:
     line-height: 1.1875rem;
     font-weight: 600;
 
-    color: #00A5CF;
+    color: #004E64;
 
     cursor: pointer;
 }
@@ -1337,7 +1345,7 @@ box-shadow:
     border: none;
     border-radius: 10px;
 
-    background: #00A5CF;
+    background: #004E64;
 
     box-shadow:
         inset 4px 4px 10px rgba(0, 0, 0, 0.25),
@@ -1353,12 +1361,17 @@ box-shadow:
     cursor: pointer;
 }
 
+.cancel-booking-btn:active,
+.confirm-booking-btn:active {
+    background: #00A5CF;
+    transform: scale(0.98);
+}
 
 /* Keyboard Focus */
 
 .cancel-booking-btn:focus-visible,
 .confirm-booking-btn:focus-visible {
-    outline: 2px solid #004E64;
+    outline: 2px solid #00A5CF;
     outline-offset: 3px;
 }
 
@@ -1411,7 +1424,7 @@ box-shadow:
 }
 
 .appointment-popup-overlay .cancel-popup-actions button:focus-visible {
-    outline: 2px solid #004E64;
+    outline: 2px solid #00A5CF;
     outline-offset: 3px;
 }
 
@@ -2268,3 +2281,126 @@ box-shadow:
 
     transform: translateX(-50%) translateY(0);
 }
+
+    /* =========================
+   SMALL SCREEN RESPONSIVE
+========================= */
+
+@media (max-width: 360px) {
+
+    .doctor-details {
+        gap: 0.5rem;
+    }
+
+    .doctor-detail-card {
+        min-width: 0;
+        height: 80px;
+    }
+
+    /* Detail Titles */
+
+    .doctor-detail-card h3 {
+        font-size: 0.75rem;
+        line-height: 0.875rem;
+
+        white-space: normal;
+        overflow-wrap: break-word;
+
+        padding: 0 2px;
+    }
+
+    /* Detail Description */
+
+    .doctor-detail-card p {
+    top: 54px;
+
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+
+    white-space: normal;
+    overflow-wrap: break-word;
+
+    padding: 0 2px;
+}
+
+ .consultation-warning {
+        left: 16px;
+        width: calc(100% - 32px);
+        height: auto;
+        min-height: 81px;
+        padding: 0.75rem 0.5rem;
+    }
+
+    .warning-icon {
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+
+        width: 30px;
+        height: 28px;
+    }
+
+    .consultation-warning p {
+        left: 52px;
+        top: 50%;
+        transform: translateY(-50%);
+
+        width: calc(100% - 62px);
+
+        font-size: 0.75rem;
+        line-height: 1rem;
+    }
+
+    .reminder-text {
+        left: 48px;
+
+        font-size: 0.75rem;
+        line-height: 0.875rem;
+
+        width: calc(100% - 58px);
+
+        overflow-wrap: break-word;
+    }
+
+    .booking-success-content {
+    position: absolute;
+
+    left: 19.78cqw;
+    top: 12px;
+    right: 8px;
+
+    min-width: 0;
+}
+
+.booking-success-title {
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.1875rem;
+    color: #000;
+
+    overflow-wrap: break-word;
+}
+
+.booking-success-subtitle {
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 400;
+    line-height: 1rem;
+    color: #000;
+
+    overflow-wrap: break-word;
+}
+
+.booking-success-icon {
+    position: absolute;
+
+    width: 13.55cqw;
+    height: 13.55cqw;
+
+    left: 2.98cqw;
+    top: 12px;
+}
+
+}
+    

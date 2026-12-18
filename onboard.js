@@ -87,12 +87,12 @@ nextButton.addEventListener("click", () => {
     isAnimating = true;
 
     // Press colour
-    nextButton.style.backgroundColor = "#004E64";
+    nextButton.style.backgroundColor = "#00A5CF";
 
     setTimeout(() => {
 
         // Return to original colour
-        nextButton.style.backgroundColor = "#00A5CF";
+        nextButton.style.backgroundColor = "#004E64";
 
     }, 150);
 
@@ -136,19 +136,11 @@ skipButton.addEventListener("click", () => {
 
     isAnimating = true;
 
-    skipButton.style.backgroundColor = "#00A5CF";
-skipButton.style.color = "#FFFFFF";
+    skipButton.blur();
+
+    const featureScreen = document.querySelector(".feature-screen");
+
     setTimeout(() => {
-
-        // Return to original colour
-        skipButton.style.backgroundColor = "#FFFFFF";
-skipButton.style.color = "#00A5CF";
-
-    }, 150);
-    setTimeout(() => {
-
-        // Start dissolve
-        const featureScreen = document.querySelector(".feature-screen");
 
         featureScreen.classList.add("is-fading");
 
@@ -158,10 +150,9 @@ skipButton.style.color = "#00A5CF";
 
         }, 300);
 
-    }, 300);
+    }, 150);
 
 });
-
 
 // Load the first onboarding screen
 

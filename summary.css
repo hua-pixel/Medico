@@ -1332,3 +1332,221 @@ box-shadow:
     }
 
 }
+
+/* =========================================
+   SMALL MOBILE RESPONSIVENESS
+   320px - 380px
+========================================= */
+
+@media screen and (max-width: 380px) {
+
+    /* =========================
+       SUMMARY SCREEN
+    ========================= */
+
+    .summary-screen {
+        width: 100%;
+        height: min(874px, calc(100svh - 32px));
+
+        overflow: hidden;
+    }
+
+
+    /* =========================
+       SUMMARY HEADER
+    ========================= */
+
+    .summary-header {
+        width: calc(100% - 2rem);
+
+        margin-top: 3.3rem;
+    }
+
+
+    /* =========================
+       DOCTOR PROFILE
+    ========================= */
+
+    .summary-doctor-section {
+        height: 82px;
+
+        margin-top: 0.75rem;
+    }
+
+    .summary-profile-ring {
+        width: 62px;
+        height: 62px;
+        left: 10px;
+        top: 10px;
+    }
+
+    .summary-doctor-image {
+        width: 52px;
+        height: 52px;
+        left: 15px;
+        top: 15px;
+    }
+
+    .summary-doctor-info {
+        left: 78px;
+        top: 8px;
+    }
+
+    .summary-doctor-name-row {
+        gap: 4px;
+    }
+
+    .summary-doctor-name-row h2 {
+        font-size: 0.875rem;
+    }
+
+    .summary-doctor-qualification {
+        font-size: 0.5rem;
+    }
+
+    .summary-doctor-speciality {
+        font-size: 0.7rem;
+    }
+
+    .summary-booked-status {
+        top: 35px;
+        font-size: 0.6rem;
+    }
+
+    .summary-doctor-hospital {
+        top: 57px;
+        gap: 4px;
+    }
+
+    .summary-doctor-hospital span {
+        font-size: 0.6rem;
+    }
+
+
+    /* =========================
+       APPOINTMENT DETAILS
+    ========================= */
+
+    .summary-details-section {
+        height: 163px;
+
+        margin-top: 8px;
+    }
+
+    .summary-details-card {
+        height: 163px;
+    }
+
+    .summary-detail-item {
+        left: 10px;
+
+        gap: 5px;
+    }
+
+    .detail-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .summary-detail-info {
+        gap: 1px;
+    }
+
+    .detail-label {
+        font-size: 0.75rem;
+        line-height: 1rem;
+    }
+
+    .detail-value {
+        font-size: 0.75rem;
+        line-height: 1rem;
+    }
+
+    .detail-address {
+        font-size: 0.75rem;
+        line-height: 1rem;
+
+        white-space: nowrap;
+        overflow-wrap: break-word;
+    }
+
+
+    /* DETAIL ITEM POSITIONS */
+
+.date-detail {
+        top: 6px;
+    }
+
+    .time-detail {
+        top: 43px;
+    }
+
+    .session-detail {
+        top: 80px;
+    }
+
+    .hospital-detail {
+        top: 117px;
+        font-size: 0.5rem;
+    }
+
+    /* =========================
+       APPOINTMENT TOTAL
+    ========================= */
+
+    .summary-total-section {
+        height: 40px;
+
+        margin-top: 10px;
+    }
+
+    .summary-total-card {
+        padding: 0 10px 0 16px;
+    }
+
+    .summary-total-card h2 {
+        font-size: 0.9375rem;
+    }
+
+    .summary-total-value {
+        font-size: 0.8125rem;
+    }
+
+
+    /* =========================
+       ADD TO CALENDAR
+    ========================= */
+
+    .summary-calendar-section {
+        height: 40px;
+
+        margin-top: 10px;
+    }
+
+    .summary-calendar-card {
+        padding: 0 10px 0 16px;
+    }
+
+    .summary-calendar-card h2 {
+        font-size: 0.9375rem;
+    }
+
+    .reminder-toggle {
+        width: 46px;
+        height: 22px;
+    }
+
+    .toggle-slider::before {
+        width: 16px;
+        height: 16px;
+
+        left: 2px;
+        top: 2px;
+    }
+
+    .reminder-toggle input:checked + .toggle-slider::before {
+        transform: translateX(24px);
+    }
+
+
+}

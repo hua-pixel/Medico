@@ -293,7 +293,7 @@ body {
 }
 
 .language-btn {
-    background: #00A5CF;
+    background: #004E64;
     border-radius: 1.25cqw;
     width: 11.2cqw;
     height: 6cqw;
@@ -716,7 +716,7 @@ html[lang="ta"] .card-description {
 
     margin-top: 3cqw;
 
-    background: #00A5CF;
+    background: #004E64;
     color: var(--white);
 
     border: none;
@@ -735,7 +735,7 @@ html[lang="ta"] .card-description {
 }
 
 .order-now-btn:active {
-    background: #004E64;
+    background: #00A5CF;
 }
 
 /* Background Image */

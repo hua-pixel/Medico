@@ -760,7 +760,7 @@ white-space: nowrap;
     margin-top: 20px;
     margin-bottom: 0;
 
-    background: #00A5CF;
+    background: #004E64;
     border: none;
     border-radius: 10px;
 
@@ -776,7 +776,7 @@ white-space: nowrap;
 }
 
 .mark-read-button:active {
-    background: #004E64;
+    background: #00A5CF;
 }
 
 /* =========================

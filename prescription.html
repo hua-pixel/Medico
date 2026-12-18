@@ -18,33 +18,57 @@
 
         <section class="prescription-content" aria-label="Prescription">
 
-            <!-- Status Bar -->
-<header class="status-bar" aria-label="Status Bar">
+            <!-- FIXED TOP AREA -->
 
-    <time class="status-time" datetime="19:45">19:45</time>
+<div class="fixed-top-area">
 
-    <div class="status-icons">
+    <!-- Status Bar -->
+    <header class="status-bar" aria-label="Status Bar">
 
-        <img
-            src="icons/fluent_cellular-4g-24-filled.svg"
-            alt="4G mobile signal"
-            class="signal-icon"
-        >
+        <time class="status-time" datetime="19:45">19:45</time>
 
-        <img
-            src="icons/wifi.svg"
-            alt="Wi-Fi signal"
-            class="wifi-icon"
-        >
+        <div class="status-icons">
 
-        <div class="battery">
-            <div class="battery-inner"></div>
-            <span>89%</span>
+            <img src="icons/fluent_cellular-4g-24-filled.svg"
+                 alt="4G mobile signal"
+                 class="signal-icon">
+
+            <img src="icons/wifi.svg"
+                 alt="Wi-Fi signal"
+                 class="wifi-icon">
+
+            <div class="battery">
+                <div class="battery-inner"></div>
+                <span>89%</span>
+            </div>
+
         </div>
+
+    </header>
+
+    <!-- Prescription Header -->
+    <div class="prescription-header">
+
+        <button type="button" class="back-btn" aria-label="Go back">
+            <img src="assets/back.svg" alt="" class="back-icon">
+        </button>
+
+        <h1>Prescription</h1>
 
     </div>
 
-</header>
+    <!-- Pharmacy Details Content -->
+<button type="button" class="restore-button" aria-label="Restore deleted medicines">
+    <img src="assets/restore.svg" alt="Restore">
+</button>
+
+
+</div>
+
+
+<!-- Scrollable Content -->
+<div class="prescription-scroll-content">
+
                 <!-- Location Search Suggestions -->
 
 <div class="search-suggestions" id="search-suggestions">
@@ -139,18 +163,6 @@
 </section>
 
 
-
-            <!-- Prescription Header -->
-            <div class="prescription-header">
-
-                <button type="button" class="back-btn" aria-label="Go back">
-    <img src="assets/back.svg" alt="" class="back-icon">
-</button>
-
-                <h1>Prescription</h1>
-
-            </div>
-
         <!-- Upload Prescription -->
             <div class="upload-box">
 
@@ -188,71 +200,10 @@
 
             </div>
 
-            <!-- Upload Options Backdrop -->
-<div class="upload-backdrop" id="upload-backdrop"></div>
-
-
-<!-- Upload Options Bottom Sheet -->
-<div class="upload-sheet" id="upload-sheet">
-    <!-- Bottom Sheet Handle -->
-<div class="sheet-handle"></div>
-
-<h2>Upload prescription</h2>
-
-<p>Select an option below to upload the prescription.</p>
-
-    <!-- Take a Photo -->
-    <button class="upload-option" id="take-photo">
-
-        <img src="assets/camera.svg" alt="">
-
-        <span>Take a photo</span>
-
-    </button>
-
-    <!-- Choose from Gallery -->
-    <button class="upload-option" id="choose-gallery">
-
-        <img src="assets/gallery.svg" alt="">
-
-        <span>Choose from gallery</span>
-
-    </button>
-
-    <!-- Select from Saved -->
-    <button class="upload-option" id="select-saved">
-
-        <img src="assets/save.svg" alt="">
-
-        <span>Select from saved</span>
-
-    </button>
-
-</div>
-
-
-<!-- Camera Input -->
-<input
-    type="file"
-    id="camera-input"
-    accept="image/*"
-    capture="environment"
-    hidden
->
-
-<!-- Gallery Input -->
-<input
-    type="file"
-    id="gallery-input"
-    accept="image/*"
-    hidden
->
+            
 
 <!-- Pharmacy Details Content -->
 <section class="pharmacy-detail-content" id="pharmacy-detail-content" hidden>
-<button type="button" class="restore-button" aria-label="Restore deleted medicines">
-    <img src="assets/restore.svg" alt="Restore">
-</button>
 
 <!-- Restore Popup -->
 
@@ -476,6 +427,7 @@
 </div>
 
 </section>
+</div>
 
 
             <!-- Bottom Navigation -->
@@ -500,6 +452,66 @@
 </nav>
 
         </section>
+
+        <!-- Upload Options Backdrop -->
+<div class="upload-backdrop" id="upload-backdrop"></div>
+
+
+<!-- Upload Options Bottom Sheet -->
+<div class="upload-sheet" id="upload-sheet">
+    <!-- Bottom Sheet Handle -->
+<div class="sheet-handle"></div>
+
+<h2>Upload prescription</h2>
+
+<p>Select an option below to upload the prescription.</p>
+
+    <!-- Take a Photo -->
+    <button class="upload-option" id="take-photo">
+
+        <img src="assets/camera.svg" alt="">
+
+        <span>Take a photo</span>
+
+    </button>
+
+    <!-- Choose from Gallery -->
+    <button class="upload-option" id="choose-gallery">
+
+        <img src="assets/gallery.svg" alt="">
+
+        <span>Choose from gallery</span>
+
+    </button>
+
+    <!-- Select from Saved -->
+    <button class="upload-option" id="select-saved">
+
+        <img src="assets/save.svg" alt="">
+
+        <span>Select from saved</span>
+
+    </button>
+
+</div>
+
+
+<!-- Camera Input -->
+<input
+    type="file"
+    id="camera-input"
+    accept="image/*"
+    capture="environment"
+    hidden
+>
+
+<!-- Gallery Input -->
+<input
+    type="file"
+    id="gallery-input"
+    accept="image/*"
+    hidden
+>
         </main>
 
     <script src="prescription.js"></script>

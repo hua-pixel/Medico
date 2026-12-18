@@ -491,7 +491,7 @@ body {
     width: 343px;
     height: 45px;
 
-    background: #00A5CF;
+    background: #482916;
     border: none;
     border-radius: 10px;
     box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.25),
@@ -515,7 +515,7 @@ body {
 }
 
 .save-payment-btn:active {
-    background-color: #004E64;
+    background-color: #00A5CF;
 }
 
 /* PAYMENT FIELD VALIDATION */

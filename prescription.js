@@ -58,17 +58,86 @@ closeUploadSheet();
 IMAGE PREVIEW
 ========================= */
 
+const cameraInput = document.getElementById("camera-input");
+const galleryInput = document.getElementById("gallery-input");
+
+let uploadedImageURL = null;
+
 function displayUploadedImage(imageURL) {
 
-uploadBox.innerHTML = `
-    <img src="${imageURL}"
-         class="uploaded-image"
-         alt="Demo prescription preview">
-`;
+    uploadBox.innerHTML = `
+        <img src="${imageURL}"
+             class="uploaded-image"
+             alt="Uploaded prescription">
+    `;
 
-closeUploadSheet();
+    closeUploadSheet();
+}
+
+/* =========================
+CAMERA
+========================= */
+
+takePhotoButton.addEventListener("click", function (event) {
+
+    event.stopPropagation();
+    cameraInput.click();
+
+});
+
+/* =========================
+GALLERY
+========================= */
+
+chooseGalleryButton.addEventListener("click", function (event) {
+
+    event.stopPropagation();
+    galleryInput.click();
+
+});
+
+/* =========================
+HANDLE SELECTED IMAGE
+========================= */
+
+function handleImageSelection(event) {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        return;
+    }
+
+    if (uploadedImageURL) {
+        URL.revokeObjectURL(uploadedImageURL);
+    }
+
+    uploadedImageURL = URL.createObjectURL(file);
+
+    displayUploadedImage(uploadedImageURL);
+
+    event.target.value = "";
 
 }
+
+cameraInput.addEventListener("change", handleImageSelection);
+galleryInput.addEventListener("change", handleImageSelection);
+
+
+/* =========================
+SELECT FROM SAVED
+========================= */
+
+selectSavedButton.addEventListener("click", function (event) {
+
+    event.stopPropagation();
+
+    displayUploadedImage("assets/p.jpg");
+
+});
 
 /* =========================
 DEMO IMAGE UPLOAD
@@ -76,7 +145,7 @@ DEMO IMAGE UPLOAD
 
 function uploadDemoImage() {
 
-const imageURL = "assets/P.jpg";
+const imageURL = "assets/p.jpg";
 
 displayUploadedImage(imageURL);
 

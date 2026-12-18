@@ -288,7 +288,7 @@ function showCheckoutPopup(title, message, icon) {
 
             <p>${message}</p>
 
-            <button class="popup-ok-btn">OK</button>
+            <button type="button" class="popup-ok-btn">OK</button>
 
         </div>
 
@@ -298,15 +298,16 @@ function showCheckoutPopup(title, message, icon) {
 
     overlay.querySelector(".popup-ok-btn").addEventListener("click", function () {
 
-    overlay.remove();
+        overlay.remove();
 
-    if (title === "Order Cancelled!") {
+        if (title === "Order Cancelled!") {
 
-        window.location.href = "home.html";
+            window.location.href = "home.html";
 
-    }
+        }
 
-});
+    });
+
 }
 
 
@@ -315,7 +316,6 @@ document.querySelector(".cancel-order").addEventListener("click", function () {
     showCancelConfirmation();
 
 });
-
 
 function showCancelConfirmation() {
 
@@ -335,9 +335,9 @@ function showCancelConfirmation() {
 
             <div class="cancel-popup-actions">
 
-                <button class="go-back-btn">Go Back</button>
+                <button type="button" class="go-back-btn">Go Back</button>
 
-                <button class="yes-cancel-btn">Yes, Cancel</button>
+                <button type="button" class="yes-cancel-btn">Yes, Cancel</button>
 
             </div>
 
@@ -349,19 +349,18 @@ function showCancelConfirmation() {
 
 
     // Go Back
-
     overlay.querySelector(".go-back-btn").addEventListener("click", function () {
 
-        overlay.remove();
+        window.location.href = "prescription.html";
 
     });
 
 
     // Yes, Cancel
 
-overlay.querySelector(".yes-cancel-btn").addEventListener("click", function () {
+ overlay.querySelector(".yes-cancel-btn").addEventListener("click", function () {
 
-    overlay.remove();
+        window.location.href = "home.html";
 
     const currentUser = JSON.parse(
         sessionStorage.getItem("medicoCurrentUser") || "null"
@@ -441,9 +440,13 @@ function showConfirmConfirmation() {
 
             <div class="cancel-popup-actions">
 
-                <button class="go-back-btn">Go Back</button>
+                <button type="button" class="go-back-btn">
+                    Go Back
+                </button>
 
-                <button class="yes-confirm-btn">Yes, Confirm</button>
+                <button type="button" class="yes-confirm-btn">
+                    Yes, Confirm
+                </button>
 
             </div>
 
@@ -451,20 +454,22 @@ function showConfirmConfirmation() {
 
     `;
 
+
     checkoutContent.appendChild(overlay);
 
 
     // Go Back
+overlay.querySelector(".go-back-btn").addEventListener("click", function () {
 
-    overlay.querySelector(".go-back-btn").addEventListener("click", function () {
+    window.location.href = "prescription.html";
 
-        overlay.remove();
-
-    });
+});
 
 
   // Yes, Confirm
 overlay.querySelector(".yes-confirm-btn").addEventListener("click", function () {
+
+    window.location.href = "order.html";
 
     const selectedPayment = document.querySelector(
         'input[name="payment"]:checked'
@@ -521,29 +526,10 @@ overlay.querySelector(".yes-confirm-btn").addEventListener("click", function () 
 
     overlay.remove();
 
-    window.location.href = "order.html";
+    console.log("ORDER CONFIRMED - NAVIGATING TO ORDER PAGE");
 
+window.location.href = "order.html";
 });
-
-// ======================================
-    // DYNAMIC TIME UPDATE (OPTIONAL)
-    // ======================================
-
-    function updateTime() {
-        const timeElement = document.querySelector(".status-time");
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, "0");
-        const minutes = String(now.getMinutes()).padStart(2, "0");
-        
-        if (timeElement) {
-            timeElement.textContent = `${hours}:${minutes}`;
-            timeElement.setAttribute("datetime", `${hours}:${minutes}`);
-        }
-    }
-
-    // Update time every minute
-    updateTime();
-    setInterval(updateTime, 60000);
 }
 
 document.querySelector(".back-btn").addEventListener("click", function () {
@@ -572,3 +558,31 @@ navButtons.forEach((button, index) => {
     });
 
 });
+
+// ======================================
+// DYNAMIC TIME UPDATE
+// ======================================
+
+function updateTime() {
+
+    const timeElement = document.querySelector(".status-time");
+
+    const now = new Date();
+
+    const hours = String(now.getHours()).padStart(2, "0");
+
+    const minutes = String(now.getMinutes()).padStart(2, "0");
+
+    if (timeElement) {
+
+        timeElement.textContent = `${hours}:${minutes}`;
+
+        timeElement.setAttribute("datetime", `${hours}:${minutes}`);
+
+    }
+
+}
+
+updateTime();
+
+setInterval(updateTime, 60000);

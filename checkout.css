@@ -784,15 +784,15 @@ body {
 
 .cancel-order {
     background: #FFFFFF;
-    color: #00A5CF;
-    border: 1px solid #00A5CF;
+    color: #004E64;
+    border: 1px solid #004E64;
     border-radius: 10px;
 }
 
 .confirm-order {
-    background: #00A5CF;
+    background: #004E64;
     color: #FFFFFF;
-    border: 1px solid #00A5CF;
+    border: 1px solid #004E64;
 }
 
 .confirm-order:disabled {
@@ -803,13 +803,17 @@ body {
 /* =========================
    INPUT FOCUS
 ========================= */
+.confirm-order:active,
+.cancel-order:active {
+    background: #00A5CF;
+    transform: scale(0.98);
+}
 
 .checkout-field input:focus,
 .checkout-field textarea:focus {
     border-color: #007F9F;
     box-shadow: 0 0 0 2px rgba(0, 165, 207, 0.12);
 }
-
 
 /* =========================
    BOTTOM NAVIGATION

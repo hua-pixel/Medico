@@ -102,7 +102,7 @@ function validateOtp() {
     // Six digits entered
 
     doneButton.disabled = false;
-    doneButton.style.background = "#00A5CF";
+    doneButton.style.background = "#004E64";
     doneButton.style.cursor = "pointer";
 
 

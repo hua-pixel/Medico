@@ -577,7 +577,7 @@ body {
     border: none;
     border-radius: 10px;
 
-    background: #00A5CF;
+    background: #004E64;
     color: #FFFFFF;
     box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.25),
     4px 4px 10px rgba(0, 0, 0, 0.25);
@@ -598,18 +598,10 @@ body {
                 transform 150ms ease;
 }
 
-
-/* HOVER STATE */
-
-.download-btn:hover {
-    background: #008FB5;
-}
-
-
 /* CLICK / ACTIVE STATE */
 
 .download-btn:active {
-    background: #004E64;
+    background: #00A5CF;
     transform: scale(0.97);
 }
 
@@ -634,7 +626,7 @@ body {
     border: none;
     border-radius: 10px;
 
-    background: #008FB5;
+    background: #004E64;
     color: #FFFFFF;
 
     font-family: var(--font-primary);
@@ -645,11 +637,11 @@ body {
 }
 
 .go-to-file-btn:hover {
-    background: #004E64;
+    background: #00A5CF;
 }
 
 .go-to-file-btn:focus-visible {
-    outline: 2px solid #004E64;
+    outline: 2px solid #00A5CF;
     outline-offset: 3px;
 }
 

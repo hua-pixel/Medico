@@ -461,7 +461,7 @@ height: 45px;
     border: none;
     border-radius: 2.49cqw;
 
-    background: #00A5CF;
+    background: #004E64;
     color: #FFFFFF;
 
     font-family: var(--font-primary);
@@ -493,7 +493,7 @@ transform: translateY(10px);
 /* PRESSED STATE */
 
 .get-started:active {
-    background: #004E64;
+    background: #00A5CF;
 }
 
 

@@ -1040,3 +1040,21 @@ box-shadow:
 .share-location-btn.location-shared span {
     color: #FFFFFF;
 }
+
+@media screen and (max-width: 320px) {
+
+    .ambulance-description {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    overflow-wrap: break-word;
+    margin-bottom: 0.125rem;
+}
+
+.ambulance-assistance {
+    font-size: 0.75rem;
+    line-height: 1.1rem;
+    overflow-wrap: break-word;
+    margin-top: 0;
+}
+
+}

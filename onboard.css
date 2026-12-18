@@ -357,21 +357,45 @@ body {
 
 .skip-button {
     background: #FFFFFF;
-    color: #00A5CF;
+    color: #004E64;
 
-    border: 1px solid #00A5CF;
+    border: 1px solid #004E64;
 }
 
 
 /* Next Button */
 
 .next-button {
-    background: #00A5CF;
+    background: #004E64;
     color: #FFFFFF;
 
-    border: 1px solid #00A5CF;
+    border: 1px solid #004E64;
 }
 
+/* Click effect */
+.skip-button:active,
+.next-button:active {
+    background: #004E64;
+    color: #FFFFFF;
+}
+
+/* Original colour after click */
+.skip-button:focus:not(:active) {
+    background: #FFFFFF;
+    color: #004E64;
+}
+
+.next-button:focus:not(:active) {
+    background: #004E64;
+    color: #FFFFFF;
+}
+
+/* Keyboard focus */
+.skip-button:focus-visible,
+.next-button:focus-visible {
+    outline: 2px solid #00A5CF;
+    outline-offset: 3px;
+}
 
 /* =========================
    MOBILE RESPONSIVE
