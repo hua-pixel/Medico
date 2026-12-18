@@ -948,8 +948,9 @@ html[lang="ta"] .card-description {
 
 .safety-notice {
     width: 91.79%;
-    height: 55px;
-    min-height: 45px;
+    height: auto;
+    min-height: 3.4375rem;
+
     margin: 2.5cqw auto 0;
 
     background: rgba(0, 165, 207, 0.1);
@@ -959,7 +960,7 @@ html[lang="ta"] .card-description {
     align-items: center;
     gap: 3cqw;
 
-    padding: 0 3cqw;
+    padding: 0.625rem 3cqw;
 }
 
 .safety-icon {
