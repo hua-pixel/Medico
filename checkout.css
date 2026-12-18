@@ -754,15 +754,13 @@ body {
 
 .checkout-actions {
     position: absolute;
-
     top: 795px;
-    left: 25px;
+    left: 16px;
 
-    width: 352.05px;
+    width: calc(100% - 32px);
 
     display: flex;
-    align-items: center;
-    gap: 8px;
+    gap: 16px;
 }
 
 .cancel-order,

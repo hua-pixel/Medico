@@ -475,7 +475,7 @@ box-shadow:
     transform: translateY(100%);
     transition: transform 400ms ease;
 
-    z-index: 1000;
+    z-index: 1001;
 }
 
 .upload-backdrop.active {
@@ -559,7 +559,6 @@ box-shadow:
     margin: 16px auto 18px;
 }
 
-/* Button Positions */
 
 /* Button Positions */
 
@@ -1202,7 +1201,7 @@ box-shadow:
     bottom: 0;
 
     display: none;
-    z-index: 20;
+    z-index: 1000;
 }
 
 .upload-sheet.active,
