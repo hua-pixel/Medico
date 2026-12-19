@@ -281,7 +281,7 @@ body {
     width: 100%;
     height: 45px;
 
-    background-color: #00A5CF;
+    background-color: #004E64;
     color: #FFFFFF;
 
     border: none;
@@ -309,9 +309,9 @@ body {
     height: 45px;
 
     background-color: #FFFFFF;
-    color: #00A5CF;
+    color: #004E64;
 
-    border: 1px solid #00A5CF;
+    border: 1px solid #004E64;
     border-radius: 10px;
     box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.25),
     4px 4px 10px rgba(0, 0, 0, 0.25);
@@ -336,9 +336,9 @@ body {
 }
 
 .login-button:active {
-    background-color: #004E64;
+    background-color: #00A5CF;
     color: #FFFFFF;
-    border-color: #004E64;
+    border-color: #00A5CF;
 }
 
 .register-button:active {

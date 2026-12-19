@@ -831,11 +831,13 @@ box-shadow:
 
     .cart-header {
     width: 100%;
-    max-width: 100%;
+max-width: 45rem;
 
-    margin-top: 0;
-    margin-left: 0;
-    margin-right: auto;
+    margin-top: 4rem;
+    margin-left: auto;
+margin-right: auto;
+
+transform: translateX(0.5rem);
 
     display: flex;
     align-items: center;
@@ -865,12 +867,13 @@ box-shadow:
 
     .bottom-nav {
     position: absolute;
-    bottom: 0;
+    bottom: 1rem;
     left: 50%;
 
     width: 720px;
     max-width: 100%;
-    height: 5rem;
+
+    height: 4.5rem;
     padding: 0 1.5rem;
 
     display: flex;
@@ -878,7 +881,6 @@ box-shadow:
     justify-content: space-between;
 
     background: #00a6cf2d;
-    border-radius: 10px;
 
 backdrop-filter: blur(16px);
 -webkit-backdrop-filter: blur(16px);
@@ -888,6 +890,8 @@ border: 1px solid rgba(255, 255, 255, 0.75);
 box-shadow:
     0 8px 24px rgba(0, 78, 100, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+    z-index: 20;
 
     transform: translateX(-50%);
     z-index: 100;
@@ -963,7 +967,7 @@ box-shadow:
     transform: translateX(-50%);
 
     width: 100%;
-    max-width: 100%;
+    max-width: 720px;
     height: 54px;
 
     margin: 0;
